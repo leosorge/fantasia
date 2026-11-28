@@ -10,7 +10,8 @@
       ],
       "key": "e151b615bacff1599915c9bf586061e0f2b43e76a9e0695f72b2aeee75853dab",
       "source_archived": true,
-      "position": 1
+      "position": 1,
+      "published_on": "2026-11-28"
     },
     {
       "format_code": "6.3",
@@ -23,7 +24,8 @@
       ],
       "key": "72862c80ba22c59a7c916e1fbdb8ba82ebfe99a67ba9faa918699800e81c3162",
       "source_archived": true,
-      "position": 2
+      "position": 2,
+      "published_on": "2026-11-28"
     },
     {
       "format_code": "5.4",
@@ -36,7 +38,8 @@
       ],
       "key": "91e4f62ad6b2098ffb0c4e2f34d6c941b295be070d1ca31bfa84117c058f36cc",
       "source_archived": true,
-      "position": 3
+      "position": 3,
+      "published_on": "2026-11-28"
     },
     {
       "format_code": "1",
