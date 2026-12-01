@@ -34,7 +34,7 @@ def prepare(drive, root):
         if card["format_code"].startswith("5."):
             card["html"] = update_legacy_3d(card["html"])
         elif (card["format_code"] == "2" and 'className="quiz-badge"' not in card["html"]
-              or card["format_code"] == "4" and 'id="kippu-data"' not in card["html"]):
+              or card["format_code"] == "4" and '<h1 class="article-title">Qwat!</h1>' not in card["html"]):
             if card.get("source_archived") and hasattr(drive, "archived_text_item"):
                 item = drive.archived_text_item(card["key"])
                 if item:
