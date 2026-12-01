@@ -62,11 +62,11 @@ def main():
             if code == "3" and source == COMPILATION:
                 metadata += "Carousel: A sezioni\n"
             write(demo / "new" / f"{i:02}.txt", f"Titolo: {title}\nFormato: {code}\n{metadata}\n{body}\n")
-        assert prepare(DemoDrive(demo), demo) == 14
+        assert prepare(DemoDrive(demo), demo) == len(SAMPLES)
         state = load(demo / "state_12.json")
         assert [card["format_code"] for card in state["slots"][:3]] == ["3", "4", "6.1"]
         assert any(card["format_code"] == "5.4" and "banco ottico" in card["html"] for card in state["slots"])
-        assert len(list((demo / "old").glob("*.html"))) == 2
+        assert len(state["slots"]) == len(SAMPLES)
         write(OUT / "FANTASIA_Demo.html", render_page(state["slots"], "FANTASIA — Demo"))
         with ZipFile(OUT / "FANTASIA.zip", "w", compression=ZIP_DEFLATED) as archive:
             for path in sorted(ROOT.rglob("*")):
