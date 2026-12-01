@@ -1,6 +1,42 @@
 {
   "slots": [
     {
+      "format_code": "2",
+      "format_label": "Quiz",
+      "title": "Anthropic's Leaked Paper: un attacco quantistico su Lattice Crypto",
+      "html": "<!doctype html><html lang=\"it\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Anthropic&#x27;s Leaked Paper: un attacco quantistico su Lattice Crypto</title><style>\n:root{color-scheme:dark;font:16px system-ui;color:#eff8fc;background:#142336}\n*{box-sizing:border-box}[hidden]{display:none!important}body,h1,p,blockquote{margin:0}body{min-height:100vh}\nmain{width:100%;max-width:480px;aspect-ratio:4/5;padding:7%;display:flex;flex-direction:column;gap:12px;overflow:hidden;background:linear-gradient(145deg,#1f4751,#152237)}\nh1{font-size:26.67px;line-height:1.12;overflow-wrap:anywhere}p,blockquote{white-space:pre-wrap;overflow-wrap:anywhere}\n.body{flex:1;min-height:0;display:grid;align-content:safe center;overflow:auto;font-size:17.33px;line-height:1.45}\nfooter{font-size:14.67px}a{color:#a4ffe2}button{font:inherit;color:inherit;background:#1d3145;border:1px solid #7995ad;border-radius:8px;padding:8px;cursor:pointer;text-align:left}button:disabled{opacity:.7}\n.quiz-options{display:grid;gap:7px}.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.controls span{margin-right:auto}\n.good{background:#245943}.bad{background:#663535}.question{margin:0 0 10px}.feedback{min-height:1.4em}.game-track{display:block;width:100%;height:70px;margin:0 0 10px}\n.comics{color:#1d1610;background:radial-gradient(#1115 18%,transparent 22%) 0 0/8px 8px,conic-gradient(from 10deg,#eb5440,#e6a730,#428da8,#eb5440);border:5px solid #221815}\n.comics h1{background:#f9e6a4;padding:10px;border:3px solid #221815;font:700 25px Impact,system-ui}\n.comics blockquote{max-height:100%;overflow:auto;background:#fff1bb;border:4px solid #221815;padding:18px;font:700 25px/1.14 Impact,\"Arial Black\",sans-serif;box-shadow:7px 7px #201710;transform:rotate(-2deg);margin:10px}.comics a{color:#1d1610;background:#fff0aa;padding:3px}\n.comic-panels{display:flex;height:22%;flex-shrink:0;gap:8px}.comic-panels span{flex:1;transform:skew(-7deg);border:4px solid #221815;background:radial-gradient(#17141377 17%,transparent 22%) 0 0/6px 6px,conic-gradient(from -20deg at 30% 70%,#ffd95e 0 40%,#d74834 0 60%,#ffd95e 0)}.comic-panels span:nth-child(2){background-color:#4495ad;filter:hue-rotate(155deg)}.comic-panels span:nth-child(3){filter:hue-rotate(-25deg)}\n@media(max-width:380px){h1{font-size:21px}.body{font-size:15px}.comics blockquote{font-size:18px}}\n.arcade{background:#141c40;padding:6%;gap:10px}.arcade h1{color:#d8fff9}.arcade canvas{width:100%;display:block;touch-action:manipulation;background:#111835}.arcade .stage{position:relative}.arcade .gate{position:absolute;inset:0;background:#121a3aea;padding:4%;overflow:auto}.arcade .gate h2{margin:0 0 6px;font-size:clamp(17px,5vw,24px)}.arcade .gate p{margin-bottom:6px}.arcade .gate button{display:block;margin:3px 0;padding:4px 10px}.arcade #jump{align-self:flex-end;background:#69ddc4;color:#142331;font-weight:800;padding:8px 18px;touch-action:manipulation}\n.qwat{padding:3%;gap:7px;background:#182c24;color:#fff5cf}.qwat h1{font-size:clamp(19px,6vw,29px)}.qwat .stage{position:relative}.qwat canvas{display:block;width:100%;image-rendering:pixelated}.qwat #hud{font-size:clamp(12px,3vw,16px)}\n.qwat #gate{position:absolute;inset:5% 7%;display:grid;align-content:center;gap:10px;background:#172a23eb;padding:12px;text-align:center}.qwat #gate h2{margin:0}.qwat button{background:#244a39;color:#fff3c8;border-color:#9bb968;text-align:center;padding:6px 10px;touch-action:manipulation}.qwat .controls{justify-content:center;gap:5px}.qwat .controls button{flex:1}.qwat #hint{font-size:clamp(11px,3vw,14px)}\n.comics.illustrated{border:0;position:relative;background-size:cover;background-position:center;padding:5%;justify-content:center}\n.illustrated blockquote{padding:0 5%;border:0;margin:0;box-shadow:none;background:none;transform:rotate(-4deg);text-align:center;font-size:clamp(21px,6.5vw,37px);line-height:.99;color:#a52e24;-webkit-text-stroke:.7px #161313;filter:drop-shadow(2px 2px #ffe18b)}\n.illustrated .body{flex:initial;max-height:36%;margin-inline:11%;padding:5%;overflow:auto;scrollbar-width:none}\n.illustrated footer{position:absolute;bottom:4%;right:5%}\n</style></head><body><main class=\"quiz\"><h1>Anthropic&#x27;s Leaked Paper: un attacco quantistico su Lattice Crypto</h1><div class=\"body\" id=\"play\"></div><footer><a href=\"https://www.youtube.com/watch?v=Na6TgMo3u7c\" target=\"_blank\" rel=\"noopener\">Materiale originale</a></footer></main><script id=\"data\" type=\"application/json\">{\"questions\": [{\"t\": \"3:27 ____ che Anthropic ha già pubblicato\", \"o\": [\"novembre\", \"Quello\", \"titolo\"], \"answer\": 1, \"explanation\": \"3:27 Quello che Anthropic ha già pubblicato\"}, {\"t\": \"- A ____ dal 30 novembre 2026, Anthropic non ha pubblicato il giornale.\", \"o\": [\"documento\", \"partire\", \"titolo\"], \"answer\": 1, \"explanation\": \"- A partire dal 30 novembre 2026, Anthropic non ha pubblicato il giornale.\"}, {\"t\": \"il ____ scomparso, come è scomparso, e la lettura di Scott Aaronson (paraphrased) sono come riportati; il risultato è invariato fino a quando il giornale è uscito e gli esperti lo controllano.\", \"o\": [\"documento\", \"novembre\", \"titolo\"], \"answer\": 2, \"explanation\": \"il titolo scomparso, come è scomparso, e la lettura di Scott Aaronson (paraphrased) sono come riportati; il risultato è invariato fino a quando il giornale è uscito e gli esperti lo controllano.\"}]}</script><script>const {questions}=JSON.parse(document.getElementById(\"data\").textContent);\nconst area=document.getElementById(\"play\");\nlet i=0,score=0;\nfunction add(tag,text,host=area){\n  const element=document.createElement(tag);\n  if(text!==null)element.textContent=text;\n  host.append(element);\n  return element;\n}\nfunction button(label,action,host=area){\n  const element=add(\"button\",label,host);\n  element.type=\"button\";\n  element.onclick=action;\n  return element;\n}\nfunction render(){\n  area.replaceChildren();\n  if(i===questions.length){\n    add(\"h2\",\"Quiz completato\");\n    add(\"p\",score+\" / \"+questions.length+\" risposte corrette\");\n    button(\"Ricomincia\",()=>{i=0;score=0;render();}).focus();\n    return;\n  }\n  const q=questions[i];\n  add(\"p\",(i+1)+\"/\"+questions.length);\n  add(\"p\",q.t).className=\"question\";\n  const options=add(\"div\",null);options.className=\"quiz-options\";\n  const controls=q.o.map((word,j)=>button(word,()=>answer(j),options));\n  const feedback=add(\"p\",\"\");feedback.className=\"feedback\";feedback.setAttribute(\"role\",\"status\");\n  function answer(j){\n    const correct=j===q.answer;\n    if(correct)score++;\n    controls.forEach((control,k)=>{\n      control.disabled=true;\n      if(k===q.answer)control.classList.add(\"good\");\n      else if(k===j)control.classList.add(\"bad\");\n    });\n    feedback.textContent=correct?\"Risposta corretta.\":\"Risposta corretta: \"+q.o[q.answer]+\".\";\n    if(q.explanation) feedback.textContent+=\" \"+q.explanation;\n    button(\"Avanti\",()=>{i++;render();area.querySelector(\"button\")?.focus();}).focus();\n  }\n}\nrender();\n</script></body></html>",
+      "categories": [
+        "Applicazioni di utenti"
+      ],
+      "key": "4c1e2bc5bb1c73e9fe2536249feb68b9ebf8073a5557b7486a3bb72fc5a93262",
+      "source_archived": true,
+      "position": 1
+    },
+    {
+      "format_code": "2",
+      "format_label": "Quiz",
+      "title": "La coscienza non è collasso quantistico: è l’universo che si divide",
+      "html": "<!doctype html><html lang=\"it\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>La coscienza non è collasso quantistico: è l’universo che si divide</title><style>\n:root{color-scheme:dark;font:16px system-ui;color:#eff8fc;background:#142336}\n*{box-sizing:border-box}[hidden]{display:none!important}body,h1,p,blockquote{margin:0}body{min-height:100vh}\nmain{width:100%;max-width:480px;aspect-ratio:4/5;padding:7%;display:flex;flex-direction:column;gap:12px;overflow:hidden;background:linear-gradient(145deg,#1f4751,#152237)}\nh1{font-size:26.67px;line-height:1.12;overflow-wrap:anywhere}p,blockquote{white-space:pre-wrap;overflow-wrap:anywhere}\n.body{flex:1;min-height:0;display:grid;align-content:safe center;overflow:auto;font-size:17.33px;line-height:1.45}\nfooter{font-size:14.67px}a{color:#a4ffe2}button{font:inherit;color:inherit;background:#1d3145;border:1px solid #7995ad;border-radius:8px;padding:8px;cursor:pointer;text-align:left}button:disabled{opacity:.7}\n.quiz-options{display:grid;gap:7px}.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.controls span{margin-right:auto}\n.good{background:#245943}.bad{background:#663535}.question{margin:0 0 10px}.feedback{min-height:1.4em}.game-track{display:block;width:100%;height:70px;margin:0 0 10px}\n.comics{color:#1d1610;background:radial-gradient(#1115 18%,transparent 22%) 0 0/8px 8px,conic-gradient(from 10deg,#eb5440,#e6a730,#428da8,#eb5440);border:5px solid #221815}\n.comics h1{background:#f9e6a4;padding:10px;border:3px solid #221815;font:700 25px Impact,system-ui}\n.comics blockquote{max-height:100%;overflow:auto;background:#fff1bb;border:4px solid #221815;padding:18px;font:700 25px/1.14 Impact,\"Arial Black\",sans-serif;box-shadow:7px 7px #201710;transform:rotate(-2deg);margin:10px}.comics a{color:#1d1610;background:#fff0aa;padding:3px}\n.comic-panels{display:flex;height:22%;flex-shrink:0;gap:8px}.comic-panels span{flex:1;transform:skew(-7deg);border:4px solid #221815;background:radial-gradient(#17141377 17%,transparent 22%) 0 0/6px 6px,conic-gradient(from -20deg at 30% 70%,#ffd95e 0 40%,#d74834 0 60%,#ffd95e 0)}.comic-panels span:nth-child(2){background-color:#4495ad;filter:hue-rotate(155deg)}.comic-panels span:nth-child(3){filter:hue-rotate(-25deg)}\n@media(max-width:380px){h1{font-size:21px}.body{font-size:15px}.comics blockquote{font-size:18px}}\n.arcade{background:#141c40;padding:6%;gap:10px}.arcade h1{color:#d8fff9}.arcade canvas{width:100%;display:block;touch-action:manipulation;background:#111835}.arcade .stage{position:relative}.arcade .gate{position:absolute;inset:0;background:#121a3aea;padding:4%;overflow:auto}.arcade .gate h2{margin:0 0 6px;font-size:clamp(17px,5vw,24px)}.arcade .gate p{margin-bottom:6px}.arcade .gate button{display:block;margin:3px 0;padding:4px 10px}.arcade #jump{align-self:flex-end;background:#69ddc4;color:#142331;font-weight:800;padding:8px 18px;touch-action:manipulation}\n.qwat{padding:3%;gap:7px;background:#182c24;color:#fff5cf}.qwat h1{font-size:clamp(19px,6vw,29px)}.qwat .stage{position:relative}.qwat canvas{display:block;width:100%;image-rendering:pixelated}.qwat #hud{font-size:clamp(12px,3vw,16px)}\n.qwat #gate{position:absolute;inset:5% 7%;display:grid;align-content:center;gap:10px;background:#172a23eb;padding:12px;text-align:center}.qwat #gate h2{margin:0}.qwat button{background:#244a39;color:#fff3c8;border-color:#9bb968;text-align:center;padding:6px 10px;touch-action:manipulation}.qwat .controls{justify-content:center;gap:5px}.qwat .controls button{flex:1}.qwat #hint{font-size:clamp(11px,3vw,14px)}\n.comics.illustrated{border:0;position:relative;background-size:cover;background-position:center;padding:5%;justify-content:center}\n.illustrated blockquote{padding:0 5%;border:0;margin:0;box-shadow:none;background:none;transform:rotate(-4deg);text-align:center;font-size:clamp(21px,6.5vw,37px);line-height:.99;color:#a52e24;-webkit-text-stroke:.7px #161313;filter:drop-shadow(2px 2px #ffe18b)}\n.illustrated .body{flex:initial;max-height:36%;margin-inline:11%;padding:5%;overflow:auto;scrollbar-width:none}\n.illustrated footer{position:absolute;bottom:4%;right:5%}\n</style></head><body><main class=\"quiz\"><h1>La coscienza non è collasso quantistico: è l’universo che si divide</h1><div class=\"body\" id=\"play\"></div><footer><a href=\"https://www.youtube.com/watch?v=kpKQxm4_-KI\" target=\"_blank\" rel=\"noopener\">Materiale originale</a></footer></main><script id=\"data\" type=\"application/json\">{\"questions\": [{\"t\": \"Cosa ____ se i nostri momenti consapevoli non si rompono quando le possibilità quantistiche cadono in una sola realtà, ma quando gli universi paralleli millisecondi si separano?\", \"o\": [\"decenni\", \"modelli\", \"succede\"], \"answer\": 2, \"explanation\": \"Cosa succede se i nostri momenti consapevoli non si rompono quando le possibilità quantistiche cadono in una sola realtà, ma quando gli universi paralleli millisecondi si separano?\"}, {\"t\": \"Con il focus ____ sul crollo, i fisici potrebbero aver guardato il lato sbagliato dell'equazione.\", \"o\": [\"nostri\", \"strettamente\", \"succede\"], \"answer\": 1, \"explanation\": \"Con il focus strettamente sul crollo, i fisici potrebbero aver guardato il lato sbagliato dell'equazione.\"}, {\"t\": \"Il ____ che conduce questo cambiamento di paradigma è il Willow Quantum Processor di Google.\", \"o\": [\"hardware\", \"nostri\", \"succede\"], \"answer\": 0, \"explanation\": \"Il hardware che conduce questo cambiamento di paradigma è il Willow Quantum Processor di Google.\"}]}</script><script>const {questions}=JSON.parse(document.getElementById(\"data\").textContent);\nconst area=document.getElementById(\"play\");\nlet i=0,score=0;\nfunction add(tag,text,host=area){\n  const element=document.createElement(tag);\n  if(text!==null)element.textContent=text;\n  host.append(element);\n  return element;\n}\nfunction button(label,action,host=area){\n  const element=add(\"button\",label,host);\n  element.type=\"button\";\n  element.onclick=action;\n  return element;\n}\nfunction render(){\n  area.replaceChildren();\n  if(i===questions.length){\n    add(\"h2\",\"Quiz completato\");\n    add(\"p\",score+\" / \"+questions.length+\" risposte corrette\");\n    button(\"Ricomincia\",()=>{i=0;score=0;render();}).focus();\n    return;\n  }\n  const q=questions[i];\n  add(\"p\",(i+1)+\"/\"+questions.length);\n  add(\"p\",q.t).className=\"question\";\n  const options=add(\"div\",null);options.className=\"quiz-options\";\n  const controls=q.o.map((word,j)=>button(word,()=>answer(j),options));\n  const feedback=add(\"p\",\"\");feedback.className=\"feedback\";feedback.setAttribute(\"role\",\"status\");\n  function answer(j){\n    const correct=j===q.answer;\n    if(correct)score++;\n    controls.forEach((control,k)=>{\n      control.disabled=true;\n      if(k===q.answer)control.classList.add(\"good\");\n      else if(k===j)control.classList.add(\"bad\");\n    });\n    feedback.textContent=correct?\"Risposta corretta.\":\"Risposta corretta: \"+q.o[q.answer]+\".\";\n    if(q.explanation) feedback.textContent+=\" \"+q.explanation;\n    button(\"Avanti\",()=>{i++;render();area.querySelector(\"button\")?.focus();}).focus();\n  }\n}\nrender();\n</script></body></html>",
+      "categories": [
+        "Quantum computer lanciati o annunciati"
+      ],
+      "key": "68beab0d8904e768caf833cb8efdfbea02f9e7a56ccfa266ce68a7db143d5cff",
+      "source_archived": true,
+      "position": 2
+    },
+    {
+      "format_code": "2",
+      "format_label": "Quiz",
+      "title": "13 nuovi sviluppi tecnologici della Cina, nessuno parla di",
+      "html": "<!doctype html><html lang=\"it\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>13 nuovi sviluppi tecnologici della Cina, nessuno parla di</title><style>\n:root{color-scheme:dark;font:16px system-ui;color:#eff8fc;background:#142336}\n*{box-sizing:border-box}[hidden]{display:none!important}body,h1,p,blockquote{margin:0}body{min-height:100vh}\nmain{width:100%;max-width:480px;aspect-ratio:4/5;padding:7%;display:flex;flex-direction:column;gap:12px;overflow:hidden;background:linear-gradient(145deg,#1f4751,#152237)}\nh1{font-size:26.67px;line-height:1.12;overflow-wrap:anywhere}p,blockquote{white-space:pre-wrap;overflow-wrap:anywhere}\n.body{flex:1;min-height:0;display:grid;align-content:safe center;overflow:auto;font-size:17.33px;line-height:1.45}\nfooter{font-size:14.67px}a{color:#a4ffe2}button{font:inherit;color:inherit;background:#1d3145;border:1px solid #7995ad;border-radius:8px;padding:8px;cursor:pointer;text-align:left}button:disabled{opacity:.7}\n.quiz-options{display:grid;gap:7px}.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.controls span{margin-right:auto}\n.good{background:#245943}.bad{background:#663535}.question{margin:0 0 10px}.feedback{min-height:1.4em}.game-track{display:block;width:100%;height:70px;margin:0 0 10px}\n.comics{color:#1d1610;background:radial-gradient(#1115 18%,transparent 22%) 0 0/8px 8px,conic-gradient(from 10deg,#eb5440,#e6a730,#428da8,#eb5440);border:5px solid #221815}\n.comics h1{background:#f9e6a4;padding:10px;border:3px solid #221815;font:700 25px Impact,system-ui}\n.comics blockquote{max-height:100%;overflow:auto;background:#fff1bb;border:4px solid #221815;padding:18px;font:700 25px/1.14 Impact,\"Arial Black\",sans-serif;box-shadow:7px 7px #201710;transform:rotate(-2deg);margin:10px}.comics a{color:#1d1610;background:#fff0aa;padding:3px}\n.comic-panels{display:flex;height:22%;flex-shrink:0;gap:8px}.comic-panels span{flex:1;transform:skew(-7deg);border:4px solid #221815;background:radial-gradient(#17141377 17%,transparent 22%) 0 0/6px 6px,conic-gradient(from -20deg at 30% 70%,#ffd95e 0 40%,#d74834 0 60%,#ffd95e 0)}.comic-panels span:nth-child(2){background-color:#4495ad;filter:hue-rotate(155deg)}.comic-panels span:nth-child(3){filter:hue-rotate(-25deg)}\n@media(max-width:380px){h1{font-size:21px}.body{font-size:15px}.comics blockquote{font-size:18px}}\n.arcade{background:#141c40;padding:6%;gap:10px}.arcade h1{color:#d8fff9}.arcade canvas{width:100%;display:block;touch-action:manipulation;background:#111835}.arcade .stage{position:relative}.arcade .gate{position:absolute;inset:0;background:#121a3aea;padding:4%;overflow:auto}.arcade .gate h2{margin:0 0 6px;font-size:clamp(17px,5vw,24px)}.arcade .gate p{margin-bottom:6px}.arcade .gate button{display:block;margin:3px 0;padding:4px 10px}.arcade #jump{align-self:flex-end;background:#69ddc4;color:#142331;font-weight:800;padding:8px 18px;touch-action:manipulation}\n.qwat{padding:3%;gap:7px;background:#182c24;color:#fff5cf}.qwat h1{font-size:clamp(19px,6vw,29px)}.qwat .stage{position:relative}.qwat canvas{display:block;width:100%;image-rendering:pixelated}.qwat #hud{font-size:clamp(12px,3vw,16px)}\n.qwat #gate{position:absolute;inset:5% 7%;display:grid;align-content:center;gap:10px;background:#172a23eb;padding:12px;text-align:center}.qwat #gate h2{margin:0}.qwat button{background:#244a39;color:#fff3c8;border-color:#9bb968;text-align:center;padding:6px 10px;touch-action:manipulation}.qwat .controls{justify-content:center;gap:5px}.qwat .controls button{flex:1}.qwat #hint{font-size:clamp(11px,3vw,14px)}\n.comics.illustrated{border:0;position:relative;background-size:cover;background-position:center;padding:5%;justify-content:center}\n.illustrated blockquote{padding:0 5%;border:0;margin:0;box-shadow:none;background:none;transform:rotate(-4deg);text-align:center;font-size:clamp(21px,6.5vw,37px);line-height:.99;color:#a52e24;-webkit-text-stroke:.7px #161313;filter:drop-shadow(2px 2px #ffe18b)}\n.illustrated .body{flex:initial;max-height:36%;margin-inline:11%;padding:5%;overflow:auto;scrollbar-width:none}\n.illustrated footer{position:absolute;bottom:4%;right:5%}\n</style></head><body><main class=\"quiz\"><h1>13 nuovi sviluppi tecnologici della Cina, nessuno parla di</h1><div class=\"body\" id=\"play\"></div><footer><a href=\"https://www.youtube.com/watch?v=UE12SPqCc7Y\" target=\"_blank\" rel=\"noopener\">Materiale originale</a></footer></main><script id=\"data\" type=\"application/json\">{\"questions\": [{\"t\": \"La ____ parte delle principali reti non copre le ultime avventure tecnologiche della Cina, anche se molti di loro stanno già operando nel mondo reale.\", \"o\": [\"cosmici\", \"maggior\", \"osservazione\"], \"answer\": 1, \"explanation\": \"La maggior parte delle principali reti non copre le ultime avventure tecnologiche della Cina, anche se molti di loro stanno già operando nel mondo reale.\"}, {\"t\": \"In ____ video, passiamo attraverso 13 veri campi di ingegneria e scienza che si svolgono in tutta la Cina in questo momento.\", \"o\": [\"maggior\", \"principali\", \"questo\"], \"answer\": 2, \"explanation\": \"In questo video, passiamo attraverso 13 veri campi di ingegneria e scienza che si svolgono in tutta la Cina in questo momento.\"}, {\"t\": \"____ il rilevatore gamma LHAASO alto a Sichuan, Shanghai's twin-hull \\\"Open-Sea Floating Island\\\" progettato per la ricerca oceana di 10.000 metri, e computer spaziali orbitali collegati da laser.\", \"o\": [\"maggior\", \"principali\", \"Vedrai\"], \"answer\": 2, \"explanation\": \"Vedrai il rilevatore gamma LHAASO alto a Sichuan, Shanghai's twin-hull \\\"Open-Sea Floating Island\\\" progettato per la ricerca oceana di 10.000 metri, e computer spaziali orbitali collegati da laser.\"}]}</script><script>const {questions}=JSON.parse(document.getElementById(\"data\").textContent);\nconst area=document.getElementById(\"play\");\nlet i=0,score=0;\nfunction add(tag,text,host=area){\n  const element=document.createElement(tag);\n  if(text!==null)element.textContent=text;\n  host.append(element);\n  return element;\n}\nfunction button(label,action,host=area){\n  const element=add(\"button\",label,host);\n  element.type=\"button\";\n  element.onclick=action;\n  return element;\n}\nfunction render(){\n  area.replaceChildren();\n  if(i===questions.length){\n    add(\"h2\",\"Quiz completato\");\n    add(\"p\",score+\" / \"+questions.length+\" risposte corrette\");\n    button(\"Ricomincia\",()=>{i=0;score=0;render();}).focus();\n    return;\n  }\n  const q=questions[i];\n  add(\"p\",(i+1)+\"/\"+questions.length);\n  add(\"p\",q.t).className=\"question\";\n  const options=add(\"div\",null);options.className=\"quiz-options\";\n  const controls=q.o.map((word,j)=>button(word,()=>answer(j),options));\n  const feedback=add(\"p\",\"\");feedback.className=\"feedback\";feedback.setAttribute(\"role\",\"status\");\n  function answer(j){\n    const correct=j===q.answer;\n    if(correct)score++;\n    controls.forEach((control,k)=>{\n      control.disabled=true;\n      if(k===q.answer)control.classList.add(\"good\");\n      else if(k===j)control.classList.add(\"bad\");\n    });\n    feedback.textContent=correct?\"Risposta corretta.\":\"Risposta corretta: \"+q.o[q.answer]+\".\";\n    if(q.explanation) feedback.textContent+=\" \"+q.explanation;\n    button(\"Avanti\",()=>{i++;render();area.querySelector(\"button\")?.focus();}).focus();\n  }\n}\nrender();\n</script></body></html>",
+      "categories": [
+        "Chip e dispositivi"
+      ],
+      "key": "a547c74d22910c19a7707fea8f7881dd9f73be5a66e15f417ab643a132362af1",
+      "source_archived": true,
+      "position": 3
+    },
+    {
       "format_code": "5.4",
       "format_label": "3D",
       "title": "L’AI ha scoperto i punti deboli della crittografia, ma ora è sicuro.",
@@ -10,7 +46,7 @@
       ],
       "key": "598fe5450b289ddc8237ef7c62ed82b029e66f2ca8f03d6e48cda45934dd618a",
       "source_archived": true,
-      "position": 1,
+      "position": 4,
       "published_on": "2026-12-01"
     },
     {
@@ -23,7 +59,7 @@
       ],
       "key": "4242205abf2a15dcc75dc2dbd108d9895abda1216b2a760592861fa766a790af",
       "source_archived": true,
-      "position": 2,
+      "position": 5,
       "published_on": "2026-12-01"
     },
     {
@@ -37,7 +73,7 @@
       ],
       "key": "42fabfded55b08710c4cea1b974bfcb11da53ac7bf4f782f6abe34d4fa18bb44",
       "source_archived": true,
-      "position": 3,
+      "position": 6,
       "published_on": "2026-12-01"
     },
     {
@@ -51,7 +87,7 @@
       ],
       "key": "ae3cfa8cdbba8a0bd49dfdb8379e88ee83deaaab576f984dba1ea573304c2b22",
       "source_archived": true,
-      "position": 4,
+      "position": 7,
       "published_on": "2026-12-01"
     },
     {
@@ -64,7 +100,7 @@
       ],
       "key": "15d8494cce6396e24afc47ce8eddccca5535cdfeb2cfba2a2e0a6e32d73dd95e",
       "source_archived": true,
-      "position": 5,
+      "position": 8,
       "published_on": "2026-11-30"
     },
     {
@@ -77,7 +113,7 @@
       ],
       "key": "27ab5304b48c40a2db5bd0f98244c0da6e144077e4333fadab9b3a66922f63e3",
       "source_archived": true,
-      "position": 6,
+      "position": 9,
       "published_on": "2026-11-30"
     },
     {
@@ -90,7 +126,7 @@
       ],
       "key": "dbf6f2c970633b9056aefa5efea6da91a303ad284cc2566d40a0014d7c5de1de",
       "source_archived": true,
-      "position": 7,
+      "position": 10,
       "published_on": "2026-11-30"
     },
     {
@@ -103,7 +139,7 @@
       ],
       "key": "2311a430c1934fc3b716ff42c2a7f7041e9acd6a61159f9ee387efabb7085f67",
       "source_archived": true,
-      "position": 8,
+      "position": 11,
       "published_on": "2026-11-29"
     },
     {
@@ -116,7 +152,7 @@
       ],
       "key": "d395e736483dc85e051746209e713df47a063e2636eb6e33a437151c535f99c8",
       "source_archived": true,
-      "position": 9,
+      "position": 12,
       "published_on": "2026-11-29"
     },
     {
@@ -130,7 +166,7 @@
       ],
       "key": "6e7b9651d592163aa03257e9538dee19555d81ad8661d85566549565401932e6",
       "source_archived": true,
-      "position": 10,
+      "position": 13,
       "published_on": "2026-11-29"
     },
     {
@@ -143,7 +179,7 @@
       ],
       "key": "3c8b0e8825bf5805096743a0996706cd166582fca004b47f2fea4af8d99e88e4",
       "source_archived": true,
-      "position": 11,
+      "position": 14,
       "published_on": "2026-11-29"
     },
     {
@@ -157,7 +193,7 @@
       ],
       "key": "7987516dbd78be49e2e33fe66a450d267288261b49287236dcf224a1db97d86b",
       "source_archived": true,
-      "position": 12,
+      "position": 15,
       "published_on": "2026-11-29"
     },
     {
@@ -170,7 +206,7 @@
       ],
       "key": "b79393f1b29f1c3fca37471d35bac669a50a8b6b1e6c6492f047115c4bedd229",
       "source_archived": true,
-      "position": 13,
+      "position": 16,
       "published_on": "2026-11-29"
     },
     {
@@ -183,7 +219,7 @@
       ],
       "key": "e151b615bacff1599915c9bf586061e0f2b43e76a9e0695f72b2aeee75853dab",
       "source_archived": true,
-      "position": 14,
+      "position": 17,
       "published_on": "2026-11-28"
     },
     {
@@ -197,7 +233,7 @@
       ],
       "key": "72862c80ba22c59a7c916e1fbdb8ba82ebfe99a67ba9faa918699800e81c3162",
       "source_archived": true,
-      "position": 15,
+      "position": 18,
       "published_on": "2026-11-28"
     },
     {
@@ -211,7 +247,7 @@
       ],
       "key": "91e4f62ad6b2098ffb0c4e2f34d6c941b295be070d1ca31bfa84117c058f36cc",
       "source_archived": true,
-      "position": 16,
+      "position": 19,
       "published_on": "2026-11-28"
     }
   ],
@@ -277,7 +313,10 @@
     "ae3cfa8cdbba8a0bd49dfdb8379e88ee83deaaab576f984dba1ea573304c2b22": true,
     "42fabfded55b08710c4cea1b974bfcb11da53ac7bf4f782f6abe34d4fa18bb44": true,
     "4242205abf2a15dcc75dc2dbd108d9895abda1216b2a760592861fa766a790af": true,
-    "598fe5450b289ddc8237ef7c62ed82b029e66f2ca8f03d6e48cda45934dd618a": true
+    "598fe5450b289ddc8237ef7c62ed82b029e66f2ca8f03d6e48cda45934dd618a": true,
+    "a547c74d22910c19a7707fea8f7881dd9f73be5a66e15f417ab643a132362af1": true,
+    "68beab0d8904e768caf833cb8efdfbea02f9e7a56ccfa266ce68a7db143d5cff": true,
+    "4c1e2bc5bb1c73e9fe2536249feb68b9ebf8073a5557b7486a3bb72fc5a93262": true
   },
   "seeded": true
 }
