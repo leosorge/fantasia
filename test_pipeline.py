@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 from expert_choice import choose_and_adapt, numeric_trail, run_expert
 from main import acknowledge, mark_published, prepare
-from pager import load, render_page, save_state
+from pager import LIMIT, load, render_page, save_state
 from producer import notify
 
 TEXT = ("Il processore quantistico utilizza qubit fisici per eseguire operazioni controllate. "
@@ -18,7 +18,7 @@ CODES = ["1", "2", "3", "4", "5.3", "6.1"]
 class Queue:
     def __init__(self):
         self.items = [{"id": str(i), "version": "1", "name": f"{i}.txt",
-                       "mimeType": "text/plain"} for i in range(14)]
+                       "mimeType": "text/plain"} for i in range(LIMIT + 2)]
         self.outputs = {}
         self.fail = False
 
@@ -47,15 +47,15 @@ class PipelineTests(unittest.TestCase):
             root = Path(directory)
             old = [{"key": f"old{i}", "position": i, "title": f"Vecchia scheda {i} extra",
                     "published_on": "2026-11-23", "format_label": "News", "format_code": "1", "html": f"<p>{i}</p>"}
-                   for i in range(1, 13)]
+                   for i in range(1, LIMIT + 1)]
             save_state({"slots": old, "processed": {}}, root)
             queue = Queue()
             queue.items = queue.items[:3]
             self.assertEqual(prepare(queue, root), 3)
             self.assertEqual([item["title"] for item in load(root / "state_12.json")["slots"]],
-                             ["Scheda 2", "Scheda 1", "Scheda 0", *[card["title"] for card in old[:9]]])
+                             ["Scheda 2", "Scheda 1", "Scheda 0", *[card["title"] for card in old[:-3]]])
             self.assertEqual([name for name, _ in queue.outputs.values()],
-                             [f"Vecchia_scheda_{i}_231126.html" for i in (12, 11, 10)])
+                             [f"Vecchia_scheda_{i}_231126.html" for i in (LIMIT, LIMIT - 1, LIMIT - 2)])
             with patch("main.today", return_value="2026-11-25"):
                 mark_published(root)
             cards = load(root / "state_12.json")["slots"]
@@ -152,14 +152,14 @@ class PipelineTests(unittest.TestCase):
             queue.read = lambda item: "TITOLO\nTitolo reale\n\nSOMMARIO\nSintesi breve.\n\nTESTO\nCorpo.\n\nQUIZ\nDomanda?"
             self.assertEqual(prepare(queue, root), 1)
             cards = load(root / "state_12.json")["slots"]
-            self.assertEqual([c["title"] for c in cards], ["Titolo reale", *[f"Demo {i}" for i in range(1, 12)]])
+            self.assertEqual([c["title"] for c in cards], ["Titolo reale", *[f"Demo {i}" for i in range(1, 13)]])
             self.assertEqual(cards[0]["format_code"], "1")
             self.assertIn("Sintesi breve.", cards[0]["html"])
             self.assertNotIn("Domanda?", cards[0]["html"])
-            self.assertEqual([c["position"] for c in cards], list(range(1, 13)))
-            self.assertEqual([html for _, html in queue.outputs.values()], ["<p>Demo 12</p>"])
+            self.assertEqual([c["position"] for c in cards], list(range(1, 14)))
+            self.assertFalse(queue.outputs)
             self.assertEqual(prepare(queue, root), 0)
-            self.assertEqual(len(queue.outputs), 1)
+            self.assertFalse(queue.outputs)
 
     def test_dispatch(self):
         for code in CODES:
@@ -194,22 +194,22 @@ class PipelineTests(unittest.TestCase):
             with self.assertRaises(OSError):
                 prepare(queue, root)
             self.assertFalse((root / "state_12.json").exists())
-            self.assertEqual(len(queue.items), 14)
+            self.assertEqual(len(queue.items), LIMIT + 2)
             queue.fail = False
-            self.assertEqual(prepare(queue, root), 14)
+            self.assertEqual(prepare(queue, root), LIMIT + 2)
             state = load(root / "state_12.json")
             self.assertEqual([card["title"] for card in state["slots"]],
-                             [f"Scheda {i}" for i in range(13, 1, -1)])
-            self.assertEqual([card["position"] for card in state["slots"]], list(range(1, 13)))
+                             [f"Scheda {i}" for i in range(LIMIT + 1, 1, -1)])
+            self.assertEqual([card["position"] for card in state["slots"]], list(range(1, LIMIT + 1)))
             self.assertEqual(len(queue.outputs), 2)
             docs = root / "docs"
             html = (docs / "index.html").read_text(encoding="utf-8")
-            self.assertEqual(html.count("<iframe "), 12)
+            self.assertEqual(html.count("<iframe "), LIMIT)
             self.assertNotIn("<nav", html)
             self.assertFalse(list(docs.glob("page_*.html")))
             self.assertEqual(prepare(queue, root), 0)
             self.assertEqual(len(queue.outputs), 2)
-            self.assertEqual(acknowledge(queue, root), 14)
+            self.assertEqual(acknowledge(queue, root), LIMIT + 2)
             self.assertEqual(acknowledge(queue, root), 0)
 
 
