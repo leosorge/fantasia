@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qwatdoku · __QWAT_TITLE__</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#ebf6ff;background:#152337;font:15px/1.35 system-ui}
+main{width:min(100%,480px);margin:auto;padding:12px}h1{font-size:1.15rem;margin:0;color:#a8ffe1}
+h2{font-size:1.08rem;margin:.5rem 0}p{margin:.45rem 0}details{margin:.4rem 0}
+.board{width:min(100%,330px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:.6rem auto}
+.tile,.empty{width:100%;aspect-ratio:1;min-width:0;min-height:0;border-radius:10px}
+.tile{display:grid;grid-template-rows:auto minmax(0,1fr);gap:3px;padding:5px;border:1px solid #6c849d;color:inherit;background:#20384e;font:inherit;cursor:pointer}
+.tile span{overflow:auto;overflow-wrap:anywhere;font-size:clamp(.65rem,2.7vw,.85rem)}
+.tile.movable,.tile[aria-pressed=true],button[aria-pressed=true]{border:2px solid #8ef3d5;background:#285247}
+.empty{border:1px dashed #6c849d}button{color:inherit;background:#20384e;border:1px solid #7690a1;border-radius:7px;padding:.4rem .6rem;font:inherit;cursor:pointer}
+button:focus-visible,summary:focus-visible{outline:2px solid #ffdf9a}a{color:#a8ffe1}
+</style>
+<main>
+<h1>Qwatdoku <span title="Metti in ordine i tasselli da 1 a 8. Poi scegli una prova e valuta il titolo.">ⓘ</span></h1>
+<h2>__QWAT_TITLE__</h2>
+<p><strong>Questo titolo regge?</strong></p>
+<button type="button" data-vote="Regge">Regge</button>
+<button type="button" data-vote="Non regge">Non regge</button>
+<p id="vote" role="status"></p>
+<details><summary>Come si gioca</summary>Fai scorrere i tasselli da 1 a 8 verso il vuoto. Quando sono in ordine, tocca la svolta decisiva e conferma il giudizio sotto il titolo.</details>
+<div class="board" aria-label="Griglia scorrevole 3 per 3"></div>
+<button type="button" id="reset">Ricomincia</button>
+<p id="progress" role="status"></p>
+<p id="result" role="status"></p>
+__QWAT_SOURCE__
+</main>
+<script id="data" type="application/json">__QWAT_DATA__</script>
+<script>
+const data = JSON.parse(document.querySelector("#data").textContent);
+const board = document.querySelector(".board");
+const progress = document.querySelector("#progress");
+const result = document.querySelector("#result");
+const vote = document.querySelector("#vote");
+const votes = [...document.querySelectorAll("[data-vote]")];
+const goal = [1,2,3,4,5,6,7,8,0];
+const shuffle = [7,4,3,6,7,4,1,2,5,4,3,0];
+let cells, evidence, complete;
+function swap(a,b) { [cells[a],cells[b]] = [cells[b],cells[a]]; }
+function adjacent(a,b) {
+  return Math.abs(Math.floor(a / 3) - Math.floor(b / 3)) + Math.abs(a % 3 - b % 3) === 1;
+}
+function render(focus) {
+  const blank = cells.indexOf(0);
+  complete = cells.every((value,index) => value === goal[index]);
+  board.replaceChildren();
+  cells.forEach((value,index) => {
+    const cell = document.createElement(value ? "button" : "div");
+    cell.className = value ? "tile" : "empty";
+    if (value) {
+      cell.type = "button";
+      const label = document.createElement("span");
+      label.textContent = data.points[value - 1];
+      cell.append(value,label);
+      cell.classList.toggle("movable",!complete && adjacent(index,blank));
+      if (complete) cell.setAttribute("aria-pressed",String(evidence === value));
+      cell.onclick = () => {
+        if (complete) {
+          evidence = value;
+          result.textContent = "";
+          progress.textContent = "Prova scelta: " + data.points[value - 1];
+        } else if (adjacent(index,blank)) {
+          swap(index,blank);
+          progress.textContent = "";
+        } else {
+          progress.textContent = "Sposta un tassello accanto alla casella libera.";
+          return;
+        }
+        render(value);
+      };
+    } else cell.setAttribute("aria-label","Casella libera");
+    board.append(cell);
+  });
+  if (complete && !evidence) progress.textContent = "Griglia ricomposta. Scegli la svolta decisiva.";
+  if (focus) board.children[cells.indexOf(focus)].focus({preventScroll:true});
+}
+function reset() {
+  cells = goal.slice();
+  for (const index of shuffle) swap(cells.indexOf(0),index);
+  evidence = null;
+  progress.textContent = vote.textContent = result.textContent = "";
+  votes.forEach(button => button.setAttribute("aria-pressed","false"));
+  render();
+}
+votes.forEach(button => button.onclick = () => {
+  const choice = button.dataset.vote;
+  votes.forEach(other => other.setAttribute("aria-pressed",String(other === button)));
+  if (!complete || !evidence) {
+    vote.textContent = "Prima valutazione: " + choice + ". Completa la griglia e scegli una svolta.";
+    return;
+  }
+  if (data.decisive && data.decisive !== evidence) {
+    vote.textContent = "Riesamina le svolte e scegli quella decisiva per il titolo.";
+    return;
+  }
+  vote.textContent = "Il tuo giudizio: " + choice + ".";
+  result.textContent = "Verdetto editoriale: " + data.verdict + ". " + data.points[evidence - 1];
+  result.tabIndex = -1;
+  result.focus();
+});
+document.querySelector("#reset").onclick = reset;
+reset();
+</script>
+</html>

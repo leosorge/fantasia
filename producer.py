@@ -6,6 +6,7 @@ import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from qwatdoku import extract_qwatdoku, section_text
 from drive_io import DriveManager
 from expert_choice import clip, numeric_trail, section_questions
 from translate_it import ItalianTranslator, TranslationError
@@ -27,7 +28,7 @@ def notify(video, translator):
     date = video["published"][:10]
     description = "\n".join(
         f"— {line}" if re.fullmatch(
-            r"TITOLO|FONTE|URL|SOMMARIO|TESTO|CAROUSEL|QUIZ|GIOCO|3D|FRASE[- ]SINTESI|FORMATO|CATEGORIE",
+            r"TITOLO|FONTE|URL|SOMMARIO|TESTO|CAROUSEL|QUIZ|GIOCO|3D|FRASE[- ]SINTESI|FORMATO|CATEGORIE|QWATDOKU",
             line.strip(), re.I,
         ) else line
         for line in description.strip().splitlines()
@@ -96,6 +97,8 @@ def notify(video, translator):
         ("3D", f"Scena: {scene}\nSoggetto: {title}\nDidascalia: {synopsis}"),
         ("FRASE-SINTESI", synopsis),
     ]
+    if qwatdoku := extract_qwatdoku(title, description):
+        sections.append(("QWATDOKU", section_text(qwatdoku).split("\n", 1)[1]))
     return "\n\n".join(f"{heading}\n{value}".rstrip() for heading, value in sections) + "\n"
 
 

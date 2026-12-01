@@ -58,7 +58,7 @@ textarea[data-key="TESTO"]{min-height:9rem}textarea[data-key="QUIZ"],textarea[da
 <article>
 <h2></h2>
 <div class="controls">
-<label>Formato <select class="format"><option value="1">News</option><option value="2">Quiz</option><option value="3">Carousel</option><option value="4">Game-PIP</option><option value="5">3D</option><option value="6">Quote Card</option></select></label>
+<label>Formato <select class="format"><option value="1">News</option><option value="2">Quiz</option><option value="3">Carousel</option><option value="4">Game-PIP</option><option value="5">3D</option><option value="6">Quote Card</option><option value="7">Qwatdoku</option></select></label>
 <label>Lingua di pubblicazione <select class="language"><option value="it">Italiano</option><option value="en">Inglese</option><option value="zh">Cinese</option><option value="ja">Giapponese</option></select></label>
 </div>
 <div class="fields"></div>
@@ -89,7 +89,7 @@ textarea[data-key="TESTO"]{min-height:9rem}textarea[data-key="QUIZ"],textarea[da
 </template>
 <script>
 "use strict";
-const sections = ["TITOLO","FONTE","CATEGORIE","SOMMARIO","TESTO","CAROUSEL","QUIZ","GIOCO","3D","FRASE-SINTESI"];
+const sections = ["TITOLO","FONTE","CATEGORIE","SOMMARIO","TESTO","CAROUSEL","QUIZ","GIOCO","3D","FRASE-SINTESI","QWATDOKU"];
 const cards = document.querySelector("#cards");
 const source = document.querySelector("#source");
 const request = document.querySelector("#request");
@@ -417,7 +417,7 @@ document.querySelector("#file").addEventListener("change", async event => {
   const file = event.target.files[0];
   if (!file) return;
   const parts = (await file.text()).replace(/^\uFEFF/,"").replace(/\r\n/g,"\n")
-    .split(/^(TITOLO|FONTE|CATEGORIE|SOMMARIO|TESTO|CAROUSEL|QUIZ|GIOCO|3D|FRASE[- ]SINTESI|MANIFEST-CAROUSEL)[ \t]*$/gmi);
+    .split(/^(TITOLO|FONTE|CATEGORIE|SOMMARIO|TESTO|CAROUSEL|QUIZ|GIOCO|3D|FRASE[- ]SINTESI|MANIFEST-CAROUSEL|QWATDOKU)[ \t]*$/gmi);
   for (const variant of variants) {
     for (const field of Object.values(variant.fields)) field.value = "";
     for (let i=1; i<parts.length; i+=2) {
@@ -442,7 +442,7 @@ document.querySelector("#file").addEventListener("change", async event => {
 cards.addEventListener("change", () => {
   selected();
   const code = feed.find(item => item.key === cards.value)?.format_code[0];
-  if ("123456".includes(code ?? "0")) {
+  if ("1234567".includes(code ?? "0")) {
     variants[0].format.value = code;
     variants[0].render();
   }

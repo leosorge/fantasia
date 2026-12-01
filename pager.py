@@ -147,6 +147,19 @@ function filter() {
   }
   status.textContent = count ? count + " di " + cards.length + " schede" : "Nessuna scheda corrispondente";
 }
+document.querySelectorAll(".qwat-toggle").forEach(button => {
+  const section = button.closest(".feed-card");
+  const original = section.querySelector("iframe");
+  let game;
+  button.addEventListener("click", () => {
+    const active = button.getAttribute("aria-pressed") === "true";
+    if (!game) game = section.querySelector("template").content.firstElementChild.cloneNode(true);
+    if (active) game.replaceWith(original);
+    else original.replaceWith(game);
+    button.setAttribute("aria-pressed", String(!active));
+    button.textContent = active ? "Gioca a Qwatdoku" : "Torna alla scheda";
+  });
+});
 query.addEventListener("input", filter);
 category.addEventListener("change", filter);
 </script>"""
@@ -161,11 +174,15 @@ main{display:grid;grid-template-columns:repeat(3,minmax(0,480px));gap:18px 12px}
 iframe{display:block;width:100%;aspect-ratio:4/5;border:0;border-radius:10px;background:#162a3a}
 .feed-filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:12px 0}
 .feed-filters input,.feed-filters select{font:inherit;color:inherit;background:#162a3a;border:1px solid #597787;border-radius:6px;padding:6px;max-width:100%}
+.qwat-toggle{margin-top:5px;font:inherit;color:#a8ffe1;background:#192e41;border:1px solid #688496;border-radius:6px;padding:4px 8px;cursor:pointer}
 .card-label{position:relative}.category-tip{display:none;position:absolute;z-index:2;top:100%;left:0;padding:8px 10px;background:#192e41;color:#fff;border:1px solid #688496;border-radius:6px;font-size:13px;margin:1px 0;pointer-events:none}
 .feed-card:hover .category-tip,.feed-card:focus-within .category-tip{display:block}
 @media(max-width:1050px){main{grid-template-columns:repeat(2,minmax(0,480px))}}
 @media(max-width:660px){main{grid-template-columns:minmax(0,480px)}}
 """
+
+
+from qwatdoku import render_qwatdoku
 
 
 def render_page(slots, heading="FANTASIA", groups=None):
@@ -179,6 +196,12 @@ def render_page(slots, heading="FANTASIA", groups=None):
         available.update(dict.fromkeys(categories))
         tooltip = ", ".join(categories)
         search_text = " ".join((item["title"], item["format_label"], tooltip))
+        game_button = ""
+        if item.get("qwatdoku") and item["format_code"] != "7":
+            game = render_qwatdoku(item["qwatdoku"])
+            game_button = ('<button type="button" class="qwat-toggle" aria-pressed="false">Gioca a Qwatdoku</button>'
+                           f'<template><iframe title="Qwatdoku" sandbox="allow-scripts" '
+                           f'srcdoc="{escape(game, quote=True)}"></iframe></template>')
         cards.append(f'<section class="feed-card" tabindex="0" aria-describedby="category-{item["position"]}" '
                      f'data-categories="{escape(json.dumps(categories, ensure_ascii=False), quote=True)}" '
                      f'data-search="{escape(search_text, quote=True)}">'
@@ -186,7 +209,7 @@ def render_page(slots, heading="FANTASIA", groups=None):
                      f'<p class="category-tip" id="category-{item["position"]}">{escape(tooltip)}</p></div>'
                      f'<iframe title="{escape(item["title"])}" '
                      'loading="lazy" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" '
-                     f'srcdoc="{escape(item["html"], quote=True)}"></iframe></section>')
+                     f'srcdoc="{escape(item["html"], quote=True)}"></iframe>{game_button}</section>')
     options = "".join(f'<option value="{escape(name, quote=True)}">{escape(name)}</option>' for name in available)
     filters = ('<div class="feed-filters"><label>Cerca <input id="feed-search" type="search" '
                'placeholder="Titolo o categoria"></label><label>Categoria <select id="feed-category">'

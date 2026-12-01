@@ -1,0 +1,97 @@
+FANTASIA NEWS v1
+Specifica del file di ingresso
+
+Ogni file .txt in FANTASIA/news contiene una notizia e il materiale necessario per sette formati. Il produttore compila le sezioni. Il router sceglie il formato da pubblicare.
+
+REGOLE
+- Codifica UTF-8. Ogni intestazione occupa una riga propria. Una riga vuota separa i blocchi ripetuti.
+- TITOLO: una riga con il titolo editoriale.
+- FONTE: URL HTTPS della fonte originale.
+- CATEGORIE: una categoria per riga. Il produttore le ricava dalle corrispondenze in Qlist.txt e dai canali monitorati. Il campo può essere vuoto se la notizia non ha una categoria assegnata. L’elenco e le parole chiave si gestiscono dal pannello di Fantasia; il feed mostra le categorie al passaggio del mouse e le usa per filtrare i risultati.
+- SOMMARIO: una o due frasi che spiegano la notizia e perché conta.
+- TESTO: testo completo, leggibile in autonomia e suddiviso in paragrafi.
+- CAROUSEL: almeno tre blocchi con titolo breve e una o due frasi ciascuno. Il titolo della notizia fa da copertina.
+- MANIFEST-CAROUSEL: sezione facoltativa contenente il manifest JSON di Carousel Builder. Per pubblicare il formato Carousel su un nuovo sorgente strutturato serve un manifest con prova visiva approvata. Le direzioni ammesse sono Fotografico (photographic), Disegnato a mano (hand-drawn), Collage illustrato (illustrated-collage) ed Editoriale geometrico (editorial-geometric). Se presente, la copertina è indicata da un URL HTTPS pubblico.
+- QUIZ: almeno una domanda, idealmente tre. Ogni domanda ha tre opzioni, una sola risposta corretta e una breve spiegazione.
+- GIOCO: tre frasi da completare con un numero o una percentuale. Le opzioni dei tre bivi sono rispettivamente A/B, B/C e A/B/C. Ogni bivio ha una sola risposta corretta.
+- 3D: Scena è una descrizione libera su una riga di ciò che va rappresentato in un modello tridimensionale ruotabile. Il produttore la ricava automaticamente dal titolo e dal contenuto. Descrivere il soggetto e gli elementi visivi rilevanti, con la loro disposizione quando è nota. Soggetto e Didascalia restano campi separati. La scheda mostra un estratto scorrevole di TESTO e il link alla fonte su una riga dedicata.
+- I sorgenti storici con Scena: processore, reticolo o satellite restano compatibili.
+- FRASE-SINTESI: frase autonoma per la Quote Card. Attribuire le citazioni letterali.
+- I dati da cui dipendono le risposte di quiz e gioco compaiono in TESTO e sono verificabili in FONTE.
+- Se la fonte offre meno di tre dati numerici, cercare una fonte più completa oppure consegnare una sezione GIOCO incompleta. Il router esclude Game-PIP in questo secondo caso.
+- Il produttore automatico omette FORMATO. La selezione spetta al router.
+
+CATEGORIE AMMESSE
+- Quantum computer lanciati o annunciati
+- Chip e dispositivi
+- Stack software
+- Applicazioni di utenti
+- Canali seguiti (assegnata automaticamente ai video dei canali monitorati)
+
+ESEMPIO (DATI FITTIZI)
+
+TITOLO
+Un processore sperimentale per la correzione degli errori
+
+FONTE
+https://example.org/prova-processore
+
+CATEGORIE
+Chip e dispositivi
+
+SOMMARIO
+Un laboratorio ha sperimentato un processore con 24 unità dedicate alla correzione degli errori. Nelle prove ha misurato consumi inferiori del 15% rispetto al prototipo precedente.
+
+TESTO
+Il laboratorio ha integrato nel processore 24 unità dedicate alla correzione degli errori. Le unità svolgono questa funzione durante l’elaborazione.
+
+Nelle prove il consumo è sceso del 15% rispetto al prototipo precedente. Il laboratorio ha ripetuto la misura in 8 sessioni.
+
+CAROUSEL
+24 unità dedicate
+Il processore integra unità specifiche per la correzione degli errori.
+
+Consumi inferiori del 15%
+Il confronto è con il prototipo precedente.
+
+Otto sessioni di prova
+Il laboratorio ha ripetuto la misura in 8 sessioni.
+
+QUIZ
+Domanda: A che cosa servono le 24 unità dedicate?
+A: Alla traduzione dei programmi
+B: Alla correzione degli errori
+C: Alla memorizzazione dei risultati
+Risposta: B
+Spiegazione: Le unità correggono gli errori durante l’elaborazione.
+
+GIOCO
+Frase: Il processore integra ___ unità dedicate.
+A: 18
+B: 24
+Risposta: B
+
+Frase: Il consumo è sceso del ___ rispetto al prototipo precedente.
+B: 15%
+C: 20%
+Risposta: B
+
+Frase: Il laboratorio ha ripetuto la misura in ___ sessioni.
+A: 8
+B: 6
+C: 12
+Risposta: A
+
+3D
+Scena: Un processore sperimentale su un banco di laboratorio, con un chip centrale e unità di correzione disposte in griglia intorno al chip.
+Soggetto: Processore con unità dedicate alla correzione degli errori
+Didascalia: Le unità dedicate operano durante l’elaborazione.
+
+FRASE-SINTESI
+Il processore dedica 24 unità alla correzione degli errori durante l’elaborazione.
+
+QWATDOKU (formato 7)
+La sezione contiene Titolo, le otto svolte numerate (1: … fino a 8: …), Decisivo (1–8) e Verdetto (Regge, Non regge, Da verificare).
+Per scegliere le svolte, ricostruire il percorso dal tema e dal soggetto al metodo, al risultato e al suo limite. Tenere solo elementi distinti che incidono sulla lettura del titolo, nell’ordine in cui aiutano a interpretarlo. Attribuire al testo ogni risultato riferito e segnalare la verifica che manca. La svolta decisiva è quella che, da sola, spiega il verdetto.
+Il produttore automatico estrae otto passaggi distinti in ordine di apparizione quando sono disponibili, escludendo URL, minutaggi e metadati generici. Se i passaggi sono più di otto, li campiona lungo tutto il testo. In una bozza automatica, Decisivo: - e Verdetto: Da verificare. Se mancano otto passaggi adatti, la sezione è omessa. Le schede editoriali possono comunque pubblicare gli altri formati.
+La griglia 3×3 mostra otto celle quadrate con angoli arrotondati e una casella libera. Il lettore ricompone le svolte, seleziona la prova decisiva e valuta il titolo.

@@ -20,6 +20,9 @@ def translate_payload(payload, target):
     for key in ("plain", "summary", "synthesis", "scene_details"):
         payload[key] = translator.translate_text(payload[key])
     payload["blocks"] = [translator.translate_text(block) for block in payload["blocks"]]
+    if game := payload.get("qwatdoku"):
+        game["title"] = translator.translate_text(game["title"])
+        game["points"] = [translator.translate_text(point) for point in game["points"]]
     for question in payload["questions"]:
         parts = re.split(r"(_{3,4})", question["t"])
         question["t"] = "".join(part if part.startswith("___") else translator.translate_text(part)

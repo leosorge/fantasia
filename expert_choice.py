@@ -8,7 +8,9 @@ from pathlib import Path
 from random import choice, randint
 from urllib.parse import urlsplit
 
-LABELS = {"1": "News", "2": "Quiz", "3": "Carousel", "4": "Game-PIP",
+from qwatdoku import extract_qwatdoku, parse_qwatdoku, render_qwatdoku
+
+LABELS = {"7": "Qwatdoku", "1": "News", "2": "Quiz", "3": "Carousel", "4": "Game-PIP",
           "5.1": "3D", "5.2": "3D", "5.3": "3D", "5.4": "3D",
           "6.1": "American Comics", "6.2": "Prism", "6.3": "Beatles · Son of Flowers"}
 SCENES = {"5.1": "chip", "5.2": "lattice", "5.3": "satellite", "5.4": "described"}
@@ -57,14 +59,14 @@ def safe_url(value):
 def parse_source(text):
     text = text.strip()
     if re.match(r"TITOLO[ \t]*\r?\n", text, re.I):
-        parts = re.split(r"(?mi)^(TITOLO|SOMMARIO|TESTO|QUIZ|FRASE[- ]SINTESI|FONTE|URL|FORMATO|CAROUSEL|GIOCO|3D|CATEGORIE|MANIFEST-CAROUSEL)[ \t]*\r?$", text)
+        parts = re.split(r"(?mi)^(TITOLO|SOMMARIO|TESTO|QUIZ|FRASE[- ]SINTESI|FONTE|URL|FORMATO|CAROUSEL|GIOCO|3D|CATEGORIE|MANIFEST-CAROUSEL|QWATDOKU)[ \t]*\r?$", text)
         sections = {parts[i].lower(): parts[i + 1].strip() for i in range(1, len(parts), 2)}
         body = sections.get("testo") or sections.get("sommario")
         if body and sections.get("titolo"):
             fields = {"titolo": sections["titolo"], "sommario": sections.get("sommario", ""), "formato": sections.get("formato", ""),
                       "categorie": sections.get("categorie", ""),
                       "sintesi": sections.get("frase-sintesi") or sections.get("frase sintesi", "")}
-            if sections.keys() & {"carousel", "gioco", "3d", "manifest-carousel"}:
+            if sections.keys() & {"carousel", "gioco", "3d", "manifest-carousel", "qwatdoku"}:
                 fields["news_v1"] = sections
             if source := sections.get("fonte") or sections.get("url"):
                 fields["fonte"] = source
@@ -229,6 +231,9 @@ def choose_and_adapt(raw_text, source_name, forced_choice=None):
         "",
     )
     structured = fields.get("news_v1")
+    section = (structured or {}).get("qwatdoku", "")
+    qwatdoku = (parse_qwatdoku(section) if section else
+                extract_qwatdoku(fields.get("titolo") or fields.get("title") or title, editorial))
     manifest = None
     automatic_carousel = False
     scene_details = ""
@@ -251,7 +256,7 @@ def choose_and_adapt(raw_text, source_name, forced_choice=None):
         if scene_code and scene.get("soggetto") and scene.get("didascalia"):
             scene_details = f'{scene["soggetto"]}\n{scene["didascalia"]}'
         synthesis = fields["sintesi"]
-        eligible = ["1"]
+        eligible = ["1", "7"] if qwatdoku else ["1"]
         if questions:
             eligible.append("2")
         if carousel_ok:
@@ -283,7 +288,7 @@ def choose_and_adapt(raw_text, source_name, forced_choice=None):
         elif questions and re.search(r"\b(quiz|esercizio|test)\b", hint):
             code = "2"
         else:
-            eligible = ["1"]
+            eligible = ["1", "7"] if qwatdoku else ["1"]
             if questions:
                 eligible.append("2")
             if len(trail) == 3:
@@ -299,7 +304,9 @@ def choose_and_adapt(raw_text, source_name, forced_choice=None):
     if code == "5.4" and not scene_description:
         raise ValueError("3D: serve una descrizione libera nel campo Scena")
     if code not in LABELS:
-        raise ValueError("Formato ammesso: 1–6 oppure una variante esplicita da 5.1 a 5.3 o da 6.1 a 6.3")
+        raise ValueError("Formato ammesso: 1–7 oppure una variante esplicita da 5.1 a 5.3 o da 6.1 a 6.3")
+    if code == "7" and not qwatdoku:
+        raise ValueError("Qwatdoku: servono otto svolte distinte")
     if code == "2" and not questions:
         raise ValueError("quiz: servono frasi abbastanza lunghe e termini distinti")
     if code == "4" and len(trail) != 3:
@@ -310,7 +317,7 @@ def choose_and_adapt(raw_text, source_name, forced_choice=None):
         raise ValueError("Carousel: usa Narrativo, A sezioni o Verbatim")
     return {"format_code": code, "format_label": LABELS[code], "title": title,
             "source_name": source_name, "source": source, "plain": plain,
-            "summary": fields.get("sommario", ""), "synthesis": synthesis,
+            "qwatdoku": qwatdoku, "summary": fields.get("sommario", ""), "synthesis": synthesis,
             "blocks": blocks, "body": body, "questions": trail if code == "4" else questions,
             "theme": "sectional" if structured else themes.get(theme, "narrative"),
             "structured": bool(structured), "scene_details": scene_details,
@@ -497,7 +504,9 @@ def run_expert(payload, *, preview=False):
     code = payload["format_code"]
     title = escape(payload["title"])
     source = source_link(payload)
-    if code in SCENES:
+    if code == "7":
+        card = render_qwatdoku(payload["qwatdoku"], source)
+    elif code in SCENES:
         settings = js_data({"scene": SCENES[code], "description": payload.get("scene_description", ""),
                             "color": "#24b8ad", "speed": 1})
         body = "\n\n".join(part for part in (payload.get("scene_details"), payload["body"]) if part)
@@ -593,4 +602,4 @@ def run_expert(payload, *, preview=False):
             panels = '<div class="comic-panels" aria-hidden="true"><span></span><span></span><span></span></div>' if comics else ""
             card = document(payload["title"], f'<main class="{"comics" if comics else "news"}"><h1>{title}</h1>{panels}'
                             f'<div class="body"><{tag}>{text}</{tag}></div>{source}</main>')
-    return {key: payload[key] for key in ("format_code", "format_label", "title")} | {"html": card, "categories": payload.get("categories", [])}
+    return {key: payload[key] for key in ("format_code", "format_label", "title")} | {"html": card, "categories": payload.get("categories", []), "qwatdoku": payload.get("qwatdoku")}
