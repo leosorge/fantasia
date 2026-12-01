@@ -21,6 +21,17 @@ function render(){
   if(i===questions.length){
     add("h2","Quiz completato");
     add("p",score+" / "+questions.length+" risposte corrette");
+    if(score>=4){
+      add("p","OK!").className="quiz-badge";
+    }else{
+      const source=document.querySelector("footer a[href]");
+      if(source){
+        const link=add("a","Vuoi approfondire?");
+        link.href=source.href;
+        link.target="_blank";
+        link.rel="noopener noreferrer";
+      }
+    }
     button("Ricomincia",()=>{i=0;score=0;render();},navigation).focus();
     return;
   }

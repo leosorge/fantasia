@@ -33,7 +33,7 @@ def prepare(drive, root):
     for card in state["slots"]:
         if card["format_code"].startswith("5."):
             card["html"] = update_legacy_3d(card["html"])
-        elif card["format_code"] == "2" and 'id="quiz-navigation"' not in card["html"]:
+        elif card["format_code"] == "2" and 'className="quiz-badge"' not in card["html"]:
             if card.get("source_archived") and hasattr(drive, "archived_text_item"):
                 item = drive.archived_text_item(card["key"])
                 if item:
