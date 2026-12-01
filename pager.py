@@ -1,4 +1,4 @@
-"""Stato persistente e feed a rotazione di dodici schede."""
+"""Stato persistente e feed a rotazione di ventiquattro schede."""
 import base64
 import hashlib
 import json
@@ -10,7 +10,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-LIMIT = 12
+LIMIT = 24
 
 
 def receipt(item, body=None):
@@ -84,8 +84,8 @@ def initialize_feed(state, demo_path, archive):
         return
     parser = DemoFrames()
     parser.feed(source)
-    if len(parser.cards) != LIMIT:
-        raise ValueError("La pagina demo di partenza non contiene 12 schede.")
+    if not 1 <= len(parser.cards) <= LIMIT:
+        raise ValueError(f"La pagina demo di partenza deve contenere da 1 a {LIMIT} schede.")
     combined = state["slots"] + parser.cards
     for card in reversed(combined[LIMIT:]):
         archive_card(card, archive)
@@ -185,7 +185,7 @@ def render_page(slots, heading="FANTASIA", groups=None):
                      f'<div class="card-label"><h2>{escape(label)}</h2>'
                      f'<p class="category-tip" id="category-{item["position"]}">{escape(tooltip)}</p></div>'
                      f'<iframe title="{escape(item["title"])}" '
-                     'sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" '
+                     'loading="lazy" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" '
                      f'srcdoc="{escape(item["html"], quote=True)}"></iframe></section>')
     options = "".join(f'<option value="{escape(name, quote=True)}">{escape(name)}</option>' for name in available)
     filters = ('<div class="feed-filters"><label>Cerca <input id="feed-search" type="search" '
