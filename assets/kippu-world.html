@@ -2,7 +2,7 @@
 <html lang="it">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>__KIPPU_TITLE__</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#142722;color:#fff8db;font:16px system-ui,sans-serif}main{max-width:1040px;margin:auto;padding:24px clamp(12px,3vw,32px)}header{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}h1{font-size:clamp(23px,5vw,40px);margin:0}.article-title{position:sticky;top:0;z-index:2;background:#142722;padding:8px 0;font-size:clamp(16px,3.2vw,30px);line-height:1.15}.hud{display:flex;gap:18px;flex-wrap:wrap;color:#eaffb8;font-weight:700}progress{width:100%;height:11px;accent-color:#edb649;margin:8px 0;display:block}.stage{position:relative;overflow:hidden;border-radius:16px;background:#9fdfcb}canvas{width:100%;height:auto;display:block}.overlay{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#102620b8;padding:12px}.overlay[hidden]{display:none}.overlay h2,.overlay p{margin:4px 0 12px}.overlay button{justify-self:center}button{font:inherit;font-weight:750;border:0;border-radius:8px;background:#dff29a;color:#172822;padding:10px 16px;cursor:pointer;touch-action:none}button:focus-visible{outline:3px solid #f6bd52;outline-offset:3px}.controls{display:flex;justify-content:center;gap:8px;margin-top:12px;flex-wrap:wrap}.controls button{background:#304d42;color:#fff8db}.controls button.active{background:#efbf64;color:#172822}.rewards{display:flex;gap:8px;flex-wrap:wrap;padding:0;list-style:none}.rewards li{background:#253e34;border-radius:8px;padding:7px 11px}.rewards li[aria-current=true]{background:#eac274;color:#1c2c23}@media(max-width:480px){canvas{min-height:180px}.overlay p{font-size:14px}.overlay h2{font-size:20px}}
+*{box-sizing:border-box}body{margin:0;background:#142722;color:#fff8db;font:16px system-ui,sans-serif}main{max-width:1040px;margin:auto;padding:24px clamp(12px,3vw,32px)}header{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}h1{font-size:clamp(23px,5vw,40px);margin:0}.article-title{position:sticky;top:0;z-index:2;background:#142722;padding:8px 0;font-size:clamp(16px,3.2vw,30px);line-height:1.15}.hud{display:flex;gap:18px;flex-wrap:wrap;color:#eaffb8;font-weight:700}progress{width:100%;height:11px;accent-color:#edb649;margin:8px 0;display:block}.stage{position:relative;overflow:hidden;border-radius:16px;background:#9fdfcb}canvas{width:100%;height:auto;display:block}.overlay{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#102620b8;padding:12px}.overlay[hidden]{display:none}.overlay h2,.overlay p{margin:4px 0 12px}.overlay button{justify-self:center}.overlay #music{margin-top:5px;padding:4px 10px;font-size:13px}button{font:inherit;font-weight:750;border:0;border-radius:8px;background:#dff29a;color:#172822;padding:10px 16px;cursor:pointer;touch-action:none}button:focus-visible{outline:3px solid #f6bd52;outline-offset:3px}.controls{display:flex;justify-content:center;gap:8px;margin-top:12px;flex-wrap:wrap}.controls button{background:#304d42;color:#fff8db}.controls button.active{background:#efbf64;color:#172822}.rewards{display:flex;gap:8px;flex-wrap:wrap;padding:0;list-style:none}.rewards li{background:#253e34;border-radius:8px;padding:7px 11px}.rewards li[aria-current=true]{background:#eac274;color:#1c2c23}@media(max-width:480px){canvas{min-height:180px}.overlay p{font-size:14px}.overlay h2{font-size:20px}}
 .article-title{color:#fff;-webkit-text-stroke:2px #e42b36;paint-order:stroke fill;text-shadow:0 3px #a51c24;font-size:clamp(45px,9vw,86px);text-align:center}.subtitle{text-align:center;margin:3px 0 16px}#quizHud{color:#fff5ca;min-height:1.5em}
 main{padding:10px 12px}.article-title{position:static;padding:0;font-size:clamp(34px,10vw,62px)}
 .subtitle{margin:2px 0 8px;overflow-wrap:anywhere}.hud{gap:4px 10px;font-size:12px}
@@ -15,8 +15,8 @@ main>p:not(.subtitle){font-size:13px;margin:6px 0}footer a{color:#eaffb8}
 <header><div class="hud"><span id="coins">Monete buone 0</span><span id="badCoins">Monete nere 0</span><span id="speed">Velocità normale</span><span id="time">0,0 s</span></div></header>
 <progress id="distance" max="3150" value="0" aria-label="Avanzamento verso il traguardo"></progress>
 <div class="stage"><canvas width="960" height="485" aria-label="Percorso con superficie, cielo e sottosuolo"></canvas>
-<div class="overlay" id="overlay"><h2 id="headline">Pronto a partire?</h2><p id="detail">Pip corre da solo. Alcune monete diventano nere quando le raccogli. Solo le buone valgono per il premio.</p><button id="start">Gioca</button></div></div>
-<div class="controls"><button data-key="ArrowLeft">← Rallenta</button><button data-key="ArrowUp">↑ Salta / Sali</button><button data-key="ArrowDown">↓ Scendi</button><button data-key="ArrowRight">→ Accelera</button><button id="music" type="button" aria-pressed="true">Musica attiva</button></div>
+<div class="overlay" id="overlay"><h2 id="headline">Pronto a partire?</h2><p id="detail">Pip corre da solo. Alcune monete diventano nere quando le raccogli. Solo le buone valgono per il premio.</p><button id="start">Gioca</button><button id="music" type="button" aria-pressed="true">Musica</button></div></div>
+<div class="controls"><button data-key="ArrowLeft">← Rallenta</button><button data-key="ArrowUp">↑ Salta / Sali</button><button data-key="ArrowDown">↓ Scendi</button><button data-key="ArrowRight">→ Accelera</button></div>
 <p>Scegli la risposta seguendo il suo ramo. Ai bivi tieni premuto ↑ per salire o ↓ per scendere. Per scegliere la superficie, prosegui dritto. Usa ← e → per regolare la velocità.</p>
 <p id="current-question"></p><p id="quizHud" aria-live="polite"></p><ul id="rewards" class="rewards" aria-label="Ricompense per numero di monete buone"></ul>
 __KIPPU_SOURCE__</main>
@@ -154,7 +154,6 @@ function stopMusic(){
 musicButton.onclick=()=>{
  musicOn=!musicOn;
  musicButton.setAttribute('aria-pressed',String(musicOn));
- musicButton.textContent=musicOn?'Musica attiva':'Musica disattivata';
  if(musicOn&&running)startMusic();else stopMusic();
 };
 for(const prize of prizes){
@@ -375,7 +374,7 @@ function end(){
  ui.rewards.children[prizes.indexOf(prize)].setAttribute('aria-current','true');
  ui.headline.textContent=prize.label;
  ui.detail.textContent='Risposte corrette: '+runner.answers.filter(Boolean).length+'/3 · Buone: '+runner.good.length+' · Nere: '+runner.bad.length+' · Raccolte: '+runner.grabbed.size+'/'+runner.course.length+' · '+ui.time.textContent;
- ui.start.textContent='Rigioca';ui.overlay.hidden=false;ui.start.focus();
+ ui.start.textContent='Rigioca';ui.start.after(musicButton);ui.overlay.hidden=false;ui.start.focus();
 }
 function frame(now){
  if(!running)return;
@@ -387,7 +386,7 @@ function frame(now){
 ui.start.onclick=()=>{
  cancelAnimationFrame(raf);clearControls();runner=fresh();last=0;
  for(const li of ui.rewards.children)li.removeAttribute('aria-current');
- ui.overlay.hidden=true;running=true;startMusic();hud();paint();raf=requestAnimationFrame(frame);
+ document.querySelector('.controls').append(musicButton);ui.overlay.hidden=true;running=true;startMusic();hud();paint();raf=requestAnimationFrame(frame);
 };
 runner=fresh();hud();paint();
 </script>

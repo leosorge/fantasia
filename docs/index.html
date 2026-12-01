@@ -655,7 +655,7 @@ reset();
 &lt;html lang=&quot;it&quot;&gt;
 &lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;Il Quantum AI di Google ha appena fermato il mondo!&lt;/title&gt;
 &lt;style&gt;
-*{box-sizing:border-box}body{margin:0;background:#142722;color:#fff8db;font:16px system-ui,sans-serif}main{max-width:1040px;margin:auto;padding:24px clamp(12px,3vw,32px)}header{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}h1{font-size:clamp(23px,5vw,40px);margin:0}.article-title{position:sticky;top:0;z-index:2;background:#142722;padding:8px 0;font-size:clamp(16px,3.2vw,30px);line-height:1.15}.hud{display:flex;gap:18px;flex-wrap:wrap;color:#eaffb8;font-weight:700}progress{width:100%;height:11px;accent-color:#edb649;margin:8px 0;display:block}.stage{position:relative;overflow:hidden;border-radius:16px;background:#9fdfcb}canvas{width:100%;height:auto;display:block}.overlay{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#102620b8;padding:12px}.overlay[hidden]{display:none}.overlay h2,.overlay p{margin:4px 0 12px}.overlay button{justify-self:center}button{font:inherit;font-weight:750;border:0;border-radius:8px;background:#dff29a;color:#172822;padding:10px 16px;cursor:pointer;touch-action:none}button:focus-visible{outline:3px solid #f6bd52;outline-offset:3px}.controls{display:flex;justify-content:center;gap:8px;margin-top:12px;flex-wrap:wrap}.controls button{background:#304d42;color:#fff8db}.controls button.active{background:#efbf64;color:#172822}.rewards{display:flex;gap:8px;flex-wrap:wrap;padding:0;list-style:none}.rewards li{background:#253e34;border-radius:8px;padding:7px 11px}.rewards li[aria-current=true]{background:#eac274;color:#1c2c23}@media(max-width:480px){canvas{min-height:180px}.overlay p{font-size:14px}.overlay h2{font-size:20px}}
+*{box-sizing:border-box}body{margin:0;background:#142722;color:#fff8db;font:16px system-ui,sans-serif}main{max-width:1040px;margin:auto;padding:24px clamp(12px,3vw,32px)}header{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}h1{font-size:clamp(23px,5vw,40px);margin:0}.article-title{position:sticky;top:0;z-index:2;background:#142722;padding:8px 0;font-size:clamp(16px,3.2vw,30px);line-height:1.15}.hud{display:flex;gap:18px;flex-wrap:wrap;color:#eaffb8;font-weight:700}progress{width:100%;height:11px;accent-color:#edb649;margin:8px 0;display:block}.stage{position:relative;overflow:hidden;border-radius:16px;background:#9fdfcb}canvas{width:100%;height:auto;display:block}.overlay{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#102620b8;padding:12px}.overlay[hidden]{display:none}.overlay h2,.overlay p{margin:4px 0 12px}.overlay button{justify-self:center}.overlay #music{margin-top:5px;padding:4px 10px;font-size:13px}button{font:inherit;font-weight:750;border:0;border-radius:8px;background:#dff29a;color:#172822;padding:10px 16px;cursor:pointer;touch-action:none}button:focus-visible{outline:3px solid #f6bd52;outline-offset:3px}.controls{display:flex;justify-content:center;gap:8px;margin-top:12px;flex-wrap:wrap}.controls button{background:#304d42;color:#fff8db}.controls button.active{background:#efbf64;color:#172822}.rewards{display:flex;gap:8px;flex-wrap:wrap;padding:0;list-style:none}.rewards li{background:#253e34;border-radius:8px;padding:7px 11px}.rewards li[aria-current=true]{background:#eac274;color:#1c2c23}@media(max-width:480px){canvas{min-height:180px}.overlay p{font-size:14px}.overlay h2{font-size:20px}}
 .article-title{color:#fff;-webkit-text-stroke:2px #e42b36;paint-order:stroke fill;text-shadow:0 3px #a51c24;font-size:clamp(45px,9vw,86px);text-align:center}.subtitle{text-align:center;margin:3px 0 16px}#quizHud{color:#fff5ca;min-height:1.5em}
 main{padding:10px 12px}.article-title{position:static;padding:0;font-size:clamp(34px,10vw,62px)}
 .subtitle{margin:2px 0 8px;overflow-wrap:anywhere}.hud{gap:4px 10px;font-size:12px}
@@ -668,8 +668,8 @@ main&gt;p:not(.subtitle){font-size:13px;margin:6px 0}footer a{color:#eaffb8}
 &lt;header&gt;&lt;div class=&quot;hud&quot;&gt;&lt;span id=&quot;coins&quot;&gt;Monete buone 0&lt;/span&gt;&lt;span id=&quot;badCoins&quot;&gt;Monete nere 0&lt;/span&gt;&lt;span id=&quot;speed&quot;&gt;Velocità normale&lt;/span&gt;&lt;span id=&quot;time&quot;&gt;0,0 s&lt;/span&gt;&lt;/div&gt;&lt;/header&gt;
 &lt;progress id=&quot;distance&quot; max=&quot;3150&quot; value=&quot;0&quot; aria-label=&quot;Avanzamento verso il traguardo&quot;&gt;&lt;/progress&gt;
 &lt;div class=&quot;stage&quot;&gt;&lt;canvas width=&quot;960&quot; height=&quot;485&quot; aria-label=&quot;Percorso con superficie, cielo e sottosuolo&quot;&gt;&lt;/canvas&gt;
-&lt;div class=&quot;overlay&quot; id=&quot;overlay&quot;&gt;&lt;h2 id=&quot;headline&quot;&gt;Pronto a partire?&lt;/h2&gt;&lt;p id=&quot;detail&quot;&gt;Pip corre da solo. Alcune monete diventano nere quando le raccogli. Solo le buone valgono per il premio.&lt;/p&gt;&lt;button id=&quot;start&quot;&gt;Gioca&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
-&lt;div class=&quot;controls&quot;&gt;&lt;button data-key=&quot;ArrowLeft&quot;&gt;← Rallenta&lt;/button&gt;&lt;button data-key=&quot;ArrowUp&quot;&gt;↑ Salta / Sali&lt;/button&gt;&lt;button data-key=&quot;ArrowDown&quot;&gt;↓ Scendi&lt;/button&gt;&lt;button data-key=&quot;ArrowRight&quot;&gt;→ Accelera&lt;/button&gt;&lt;button id=&quot;music&quot; type=&quot;button&quot; aria-pressed=&quot;true&quot;&gt;Musica attiva&lt;/button&gt;&lt;/div&gt;
+&lt;div class=&quot;overlay&quot; id=&quot;overlay&quot;&gt;&lt;h2 id=&quot;headline&quot;&gt;Pronto a partire?&lt;/h2&gt;&lt;p id=&quot;detail&quot;&gt;Pip corre da solo. Alcune monete diventano nere quando le raccogli. Solo le buone valgono per il premio.&lt;/p&gt;&lt;button id=&quot;start&quot;&gt;Gioca&lt;/button&gt;&lt;button id=&quot;music&quot; type=&quot;button&quot; aria-pressed=&quot;true&quot;&gt;Musica&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;controls&quot;&gt;&lt;button data-key=&quot;ArrowLeft&quot;&gt;← Rallenta&lt;/button&gt;&lt;button data-key=&quot;ArrowUp&quot;&gt;↑ Salta / Sali&lt;/button&gt;&lt;button data-key=&quot;ArrowDown&quot;&gt;↓ Scendi&lt;/button&gt;&lt;button data-key=&quot;ArrowRight&quot;&gt;→ Accelera&lt;/button&gt;&lt;/div&gt;
 &lt;p&gt;Scegli la risposta seguendo il suo ramo. Ai bivi tieni premuto ↑ per salire o ↓ per scendere. Per scegliere la superficie, prosegui dritto. Usa ← e → per regolare la velocità.&lt;/p&gt;
 &lt;p id=&quot;current-question&quot;&gt;&lt;/p&gt;&lt;p id=&quot;quizHud&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;&lt;ul id=&quot;rewards&quot; class=&quot;rewards&quot; aria-label=&quot;Ricompense per numero di monete buone&quot;&gt;&lt;/ul&gt;
 &lt;footer&gt;&lt;a href=&quot;https://www.youtube.com/watch?v=5ESGtBMwRlY&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Materiale originale&lt;/a&gt;&lt;/footer&gt;&lt;/main&gt;
@@ -807,7 +807,6 @@ function stopMusic(){
 musicButton.onclick=()=&gt;{
  musicOn=!musicOn;
  musicButton.setAttribute(&#x27;aria-pressed&#x27;,String(musicOn));
- musicButton.textContent=musicOn?&#x27;Musica attiva&#x27;:&#x27;Musica disattivata&#x27;;
  if(musicOn&amp;&amp;running)startMusic();else stopMusic();
 };
 for(const prize of prizes){
@@ -1028,7 +1027,7 @@ function end(){
  ui.rewards.children[prizes.indexOf(prize)].setAttribute(&#x27;aria-current&#x27;,&#x27;true&#x27;);
  ui.headline.textContent=prize.label;
  ui.detail.textContent=&#x27;Risposte corrette: &#x27;+runner.answers.filter(Boolean).length+&#x27;/3 · Buone: &#x27;+runner.good.length+&#x27; · Nere: &#x27;+runner.bad.length+&#x27; · Raccolte: &#x27;+runner.grabbed.size+&#x27;/&#x27;+runner.course.length+&#x27; · &#x27;+ui.time.textContent;
- ui.start.textContent=&#x27;Rigioca&#x27;;ui.overlay.hidden=false;ui.start.focus();
+ ui.start.textContent=&#x27;Rigioca&#x27;;ui.start.after(musicButton);ui.overlay.hidden=false;ui.start.focus();
 }
 function frame(now){
  if(!running)return;
@@ -1040,7 +1039,7 @@ function frame(now){
 ui.start.onclick=()=&gt;{
  cancelAnimationFrame(raf);clearControls();runner=fresh();last=0;
  for(const li of ui.rewards.children)li.removeAttribute(&#x27;aria-current&#x27;);
- ui.overlay.hidden=true;running=true;startMusic();hud();paint();raf=requestAnimationFrame(frame);
+ document.querySelector(&#x27;.controls&#x27;).append(musicButton);ui.overlay.hidden=true;running=true;startMusic();hud();paint();raf=requestAnimationFrame(frame);
 };
 runner=fresh();hud();paint();
 &lt;/script&gt;
@@ -1538,7 +1537,7 @@ reset();
 &lt;html lang=&quot;it&quot;&gt;
 &lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;Quali sono le caratteristiche di Quantum Computing? spiegato…&lt;/title&gt;
 &lt;style&gt;
-*{box-sizing:border-box}body{margin:0;background:#142722;color:#fff8db;font:16px system-ui,sans-serif}main{max-width:1040px;margin:auto;padding:24px clamp(12px,3vw,32px)}header{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}h1{font-size:clamp(23px,5vw,40px);margin:0}.article-title{position:sticky;top:0;z-index:2;background:#142722;padding:8px 0;font-size:clamp(16px,3.2vw,30px);line-height:1.15}.hud{display:flex;gap:18px;flex-wrap:wrap;color:#eaffb8;font-weight:700}progress{width:100%;height:11px;accent-color:#edb649;margin:8px 0;display:block}.stage{position:relative;overflow:hidden;border-radius:16px;background:#9fdfcb}canvas{width:100%;height:auto;display:block}.overlay{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#102620b8;padding:12px}.overlay[hidden]{display:none}.overlay h2,.overlay p{margin:4px 0 12px}.overlay button{justify-self:center}button{font:inherit;font-weight:750;border:0;border-radius:8px;background:#dff29a;color:#172822;padding:10px 16px;cursor:pointer;touch-action:none}button:focus-visible{outline:3px solid #f6bd52;outline-offset:3px}.controls{display:flex;justify-content:center;gap:8px;margin-top:12px;flex-wrap:wrap}.controls button{background:#304d42;color:#fff8db}.controls button.active{background:#efbf64;color:#172822}.rewards{display:flex;gap:8px;flex-wrap:wrap;padding:0;list-style:none}.rewards li{background:#253e34;border-radius:8px;padding:7px 11px}.rewards li[aria-current=true]{background:#eac274;color:#1c2c23}@media(max-width:480px){canvas{min-height:180px}.overlay p{font-size:14px}.overlay h2{font-size:20px}}
+*{box-sizing:border-box}body{margin:0;background:#142722;color:#fff8db;font:16px system-ui,sans-serif}main{max-width:1040px;margin:auto;padding:24px clamp(12px,3vw,32px)}header{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}h1{font-size:clamp(23px,5vw,40px);margin:0}.article-title{position:sticky;top:0;z-index:2;background:#142722;padding:8px 0;font-size:clamp(16px,3.2vw,30px);line-height:1.15}.hud{display:flex;gap:18px;flex-wrap:wrap;color:#eaffb8;font-weight:700}progress{width:100%;height:11px;accent-color:#edb649;margin:8px 0;display:block}.stage{position:relative;overflow:hidden;border-radius:16px;background:#9fdfcb}canvas{width:100%;height:auto;display:block}.overlay{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#102620b8;padding:12px}.overlay[hidden]{display:none}.overlay h2,.overlay p{margin:4px 0 12px}.overlay button{justify-self:center}.overlay #music{margin-top:5px;padding:4px 10px;font-size:13px}button{font:inherit;font-weight:750;border:0;border-radius:8px;background:#dff29a;color:#172822;padding:10px 16px;cursor:pointer;touch-action:none}button:focus-visible{outline:3px solid #f6bd52;outline-offset:3px}.controls{display:flex;justify-content:center;gap:8px;margin-top:12px;flex-wrap:wrap}.controls button{background:#304d42;color:#fff8db}.controls button.active{background:#efbf64;color:#172822}.rewards{display:flex;gap:8px;flex-wrap:wrap;padding:0;list-style:none}.rewards li{background:#253e34;border-radius:8px;padding:7px 11px}.rewards li[aria-current=true]{background:#eac274;color:#1c2c23}@media(max-width:480px){canvas{min-height:180px}.overlay p{font-size:14px}.overlay h2{font-size:20px}}
 .article-title{color:#fff;-webkit-text-stroke:2px #e42b36;paint-order:stroke fill;text-shadow:0 3px #a51c24;font-size:clamp(45px,9vw,86px);text-align:center}.subtitle{text-align:center;margin:3px 0 16px}#quizHud{color:#fff5ca;min-height:1.5em}
 main{padding:10px 12px}.article-title{position:static;padding:0;font-size:clamp(34px,10vw,62px)}
 .subtitle{margin:2px 0 8px;overflow-wrap:anywhere}.hud{gap:4px 10px;font-size:12px}
@@ -1551,8 +1550,8 @@ main&gt;p:not(.subtitle){font-size:13px;margin:6px 0}footer a{color:#eaffb8}
 &lt;header&gt;&lt;div class=&quot;hud&quot;&gt;&lt;span id=&quot;coins&quot;&gt;Monete buone 0&lt;/span&gt;&lt;span id=&quot;badCoins&quot;&gt;Monete nere 0&lt;/span&gt;&lt;span id=&quot;speed&quot;&gt;Velocità normale&lt;/span&gt;&lt;span id=&quot;time&quot;&gt;0,0 s&lt;/span&gt;&lt;/div&gt;&lt;/header&gt;
 &lt;progress id=&quot;distance&quot; max=&quot;3150&quot; value=&quot;0&quot; aria-label=&quot;Avanzamento verso il traguardo&quot;&gt;&lt;/progress&gt;
 &lt;div class=&quot;stage&quot;&gt;&lt;canvas width=&quot;960&quot; height=&quot;485&quot; aria-label=&quot;Percorso con superficie, cielo e sottosuolo&quot;&gt;&lt;/canvas&gt;
-&lt;div class=&quot;overlay&quot; id=&quot;overlay&quot;&gt;&lt;h2 id=&quot;headline&quot;&gt;Pronto a partire?&lt;/h2&gt;&lt;p id=&quot;detail&quot;&gt;Pip corre da solo. Alcune monete diventano nere quando le raccogli. Solo le buone valgono per il premio.&lt;/p&gt;&lt;button id=&quot;start&quot;&gt;Gioca&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
-&lt;div class=&quot;controls&quot;&gt;&lt;button data-key=&quot;ArrowLeft&quot;&gt;← Rallenta&lt;/button&gt;&lt;button data-key=&quot;ArrowUp&quot;&gt;↑ Salta / Sali&lt;/button&gt;&lt;button data-key=&quot;ArrowDown&quot;&gt;↓ Scendi&lt;/button&gt;&lt;button data-key=&quot;ArrowRight&quot;&gt;→ Accelera&lt;/button&gt;&lt;button id=&quot;music&quot; type=&quot;button&quot; aria-pressed=&quot;true&quot;&gt;Musica attiva&lt;/button&gt;&lt;/div&gt;
+&lt;div class=&quot;overlay&quot; id=&quot;overlay&quot;&gt;&lt;h2 id=&quot;headline&quot;&gt;Pronto a partire?&lt;/h2&gt;&lt;p id=&quot;detail&quot;&gt;Pip corre da solo. Alcune monete diventano nere quando le raccogli. Solo le buone valgono per il premio.&lt;/p&gt;&lt;button id=&quot;start&quot;&gt;Gioca&lt;/button&gt;&lt;button id=&quot;music&quot; type=&quot;button&quot; aria-pressed=&quot;true&quot;&gt;Musica&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;controls&quot;&gt;&lt;button data-key=&quot;ArrowLeft&quot;&gt;← Rallenta&lt;/button&gt;&lt;button data-key=&quot;ArrowUp&quot;&gt;↑ Salta / Sali&lt;/button&gt;&lt;button data-key=&quot;ArrowDown&quot;&gt;↓ Scendi&lt;/button&gt;&lt;button data-key=&quot;ArrowRight&quot;&gt;→ Accelera&lt;/button&gt;&lt;/div&gt;
 &lt;p&gt;Scegli la risposta seguendo il suo ramo. Ai bivi tieni premuto ↑ per salire o ↓ per scendere. Per scegliere la superficie, prosegui dritto. Usa ← e → per regolare la velocità.&lt;/p&gt;
 &lt;p id=&quot;current-question&quot;&gt;&lt;/p&gt;&lt;p id=&quot;quizHud&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;&lt;ul id=&quot;rewards&quot; class=&quot;rewards&quot; aria-label=&quot;Ricompense per numero di monete buone&quot;&gt;&lt;/ul&gt;
 &lt;footer&gt;&lt;a href=&quot;https://www.youtube.com/watch?v=qMEnBROBGvw&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Materiale originale&lt;/a&gt;&lt;/footer&gt;&lt;/main&gt;
@@ -1690,7 +1689,6 @@ function stopMusic(){
 musicButton.onclick=()=&gt;{
  musicOn=!musicOn;
  musicButton.setAttribute(&#x27;aria-pressed&#x27;,String(musicOn));
- musicButton.textContent=musicOn?&#x27;Musica attiva&#x27;:&#x27;Musica disattivata&#x27;;
  if(musicOn&amp;&amp;running)startMusic();else stopMusic();
 };
 for(const prize of prizes){
@@ -1911,7 +1909,7 @@ function end(){
  ui.rewards.children[prizes.indexOf(prize)].setAttribute(&#x27;aria-current&#x27;,&#x27;true&#x27;);
  ui.headline.textContent=prize.label;
  ui.detail.textContent=&#x27;Risposte corrette: &#x27;+runner.answers.filter(Boolean).length+&#x27;/3 · Buone: &#x27;+runner.good.length+&#x27; · Nere: &#x27;+runner.bad.length+&#x27; · Raccolte: &#x27;+runner.grabbed.size+&#x27;/&#x27;+runner.course.length+&#x27; · &#x27;+ui.time.textContent;
- ui.start.textContent=&#x27;Rigioca&#x27;;ui.overlay.hidden=false;ui.start.focus();
+ ui.start.textContent=&#x27;Rigioca&#x27;;ui.start.after(musicButton);ui.overlay.hidden=false;ui.start.focus();
 }
 function frame(now){
  if(!running)return;
@@ -1923,7 +1921,7 @@ function frame(now){
 ui.start.onclick=()=&gt;{
  cancelAnimationFrame(raf);clearControls();runner=fresh();last=0;
  for(const li of ui.rewards.children)li.removeAttribute(&#x27;aria-current&#x27;);
- ui.overlay.hidden=true;running=true;startMusic();hud();paint();raf=requestAnimationFrame(frame);
+ document.querySelector(&#x27;.controls&#x27;).append(musicButton);ui.overlay.hidden=true;running=true;startMusic();hud();paint();raf=requestAnimationFrame(frame);
 };
 runner=fresh();hud();paint();
 &lt;/script&gt;

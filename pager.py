@@ -157,7 +157,7 @@ document.querySelectorAll(".qwat-toggle").forEach(button => {
     if (active) game.replaceWith(original);
     else original.replaceWith(game);
     button.setAttribute("aria-pressed", String(!active));
-    button.textContent = active ? "Gioca a Qwatdoku" : "Torna alla scheda";
+    button.textContent = active ? "Ti piace il titolo? Gioca a Qwatdoku!" : "Torna alla scheda";
   });
 });
 query.addEventListener("input", filter);
@@ -199,7 +199,7 @@ def render_page(slots, heading="FANTASIA", groups=None):
         game_button = ""
         if item.get("qwatdoku") and item["format_code"] != "7":
             game = render_qwatdoku(item["qwatdoku"])
-            game_button = ('<button type="button" class="qwat-toggle" aria-pressed="false">Gioca a Qwatdoku</button>'
+            game_button = ('<button type="button" class="qwat-toggle" aria-pressed="false">Ti piace il titolo? Gioca a Qwatdoku!</button>'
                            f'<template><iframe title="Qwatdoku" sandbox="allow-scripts" '
                            f'srcdoc="{escape(game, quote=True)}"></iframe></template>')
         cards.append(f'<section class="feed-card" tabindex="0" aria-describedby="category-{item["position"]}" '
