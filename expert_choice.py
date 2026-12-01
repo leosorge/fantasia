@@ -107,7 +107,7 @@ def numeric_trail(text):
     facts = []
     for clause in re.split(r"(?<=[.!?])\s+|[;\n]+", text):
         matches = list(re.finditer(r"(?<![\w.,])\d+(?:[.,]\d+)?(?:\s*%)?(?![\w.,]\d)", clause))
-        if len(matches) != 1 or not 12 <= len(clause) <= 100:
+        if not matches or not 12 <= len(clause) <= 100 or "___" in clause:
             continue
         match = matches[0]
         value = re.sub(r"\s+", "", match[0])

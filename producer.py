@@ -7,7 +7,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from drive_io import DriveManager
-from expert_choice import clip, cloze, numeric_trail
+from expert_choice import clip, cloze, numeric_trail, section_questions
 from translate_it import ItalianTranslator, TranslationError
 
 HERE = Path(__file__).resolve().parent
@@ -39,14 +39,33 @@ def notify(video, translator):
         "",
     )
     synopsis = clip(content_summary, 280) if content_summary else introduction
-    body = "\n\n".join(part for part in (introduction, description, metadata) if part)
-    trail = numeric_trail(description)
+    year, month, day = map(int, date.split("-"))
+    description_without_urls = re.sub(r"https?://\S+|www\.\S+", "", description)
+    description_without_timestamps = re.sub(
+        r"(?<!\w)(?:\d{1,2}:)?\d{1,2}:\d{2}(?!\w)", "", description_without_urls
+    )
+    metadata_facts = [
+        f"Il video è stato pubblicato nell’anno {year}.",
+        f"La durata del video è di {seconds} secondi.",
+        f"Il giorno di pubblicazione è il {day} del mese.",
+        f"Il mese di pubblicazione è il numero {month} dell’anno.",
+    ]
+    trail = numeric_trail("\n".join([description_without_timestamps, *metadata_facts]))
+    expanded_metadata = " ".join(
+        fact for fact in metadata_facts if any(
+            question["t"].replace("___", question["o"][question["answer"]], 1) == fact
+            for question in trail
+        )
+    )
+    body = "\n\n".join(part for part in (introduction, description, expanded_metadata, metadata) if part)
     game = "\n\n".join(
         "\n".join([f'Frase: {question["t"].strip()}',
                    *(f"{letter}: {value}" for letter, value in question["o"].items()),
                    f'Risposta: {question["answer"]}'])
         for question in trail
     )
+    if not section_questions(game, game=True):
+        raise ValueError(f"Game-PIP incompleto per il video {video_id}")
     scene = clip(f"{title}. {synopsis}" if content_summary else title, 360)
     quiz = (f"Domanda: In che anno {channel} ha pubblicato il video?\n"
             f"A: {int(date[:4]) - 1}\nB: {date[:4]}\nC: {int(date[:4]) + 1}\n"
