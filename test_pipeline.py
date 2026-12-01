@@ -95,7 +95,8 @@ class PipelineTests(unittest.TestCase):
             game = choose_and_adapt(draft, "youtube")
         self.assertEqual(draw.call_args.args[0], ["1", "2", "3", "4", "5.4", "6"])
         self.assertEqual([q["o"][q["answer"]] for q in game["questions"]], ["24", "15%", "8"])
-        self.assertIn("qwat", run_expert(game)["html"])
+        self.assertIn('id="kippu-data"', run_expert(game)["html"])
+        self.assertEqual(list(game["questions"][1]["o"]), ["A", "C"])
         quiz = choose_and_adapt(draft, "youtube", "2")
         self.assertEqual(len(quiz["questions"]), 5)
         self.assertTrue(all(q["t"].endswith("?") and len(set(q["o"])) == 3 for q in quiz["questions"]))
@@ -185,7 +186,7 @@ class PipelineTests(unittest.TestCase):
         self.assertNotIn('id="caption"', card)
         self.assertNotIn('<img src=x>', run_expert(choose_and_adapt("<img src=x>", "x"))["html"])
         trail = numeric_trail("La navetta percorre 120 km. La batteria è al 75%. La stazione dispone di 8 antenne.")
-        self.assertEqual([list(q["o"]) for q in trail], [list("AB"), list("BC"), list("ABC")])
+        self.assertEqual([list(q["o"]) for q in trail], [list("AB"), list("AC"), list("ABC")])
         self.assertEqual([q["o"][q["answer"]] for q in trail], ["120", "75%", "8"])
         self.assertTrue(all(option.endswith("%") for option in trail[1]["o"].values()))
 

@@ -114,7 +114,7 @@ def complete_quiz(questions, title, text, source):
 
 
 def numeric_trail(text):
-    """Tre fatti numerici, con cartelli AB, BC e ABC."""
+    """Tre fatti numerici, con cartelli AB, AC e ABC."""
     facts = []
     for clause in re.split(r"(?<=[.!?])\s+|[;\n]+", text):
         matches = list(re.finditer(r"(?<![\w.,])\d+(?:[.,]\d+)?(?:\s*%)?(?![\w.,]\d)", clause))
@@ -133,7 +133,7 @@ def numeric_trail(text):
         candidates = [base + step, base - step, base + 2*step, base - 2*step]
         available = list(dict.fromkeys(round(n, decimals) for n in candidates
                         if n >= 0 and (not percent or n <= 100) and round(n, decimals) != base))
-        letters = ("AB", "BC", "ABC")[len(facts)]
+        letters = ("AB", "AC", "ABC")[len(facts)]
         if len(available) < len(letters)-1:
             continue
         answer = ("B", "C", "A")[len(facts)]
@@ -174,7 +174,11 @@ def section_questions(section, game=False):
     questions = []
     for index, block in enumerate(blocks):
         fields = section_fields(block)
-        letters = ("ab", "bc", "abc")[index] if game else "abc"
+        letters = ("ab", "ac", "abc")[index] if game else "abc"
+        if game and index == 1 and not fields.get("a") and fields.get("b"):
+            fields["a"] = fields["b"]
+            if fields.get("risposta", "").casefold() == "b":
+                fields["risposta"] = "a"
         prompt = fields.get("frase" if game else "domanda", "")
         answer = fields.get("risposta", "").casefold()
         options = [fields.get(letter, "") for letter in letters]
@@ -498,15 +502,15 @@ def run_expert(payload, *, preview=False):
                             "color": "#24b8ad", "speed": 1})
         body = "\n\n".join(part for part in (payload.get("scene_details"), payload["body"]) if part)
         card = render_3d(settings, body, source)
-    elif code in {"2", "4"}:
-        game = code == "4"
-        script = (HERE / "assets" / ("qwat.js" if game else "interaction.js")).read_text(encoding="utf-8")
+    elif code == "4":
+        template = (HERE / "assets" / "kippu-world.html").read_text(encoding="utf-8")
+        parts = {"TITLE": title, "SOURCE": source, "DATA": js_data(payload["questions"])}
+        card = re.sub(r"__KIPPU_(TITLE|SOURCE|DATA)__", lambda match: parts[match[1]], template)
+    elif code == "2":
+        script = (HERE / "assets" / "interaction.js").read_text(encoding="utf-8")
         data = js_data({"questions": payload["questions"]})
-        body = ('<p id="hud" aria-live="polite"></p><div class="stage"><canvas id="course" tabindex="0" width="450" height="430" '
-                'aria-label="Percorso Qwat World su tre piani"></canvas><div id="gate" hidden></div></div>'
-                '<div id="commands" class="controls"></div><p id="hint"></p>') if game else (
-                    '<div class="body" id="play"></div><div class="controls" id="quiz-navigation"></div>')
-        card = document(payload["title"], f'<main class="{"qwat" if game else "quiz"}"><h1>{title}</h1>{body}{source}</main>',
+        body = '<div class="body" id="play"></div><div class="controls" id="quiz-navigation"></div>'
+        card = document(payload["title"], f'<main class="quiz"><h1>{title}</h1>{body}{source}</main>',
                         f'<script id="data" type="application/json">{data}</script><script>{script}</script>')
     elif code == "3" and payload.get("carousel_manifest"):
         card = render_carousel_manifest(payload["carousel_manifest"], payload["source"], preview)

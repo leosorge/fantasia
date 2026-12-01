@@ -15,7 +15,7 @@ Il feed legge i testi in ordine di creazione, li adatta a sei formati interattiv
 | 3 | Carousel, con i sistemi visivi originali di Carousel Builder v2.14.3 e il profilo Neroverde. Il selettore cambia tra Editoriale, Geometrico e Frame. Per il testo restano disponibili Narrativo, A sezioni e Verbatim |
 
 Il feed riusa il CSS originale delle anteprime di Carousel Builder. La scheda HTML ha comandi propri per scorrere le slide e non avvia l’editor completo di Carousel Builder.
-| 4 | Game-PIP, Qwat World con tre piani e tre bivi numerici AB, BC e ABC |
+| 4 | Game-PIP, Kippu World con tre piani e tre bivi numerici AB, AC e ABC |
 | 5 | 3D ruotabile. Compone la geometria dalla descrizione libera del campo Scena. Estratto scorrevole di massimo 300 parole e link alla fonte separato |
 | 6 | Quote Card. Sorteggia American Comics, Prism o Beatles · Son of Flowers |
 
