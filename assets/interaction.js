@@ -1,5 +1,6 @@
 const {questions}=JSON.parse(document.getElementById("data").textContent);
 const area=document.getElementById("play");
+const navigation=document.getElementById("quiz-navigation");
 let i=0,score=0;
 function add(tag,text,host=area){
   const element=document.createElement(tag);
@@ -15,10 +16,12 @@ function button(label,action,host=area){
 }
 function render(){
   area.replaceChildren();
+  navigation.replaceChildren();
+  area.scrollTop=0;
   if(i===questions.length){
     add("h2","Quiz completato");
     add("p",score+" / "+questions.length+" risposte corrette");
-    button("Ricomincia",()=>{i=0;score=0;render();}).focus();
+    button("Ricomincia",()=>{i=0;score=0;render();},navigation).focus();
     return;
   }
   const q=questions[i];
@@ -27,7 +30,14 @@ function render(){
   const options=add("div",null);options.className="quiz-options";
   const controls=q.o.map((word,j)=>button(word,()=>answer(j),options));
   const feedback=add("p","");feedback.className="feedback";feedback.setAttribute("role","status");
+  const next=button(i+1===questions.length?"Vedi risultato":"Domanda successiva",()=>{
+    i++;
+    render();
+    area.querySelector("button")?.focus({preventScroll:true});
+  },navigation);
+  next.disabled=true;
   function answer(j){
+    if(!next.disabled)return;
     const correct=j===q.answer;
     if(correct)score++;
     controls.forEach((control,k)=>{
@@ -37,7 +47,8 @@ function render(){
     });
     feedback.textContent=correct?"Risposta corretta.":"Risposta corretta: "+q.o[q.answer]+".";
     if(q.explanation) feedback.textContent+=" "+q.explanation;
-    button("Avanti",()=>{i++;render();area.querySelector("button")?.focus();}).focus();
+    next.disabled=false;
+    next.focus({preventScroll:true});
   }
 }
 render();

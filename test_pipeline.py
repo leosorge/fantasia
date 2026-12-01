@@ -97,6 +97,9 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual([q["o"][q["answer"]] for q in game["questions"]], ["24", "15%", "8"])
         self.assertIn("qwat", run_expert(game)["html"])
         quiz = choose_and_adapt(draft, "youtube", "2")
+        self.assertEqual(len(quiz["questions"]), 5)
+        self.assertTrue(all(q["t"].endswith("?") and len(set(q["o"])) == 3 for q in quiz["questions"]))
+        self.assertIn('id="quiz-navigation"', run_expert(quiz)["html"])
         self.assertTrue(quiz["questions"][0]["explanation"])
         with self.assertRaises(ValueError):
             choose_and_adapt(draft.replace("GIOCO\nFrase:", "GIOCO\nTesto:"), "youtube", "4")

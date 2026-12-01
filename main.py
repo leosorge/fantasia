@@ -33,6 +33,16 @@ def prepare(drive, root):
     for card in state["slots"]:
         if card["format_code"].startswith("5."):
             card["html"] = update_legacy_3d(card["html"])
+        elif card["format_code"] == "2" and 'id="quiz-navigation"' not in card["html"]:
+            if card.get("source_archived") and hasattr(drive, "archived_text_item"):
+                item = drive.archived_text_item(card["key"])
+                if item:
+                    try:
+                        quiz = choose_and_adapt(drive.read(item), card["title"], forced_choice="2")
+                    except (UnicodeError, ValueError) as exc:
+                        print(f'{card["title"]}: {exc} - quiz storico conservato.', file=sys.stderr)
+                    else:
+                        card["html"] = run_expert(quiz)["html"]
     entries = []
     seen = set(state["processed"])
     for item in drive.list_new():

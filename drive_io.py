@@ -115,12 +115,15 @@ class DriveManager:
         media = MediaIoBaseUpload(io.BytesIO(html.encode("utf-8")), mimetype="text/html", resumable=False)
         self.files.create(body=body, media_body=media, supportsAllDrives=True, fields="id").execute()
 
+    def archived_text_item(self, key):
+        query = (f"{query_literal(self.old_txt_id)} in parents and trashed=false and "
+                 f"name = {query_literal(f'{key}.txt')}")
+        return next(self.list_files(query, "id,mimeType"), None)
+
     def archive_text(self, key, content):
         from googleapiclient.http import MediaIoBaseUpload
         name = f"{key}.txt"
-        query = (f"{query_literal(self.old_txt_id)} in parents and trashed=false and "
-                 f"name = {query_literal(name)}")
-        if next(self.list_files(query, "id"), None):
+        if self.archived_text_item(key):
             return
         media = MediaIoBaseUpload(io.BytesIO(content.encode("utf-8")), mimetype="text/plain", resumable=False)
         self.files.create(body={"name": name, "parents": [self.old_txt_id]},

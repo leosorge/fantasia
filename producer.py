@@ -7,7 +7,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from drive_io import DriveManager
-from expert_choice import clip, cloze, numeric_trail, section_questions
+from expert_choice import clip, numeric_trail, section_questions
 from translate_it import ItalianTranslator, TranslationError
 
 HERE = Path(__file__).resolve().parent
@@ -67,18 +67,20 @@ def notify(video, translator):
     if not section_questions(game, game=True):
         raise ValueError(f"Game-PIP incompleto per il video {video_id}")
     scene = clip(f"{title}. {synopsis}" if content_summary else title, 360)
-    quiz = (f"Domanda: In che anno {channel} ha pubblicato il video?\n"
-            f"A: {int(date[:4]) - 1}\nB: {date[:4]}\nC: {int(date[:4]) + 1}\n"
-            f"Risposta: B\nSpiegazione: La data di pubblicazione è {date}.")
-    questions = cloze(description)[:3]
-    if questions:
-        quiz = "\n\n".join(
-            "\n".join([f'Domanda: {item["t"].strip()}',
-                       *(f"{letter}: {option}" for letter, option in zip("ABC", item["o"])),
-                       f'Risposta: {"ABC"[item["answer"]]}',
-                       f'Spiegazione: {item["t"].replace("____", item["o"][item["answer"]], 1).strip()}'])
-            for item in questions
-        )
+    questions = [
+        ("Su quale piattaforma è uscito il video?", ("Vimeo", "YouTube", "Twitch"), "B", introduction),
+        ("Quale canale ha pubblicato il video?", (channel, "Il canale non è indicato", "Un canale senza nome"), "A", introduction),
+        ("In quale anno è stato pubblicato?", (year - 1, year + 1, year), "C", f"La data di pubblicazione è {date}."),
+        ("In quale mese è stato pubblicato?", (1 + month % 12, month, 1 + (month + 1) % 12), "B", f"La data di pubblicazione è {date}."),
+        ("Quanto dura il video?", (seconds, seconds + 30, seconds + 60), "A", f"Il video dura {seconds} secondi."),
+    ]
+    quiz = "\n\n".join(
+        "\n".join([f"Domanda: {prompt}", *(f"{letter}: {option}" for letter, option in zip("ABC", options)),
+                   f"Risposta: {answer}", f"Spiegazione: {explanation}"])
+        for prompt, options, answer, explanation in questions
+    )
+    if len(section_questions(quiz)) != 5:
+        raise ValueError(f"Quiz incompleto per il video {video_id}")
     categories = dict.fromkeys(tag["category"] for tag in video.get("tags", []) if tag.get("category"))
     sections = [
         ("TITOLO", title),

@@ -81,25 +81,35 @@ def parse_source(text):
     return fields, body
 
 
-def cloze(text):
-    """Distrattori estratti dal testo, senza introdurre affermazioni esterne."""
-    words = list(dict.fromkeys(re.findall(r"[^\W\d_]{6,}", text.casefold())))
-    questions = []
-    for sentence in re.split(r"(?<=[.!?])\s+|\n+", text):
-        if not 35 <= len(sentence) <= 210:
-            continue
-        match = next((m for m in re.finditer(r"[^\W\d_]{6,}", sentence)
-                      if len([w for w in words if w not in sentence.casefold()]) >= 2), None)
-        if not match:
-            continue
-        answer = match[0]
-        distractors = [w for w in words if w not in sentence.casefold()][:2]
-        options = sorted([answer, *distractors], key=str.casefold)
-        questions.append({"t": sentence[:match.start()] + "____" + sentence[match.end():],
-                          "o": options, "answer": options.index(answer)})
-        if len(questions) == 4:
+def complete_quiz(questions, title, text, source):
+    """Keep editorial questions and supplement older sources with verifiable details."""
+    result = [q for q in questions if "___" not in q["t"]][:5]
+    lines = [" ".join(line.split()) for line in re.split(r"(?<=[.!?])\s+|\n+", text)]
+    facts = list(dict.fromkeys(line for line in lines if 12 <= len(line) <= 240 and not re.search(r"https?://", line)))
+    candidates = [
+        ("Qual è il titolo della scheda?", title, "Aggiornamento senza titolo", "Nessun titolo indicato"),
+        ("Come si consulta la fonte originale?", "Tramite il collegamento in fondo alla scheda" if source else "La scheda non indica un collegamento",
+         "Tramite un allegato audio", "Tramite un codice QR"),
+    ]
+    for index, fact in enumerate(facts[:5], 1):
+        candidates.insert(index - 1, (f"Quale affermazione compare nel testo al punto {index}?", fact,
+                                       "Il testo indica che il tema è già stato abbandonato.",
+                                       "Il testo annuncia che tutti i risultati sono definitivi."))
+    fallback = [
+        ("Il testo presenta una notizia o un elenco di risposte?", "Una notizia", "Un elenco di sole risposte", "Una tabella di voti"),
+        ("Che cosa indica il titolo della scheda?", "L’argomento della notizia", "La durata del quiz", "Il punteggio da ottenere"),
+        ("Come si può verificare un’affermazione della scheda?", "Consultando il testo e la fonte, se disponibile", "Contando le opzioni del quiz", "Leggendo soltanto il punteggio"),
+    ]
+    for prompt, correct, other, last in [*candidates, *fallback]:
+        if len(result) == 5:
             break
-    return questions
+        if any(q["t"] == prompt for q in result):
+            continue
+        options = [correct, other, last]
+        answer = len(result) % 3
+        options[0], options[answer] = options[answer], options[0]
+        result.append({"t": prompt, "o": options, "answer": answer, "explanation": correct})
+    return result
 
 
 def numeric_trail(text):
@@ -204,7 +214,7 @@ def choose_and_adapt(raw_text, source_name, forced_choice=None):
             r"(?:^|\n\n)[^\n]+ ha pubblicato questo video il \d{4}-\d{2}-\d{2}\. Durata \d+ min \d+ s\.$",
             "", body,
         ).strip()
-    questions = cloze(editorial)
+    questions = complete_quiz([], title, editorial, source) if editorial else []
     trail = numeric_trail(editorial)
     blocks = [part.strip() for part in re.split(r"\n[ \t]*\n", body) if part.strip()]
     synthesis = fields.get("sintesi") or next(
@@ -220,6 +230,8 @@ def choose_and_adapt(raw_text, source_name, forced_choice=None):
     scene_description = ""
     if structured:
         questions = section_questions(structured.get("quiz", ""))
+        if questions or code == "2":
+            questions = complete_quiz(questions, title, editorial, source)
         trail = section_questions(structured.get("gioco", ""), game=True)
         blocks = section_blocks(structured.get("carousel", ""))
         if manifest_text := structured.get("manifest-carousel"):
@@ -491,7 +503,8 @@ def run_expert(payload, *, preview=False):
         data = js_data({"questions": payload["questions"]})
         body = ('<p id="hud" aria-live="polite"></p><div class="stage"><canvas id="course" tabindex="0" width="450" height="430" '
                 'aria-label="Percorso Qwat World su tre piani"></canvas><div id="gate" hidden></div></div>'
-                '<div id="commands" class="controls"></div><p id="hint"></p>') if game else '<div class="body" id="play"></div>'
+                '<div id="commands" class="controls"></div><p id="hint"></p>') if game else (
+                    '<div class="body" id="play"></div><div class="controls" id="quiz-navigation"></div>')
         card = document(payload["title"], f'<main class="{"qwat" if game else "quiz"}"><h1>{title}</h1>{body}{source}</main>',
                         f'<script id="data" type="application/json">{data}</script><script>{script}</script>')
     elif code == "3" and payload.get("carousel_manifest"):
