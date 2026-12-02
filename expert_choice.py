@@ -513,8 +513,9 @@ def run_expert(payload, *, preview=False):
         card = render_3d(settings, body, source)
     elif code == "4":
         template = (HERE / "assets" / "kippu-world.html").read_text(encoding="utf-8")
-        parts = {"TITLE": title, "SOURCE": source, "DATA": js_data(payload["questions"])}
-        card = re.sub(r"__KIPPU_(TITLE|SOURCE|DATA)__", lambda match: parts[match[1]], template)
+        topic = re.split(r"[,;:]|\s+[–—]\s+", payload["title"], maxsplit=1)[0].strip().rstrip("?!…")
+        parts = {"TITLE": title, "TOPIC": escape(payload.get("game_topic") or topic or payload["title"]), "SOURCE": source, "DATA": js_data(payload["questions"])}
+        card = re.sub(r"__KIPPU_(TITLE|TOPIC|SOURCE|DATA)__", lambda match: parts[match[1]], template)
     elif code == "2":
         script = (HERE / "assets" / "interaction.js").read_text(encoding="utf-8")
         data = js_data({"questions": payload["questions"]})
@@ -588,6 +589,8 @@ def run_expert(payload, *, preview=False):
         fragment = (next(group for group in quote.groups() if group is not None) if quote
                     else (payload.get("synthesis") if style else payload.get("summary")) or payload["plain"])
         text = escape(fragment if quote else clip(fragment, 260 if style else 450))
+        if style in {"comics", "beatles"}:
+            text = title
         illustration = HERE / "assets" / "american-comics.jpg"
         if comics and illustration.exists():
             image = embedded_jpeg("american-comics.jpg")
