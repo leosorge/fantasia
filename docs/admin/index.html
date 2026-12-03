@@ -106,13 +106,13 @@ const workerSource = () => {
   const source = "https://raw.githubusercontent.com/leosorge/fantasia/main/";
   const assets = ["satellite.html","kippu-world.html","interaction.js","quote-styles.css",
     "american-comics.jpg","carousel-quantum.jpg","stile-neroverde-carousel-brand.json",
-    "carousel-builder-v2.14.3.css","carousel-builder-LICENSE.txt","carousel-feed.js"];
+    "carousel-builder-v2.14.3.css","carousel-builder-LICENSE.txt","carousel-feed.js","qwatdoku.html"];
   async function initialize() {
     importScripts(runtime+"pyodide.js");
     const python = await loadPyodide({indexURL:runtime});
     python.FS.mkdir("assets");
-    await Promise.all(["expert_choice.py", ...assets.map(name => "assets/"+name)].map(async path => {
-      const response = await fetch(source+path);
+    await Promise.all(["expert_choice.py", "qwatdoku.py", ...assets.map(name => "assets/"+name)].map(async path => {
+      const response = await fetch(source+path, {cache:"no-cache"});
       if (!response.ok) throw new Error("Risorsa Fantasia non disponibile: " + path);
       python.FS.writeFile(path, new Uint8Array(await response.arrayBuffer()));
     }));
@@ -122,7 +122,7 @@ const workerSource = () => {
   let module;
   self.onmessage = async ({data}) => {
     try {
-      module ||= initialize();
+      module ||= initialize().catch(error => { module = undefined; throw error; });
       const python = await module;
       python.globals.set("preview_source", data.text);
       python.globals.set("preview_code", data.format);
