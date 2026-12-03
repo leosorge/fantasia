@@ -1,6 +1,34 @@
 {
   "slots": [
     {
+      "format_code": "6.2",
+      "format_label": "Prism",
+      "title": "Super vs Quantum: come provare ogni combinazione?",
+      "html": "<!doctype html><html lang=\"it\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Super vs Quantum: come provare ogni combinazione?</title><style>\n:root{color-scheme:dark;font:16px system-ui;color:#eff8fc;background:#142336}\n*{box-sizing:border-box}[hidden]{display:none!important}body,h1,p,blockquote{margin:0}body{min-height:100vh}\nmain{width:100%;max-width:480px;aspect-ratio:4/5;padding:7%;display:flex;flex-direction:column;gap:12px;overflow:hidden;background:linear-gradient(145deg,#1f4751,#152237)}\nh1{font-size:26.67px;line-height:1.12;overflow-wrap:anywhere}p,blockquote{white-space:pre-wrap;overflow-wrap:anywhere}\n.body{flex:1;min-height:0;display:grid;align-content:safe center;overflow:auto;font-size:17.33px;line-height:1.45}\nfooter{font-size:14.67px}a{color:#a4ffe2}button{font:inherit;color:inherit;background:#1d3145;border:1px solid #7995ad;border-radius:8px;padding:8px;cursor:pointer;text-align:left}button:disabled{opacity:.7}\n.quiz-options{display:grid;gap:7px}.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.controls span{margin-right:auto}\n.good{background:#245943}.bad{background:#663535}.question{margin:0 0 10px}.feedback{min-height:1.4em}.game-track{display:block;width:100%;height:70px;margin:0 0 10px}\n.quiz-badge{justify-self:start;margin-top:8px;padding:4px 12px;border-radius:20px;background:#245943;color:#fff;font-weight:800}\n.comics{color:#1d1610;background:radial-gradient(#1115 18%,transparent 22%) 0 0/8px 8px,conic-gradient(from 10deg,#eb5440,#e6a730,#428da8,#eb5440);border:5px solid #221815}\n.comics h1{background:#f9e6a4;padding:10px;border:3px solid #221815;font:700 25px Impact,system-ui}\n.comics blockquote{max-height:100%;overflow:auto;background:#fff1bb;border:4px solid #221815;padding:18px;font:700 25px/1.14 Impact,\"Arial Black\",sans-serif;box-shadow:7px 7px #201710;transform:rotate(-2deg);margin:10px}.comics a{color:#1d1610;background:#fff0aa;padding:3px}\n.comic-panels{display:flex;height:22%;flex-shrink:0;gap:8px}.comic-panels span{flex:1;transform:skew(-7deg);border:4px solid #221815;background:radial-gradient(#17141377 17%,transparent 22%) 0 0/6px 6px,conic-gradient(from -20deg at 30% 70%,#ffd95e 0 40%,#d74834 0 60%,#ffd95e 0)}.comic-panels span:nth-child(2){background-color:#4495ad;filter:hue-rotate(155deg)}.comic-panels span:nth-child(3){filter:hue-rotate(-25deg)}\n@media(max-width:380px){h1{font-size:21px}.body{font-size:15px}.comics blockquote{font-size:18px}}\n.arcade{background:#141c40;padding:6%;gap:10px}.arcade h1{color:#d8fff9}.arcade canvas{width:100%;display:block;touch-action:manipulation;background:#111835}.arcade .stage{position:relative}.arcade .gate{position:absolute;inset:0;background:#121a3aea;padding:4%;overflow:auto}.arcade .gate h2{margin:0 0 6px;font-size:clamp(17px,5vw,24px)}.arcade .gate p{margin-bottom:6px}.arcade .gate button{display:block;margin:3px 0;padding:4px 10px}.arcade #jump{align-self:flex-end;background:#69ddc4;color:#142331;font-weight:800;padding:8px 18px;touch-action:manipulation}\n.qwat{padding:3%;gap:7px;background:#182c24;color:#fff5cf}.qwat h1{font-size:clamp(19px,6vw,29px)}.qwat .stage{position:relative}.qwat canvas{display:block;width:100%;image-rendering:pixelated}.qwat #hud{font-size:clamp(12px,3vw,16px)}\n.qwat #gate{position:absolute;inset:5% 7%;display:grid;align-content:center;gap:10px;background:#172a23eb;padding:12px;text-align:center}.qwat #gate h2{margin:0}.qwat button{background:#244a39;color:#fff3c8;border-color:#9bb968;text-align:center;padding:6px 10px;touch-action:manipulation}.qwat .controls{justify-content:center;gap:5px}.qwat .controls button{flex:1}.qwat #hint{font-size:clamp(11px,3vw,14px)}\n.comics.illustrated{border:0;position:relative;background-size:cover;background-position:center;padding:5%;justify-content:center}\n.illustrated blockquote{padding:0 5%;border:0;margin:0;box-shadow:none;background:none;transform:rotate(-4deg);text-align:center;font-size:clamp(21px,6.5vw,37px);line-height:.99;color:#a52e24;-webkit-text-stroke:.7px #161313;filter:drop-shadow(2px 2px #ffe18b)}\n.illustrated .body{flex:initial;max-height:36%;margin-inline:11%;padding:5%;overflow:auto;scrollbar-width:none}\n.illustrated footer{position:absolute;bottom:4%;right:5%}\n.quote{position:relative;isolation:isolate;justify-content:center}.quote .body{flex:initial;max-height:77%;padding:1%;scrollbar-width:none}.quote blockquote{font:800 clamp(24px,8vw,43px)/1.1 Arial,sans-serif}.quote footer{position:absolute;bottom:5%;right:6%}.quote a{color:inherit}\n.prism{background:repeating-linear-gradient(90deg,#06091d65 0%,#ffffff38 .38%,transparent .85%,#1213357a 2.4%),radial-gradient(ellipse at 12% 79%,#33c9f2,transparent 40%),radial-gradient(ellipse at 97% 5%,#ffae71,transparent 47%),linear-gradient(135deg,#161744,#211144 51%,#392365);color:#fff6e7}.prism::before{content:\"\";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,#090818d9 0%,#09081840 55%,transparent 75%)}.prism blockquote{font-family:Arial,sans-serif;letter-spacing:-.045em}\n.beatles{color:#ffe6a2;background:#401868}.beatles::before,.beatles::after{content:\"\";position:absolute;width:130%;aspect-ratio:1;z-index:-1;border-radius:50%;background:repeating-conic-gradient(from 10deg,#f1af18 0deg 15deg,#ee5939 15deg 26deg,#f9dea1 26deg 36deg,#442067 36deg 48deg);transform:rotate(-12deg) scaleY(.61)}.beatles::before{left:-24%;top:-33%}.beatles::after{right:-37%;bottom:-38%}.beatles blockquote{font:900 clamp(14px,8cqw,42px)/1.03 Georgia,serif;letter-spacing:-.045em;transform:rotate(-3deg);background:#401868;border-radius:28% 14% 27% 18%;padding:6%}\n</style></head><body><main class=\"quote prism\"><div class=\"body\"><blockquote>L&#x27;algoritmo di Gover non è dimostrato per numeri grandi</blockquote></div><footer><a href=\"https://www.youtube.com/watch?v=bX3uM3ZgJDg\" target=\"_blank\" rel=\"noopener\">Materiale originale</a></footer></main></body></html>",
+      "categories": [
+        "Quantum computer lanciati o annunciati"
+      ],
+      "qwatdoku": {
+        "title": "Con 95 simboli, una password di 12 caratteri ha circa 5,4 × 10²³ combinazioni",
+        "points": [
+          "Password di dodici caratteri",
+          "Spazio delle combinazioni",
+          "Ricerca classica",
+          "Confronto di tempi",
+          "Calcolo quantistico",
+          "Ricerca di Grover",
+          "Meno tentativi",
+          "Confronto da contestualizzare"
+        ],
+        "decisive": null,
+        "verdict": "Da verificare"
+      },
+      "key": "24bad980f3fdee5f494da42a0cbb3b04383c979482c391a798d804c56997d2e5",
+      "source_archived": true,
+      "output_language": "it",
+      "position": 1
+    },
+    {
       "format_code": "1",
       "format_label": "News",
       "title": "Super vs Quantum: come provare ogni combinazione?",
@@ -26,7 +54,7 @@
       "key": "1effa58f1043e98a0974d74224c9aaa5756d19c18ed7ef1a98b751f7187cdb85",
       "source_archived": true,
       "output_language": "it",
-      "position": 1,
+      "position": 2,
       "published_on": "2026-12-03"
     },
     {
@@ -54,7 +82,7 @@
       },
       "key": "bec6580fba5f4096319e157bf961cabfd2b681a26da5593684d04a8d8cef916d",
       "source_archived": true,
-      "position": 2,
+      "position": 3,
       "published_on": "2026-12-03",
       "source_name": "fantasia-l-equazione-del-1994-che-031226-bec6580f.txt"
     },
@@ -83,7 +111,7 @@
       },
       "key": "eef070e8eff5831d636f7baae7febb68c2b587d129d8fb6dc5f027728e8aa996",
       "source_archived": true,
-      "position": 3,
+      "position": 4,
       "published_on": "2026-12-03",
       "source_name": "fantasia-come-gli-scienziati-hanno-osservato-031226-eef070e8.txt"
     },
@@ -98,7 +126,7 @@
       "qwatdoku": null,
       "key": "f285924bfd527eacc6c92cfc15155449dfc9382482fec75a39023cc527a6df2b",
       "source_archived": true,
-      "position": 4,
+      "position": 5,
       "published_on": "2026-12-03",
       "source_name": "fantasia-i-computer-quantici-stanno-finalmente-031226-f285924b.txt"
     },
@@ -128,7 +156,7 @@
       },
       "key": "3d9f37879337ed62475d57d43da0781d8b6581318994cf22bffacd11c0f78ecc",
       "source_archived": true,
-      "position": 5,
+      "position": 6,
       "published_on": "2026-12-03",
       "source_name": "fantasia-quantum-memory-benchmark-il-lavoro-031226-3d9f3787.txt"
     },
@@ -143,7 +171,7 @@
       "qwatdoku": null,
       "key": "688312149bbc0a5694c467af7ef6aa8555d0b5c9d8e03a153fb005e0061448bc",
       "source_archived": true,
-      "position": 6,
+      "position": 7,
       "published_on": "2026-12-03",
       "source_name": "fantasia-supercomputer-vs-quantum-computer-per-031226-68831214.txt"
     },
@@ -172,7 +200,7 @@
       },
       "key": "dcbc94a77f8ea0babf5156be67827176a0bd740aa05e3656f867a61cbd12de20",
       "source_archived": true,
-      "position": 7,
+      "position": 8,
       "published_on": "2026-12-03",
       "source_name": "fantasia-ai-vs-perfect-cryptography-comprensione-031226-dcbc94a7.txt"
     },
@@ -201,7 +229,7 @@
       },
       "key": "e44f5d27d4db2f367d1e605cf92803b964170da239026c588392807ea218b450",
       "source_archived": true,
-      "position": 8,
+      "position": 9,
       "published_on": "2026-12-02",
       "source_name": "fantasia-che-cosa-succede-se-l-021226-e44f5d27.txt"
     },
@@ -230,7 +258,7 @@
       },
       "key": "083bf336047d9bd0d7aebf722e725d7f430e190af54a60a7d38207694c31b92e",
       "source_archived": true,
-      "position": 9,
+      "position": 10,
       "published_on": "2026-12-02",
       "source_name": "fantasia-crittografia-di-internet-che-cosa-021226-083bf336.txt"
     },
@@ -259,7 +287,7 @@
       },
       "key": "0f6acf7db9dc06e935ee9359e4521dc478dd84273060a5cf2a8b05b98d4e47df",
       "source_archived": true,
-      "position": 10,
+      "position": 11,
       "published_on": "2026-12-02",
       "source_name": "fantasia-qiskit-e-cuda-q-due-021226-0f6acf7d.txt"
     },
@@ -289,7 +317,7 @@
       },
       "key": "74b416a694d69195b9a02ecf57bc983f03a41652aaaadd594d6b58d21cb1b6a1",
       "source_archived": true,
-      "position": 11,
+      "position": 12,
       "published_on": "2026-12-02",
       "source_name": "fantasia-quantum-bando-da-circa-20-021226-74b416a6.txt"
     },
@@ -318,7 +346,7 @@
       },
       "key": "6471d921b76914f941de751da9c20f8c3997434ecf1b84ac98854eb83145e5fc",
       "source_archived": true,
-      "position": 12,
+      "position": 13,
       "published_on": "2026-12-01",
       "source_name": "fantasia-lo-spazio-può-emergere-dall-011226-6471d921.txt"
     },
@@ -333,7 +361,7 @@
       "qwatdoku": null,
       "key": "1206a469bdc3af902dcfb61cf602e6f1e3212e491e6f4db7b944f9ca9fd4980b",
       "source_archived": true,
-      "position": 13,
+      "position": 14,
       "published_on": "2026-12-01",
       "source_name": "fantasia-la-geometria-dei-reticoli-nella-011226-1206a469.txt"
     },
@@ -348,7 +376,7 @@
       "qwatdoku": null,
       "key": "5fcd67e02690342760c973a79dc5b2509cda99433fe579cb5c674f7444fc09f5",
       "source_archived": true,
-      "position": 14,
+      "position": 15,
       "published_on": "2026-12-01",
       "source_name": "fantasia-rsa-2048-che-cosa-sappiamo-011226-5fcd67e0.txt"
     },
@@ -377,7 +405,7 @@
       },
       "key": "490b5ff50d42315e375f24b09e65a259e7e6c0240539fda67a43b70f8895cb9b",
       "source_archived": true,
-      "position": 15,
+      "position": 16,
       "published_on": "2026-12-01",
       "source_name": "fantasia-ia-e-computer-quantistici-come-011226-490b5ff5.txt"
     },
@@ -392,7 +420,7 @@
       "qwatdoku": null,
       "key": "10ff4c6aba6c49667628c702094aabf063c97cbe0de41d4f8b0b9db5d3dd4f41",
       "source_archived": true,
-      "position": 16,
+      "position": 17,
       "published_on": "2026-12-01",
       "source_name": "fantasia-anthropic-pubblica-quattro-studi-sulla-011226-10ff4c6a.txt"
     },
@@ -407,7 +435,7 @@
       "qwatdoku": null,
       "key": "7c25105543c462b4092426d5637c234a28d9c6c5f7e50946586781350da1b4e6",
       "source_archived": true,
-      "position": 17,
+      "position": 18,
       "published_on": "2026-12-01",
       "source_name": "fantasia-google-deepmind-usa-l-ia-011226-7c251055.txt"
     },
@@ -421,7 +449,7 @@
       ],
       "key": "05c74e0b2fe31f9c2804ee1b1b66ba6af9090d7ef2f51c65fe3b8f14d4bb9eec",
       "source_archived": true,
-      "position": 18,
+      "position": 19,
       "published_on": "2026-12-01",
       "qwatdoku": {
         "title": "1.121 qubit: perché conta la correzione degli errori?",
@@ -450,7 +478,7 @@
       ],
       "key": "1ff56459560e744dd8095f4a63c61a38777befc2ac7ff636726c0d3c1a906a96",
       "source_archived": true,
-      "position": 19,
+      "position": 20,
       "published_on": "2026-12-01",
       "qwatdoku": {
         "title": "Willow, il chip quantistico di Google alla prova",
@@ -480,7 +508,7 @@
       ],
       "key": "eb8e84b681836c9ec06d807747cb0519ac5cb39dc57d794adef5d210b005db63",
       "source_archived": true,
-      "position": 20,
+      "position": 21,
       "published_on": "2026-12-01",
       "qwatdoku": {
         "title": "Come un computer quantistico trasforma la fase in un bit",
@@ -509,7 +537,7 @@
       ],
       "key": "ffc62e750c053ad2f93095560ad85616569412cca4b77a8a3e64c9303bfb6019",
       "source_archived": true,
-      "position": 21,
+      "position": 22,
       "published_on": "2026-12-01",
       "qwatdoku": {
         "title": "Come funziona il calcolo quantistico?",
@@ -539,7 +567,7 @@
       ],
       "key": "16e12293c9b0c5fdebfa99aad45d5502f12263874f1e36a50521c2998eba25d4",
       "source_archived": true,
-      "position": 22,
+      "position": 23,
       "published_on": "2026-12-01",
       "qwatdoku": {
         "title": "A che punto è il computer quantistico in India?",
@@ -568,7 +596,7 @@
       ],
       "key": "26e94c11fc2f957bec90b363491f6b7b320b397c9bd7e923733140cd5b9ebc92",
       "source_archived": true,
-      "position": 23,
+      "position": 24,
       "published_on": "2026-12-01",
       "qwatdoku": {
         "title": "Da PageRank a Gemini: quanto conosci la storia di Google?",
@@ -586,35 +614,6 @@
         "verdict": "Da verificare"
       },
       "source_name": "fantasia-da-pagerank-a-gemini-quanto-011226-26e94c11.txt"
-    },
-    {
-      "format_code": "1",
-      "format_label": "News",
-      "title": "Anthropic, che cosa dimostra il risultato matematico?",
-      "html": "<!doctype html><html lang=\"it\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Anthropic, che cosa dimostra il risultato matematico?</title><style>\n:root{color-scheme:dark;font:16px system-ui;color:#eff8fc;background:#142336}\n*{box-sizing:border-box}[hidden]{display:none!important}body,h1,p,blockquote{margin:0}body{min-height:100vh}\nmain{width:100%;max-width:480px;aspect-ratio:4/5;padding:7%;display:flex;flex-direction:column;gap:12px;overflow:hidden;background:linear-gradient(145deg,#1f4751,#152237)}\nh1{font-size:26.67px;line-height:1.12;overflow-wrap:anywhere}p,blockquote{white-space:pre-wrap;overflow-wrap:anywhere}\n.body{flex:1;min-height:0;display:grid;align-content:safe center;overflow:auto;font-size:17.33px;line-height:1.45}\nfooter{font-size:14.67px}a{color:#a4ffe2}button{font:inherit;color:inherit;background:#1d3145;border:1px solid #7995ad;border-radius:8px;padding:8px;cursor:pointer;text-align:left}button:disabled{opacity:.7}\n.quiz-options{display:grid;gap:7px}.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.controls span{margin-right:auto}\n.good{background:#245943}.bad{background:#663535}.question{margin:0 0 10px}.feedback{min-height:1.4em}.game-track{display:block;width:100%;height:70px;margin:0 0 10px}\n.quiz-badge{justify-self:start;margin-top:8px;padding:4px 12px;border-radius:20px;background:#245943;color:#fff;font-weight:800}\n.comics{color:#1d1610;background:radial-gradient(#1115 18%,transparent 22%) 0 0/8px 8px,conic-gradient(from 10deg,#eb5440,#e6a730,#428da8,#eb5440);border:5px solid #221815}\n.comics h1{background:#f9e6a4;padding:10px;border:3px solid #221815;font:700 25px Impact,system-ui}\n.comics blockquote{max-height:100%;overflow:auto;background:#fff1bb;border:4px solid #221815;padding:18px;font:700 25px/1.14 Impact,\"Arial Black\",sans-serif;box-shadow:7px 7px #201710;transform:rotate(-2deg);margin:10px}.comics a{color:#1d1610;background:#fff0aa;padding:3px}\n.comic-panels{display:flex;height:22%;flex-shrink:0;gap:8px}.comic-panels span{flex:1;transform:skew(-7deg);border:4px solid #221815;background:radial-gradient(#17141377 17%,transparent 22%) 0 0/6px 6px,conic-gradient(from -20deg at 30% 70%,#ffd95e 0 40%,#d74834 0 60%,#ffd95e 0)}.comic-panels span:nth-child(2){background-color:#4495ad;filter:hue-rotate(155deg)}.comic-panels span:nth-child(3){filter:hue-rotate(-25deg)}\n@media(max-width:380px){h1{font-size:21px}.body{font-size:15px}.comics blockquote{font-size:18px}}\n.arcade{background:#141c40;padding:6%;gap:10px}.arcade h1{color:#d8fff9}.arcade canvas{width:100%;display:block;touch-action:manipulation;background:#111835}.arcade .stage{position:relative}.arcade .gate{position:absolute;inset:0;background:#121a3aea;padding:4%;overflow:auto}.arcade .gate h2{margin:0 0 6px;font-size:clamp(17px,5vw,24px)}.arcade .gate p{margin-bottom:6px}.arcade .gate button{display:block;margin:3px 0;padding:4px 10px}.arcade #jump{align-self:flex-end;background:#69ddc4;color:#142331;font-weight:800;padding:8px 18px;touch-action:manipulation}\n.qwat{padding:3%;gap:7px;background:#182c24;color:#fff5cf}.qwat h1{font-size:clamp(19px,6vw,29px)}.qwat .stage{position:relative}.qwat canvas{display:block;width:100%;image-rendering:pixelated}.qwat #hud{font-size:clamp(12px,3vw,16px)}\n.qwat #gate{position:absolute;inset:5% 7%;display:grid;align-content:center;gap:10px;background:#172a23eb;padding:12px;text-align:center}.qwat #gate h2{margin:0}.qwat button{background:#244a39;color:#fff3c8;border-color:#9bb968;text-align:center;padding:6px 10px;touch-action:manipulation}.qwat .controls{justify-content:center;gap:5px}.qwat .controls button{flex:1}.qwat #hint{font-size:clamp(11px,3vw,14px)}\n.comics.illustrated{border:0;position:relative;background-size:cover;background-position:center;padding:5%;justify-content:center}\n.illustrated blockquote{padding:0 5%;border:0;margin:0;box-shadow:none;background:none;transform:rotate(-4deg);text-align:center;font-size:clamp(21px,6.5vw,37px);line-height:.99;color:#a52e24;-webkit-text-stroke:.7px #161313;filter:drop-shadow(2px 2px #ffe18b)}\n.illustrated .body{flex:initial;max-height:36%;margin-inline:11%;padding:5%;overflow:auto;scrollbar-width:none}\n.illustrated footer{position:absolute;bottom:4%;right:5%}\n</style></head><body><main class=\"news\"><h1>Anthropic, che cosa dimostra il risultato matematico?</h1><div class=\"body\"><p>Oggi (il 1° dicembre) alle 8 del mattino, Antropic ha pubblicato il 4° disegno di matematica e il codice di verifica informatica sul codice di codice di codice di codice di codice di codice di codice di codice di codice di codice di codice di codice di codice di codice di…</p></div><footer><a href=\"https://www.youtube.com/watch?v=WpYU-stlDpY\" target=\"_blank\" rel=\"noopener\">Materiale originale</a></footer></main></body></html>",
-      "categories": [
-        "Quantum computer lanciati o annunciati"
-      ],
-      "key": "f307fcbf9f26ad2b7370373b27ccf98f09b1653e40a7474d48c1e747e1595eca",
-      "source_archived": true,
-      "position": 24,
-      "published_on": "2026-12-01",
-      "qwatdoku": {
-        "title": "Anthropic, che cosa dimostra il risultato matematico?",
-        "points": [
-          "Resoconto del 1º dicembre",
-          "Risultato attribuito ad Anthropic",
-          "Contesto post-quantum",
-          "Risultato matematico",
-          "Dimostrazione da distinguere",
-          "Impatto sui dispositivi",
-          "Possibili revisioni",
-          "Il materiale distingue ciò che è stato dimostrato da una rottura pratica"
-        ],
-        "decisive": 8,
-        "verdict": "Da verificare"
-      },
-      "source_name": "fantasia-anthropic-che-cosa-dimostra-il-011226-f307fcbf.txt"
     }
   ],
   "processed": {
@@ -711,7 +710,8 @@
     "f285924bfd527eacc6c92cfc15155449dfc9382482fec75a39023cc527a6df2b": true,
     "eef070e8eff5831d636f7baae7febb68c2b587d129d8fb6dc5f027728e8aa996": true,
     "bec6580fba5f4096319e157bf961cabfd2b681a26da5593684d04a8d8cef916d": true,
-    "1effa58f1043e98a0974d74224c9aaa5756d19c18ed7ef1a98b751f7187cdb85": true
+    "1effa58f1043e98a0974d74224c9aaa5756d19c18ed7ef1a98b751f7187cdb85": true,
+    "24bad980f3fdee5f494da42a0cbb3b04383c979482c391a798d804c56997d2e5": true
   },
   "seeded": true
 }
