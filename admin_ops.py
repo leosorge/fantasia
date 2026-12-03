@@ -74,6 +74,9 @@ def apply_request(drive, root, request):
     root = Path(root)
     state = load(root / "state_12.json")
     action = request.get("action")
+    if action == "refresh_layout":
+        save(state, root)
+        return
     if action == "title_revision":
         before, after = request["before"].strip(), request["after"].strip()
         if not before or not after or before == after or len(before) > 400 or len(after) > 400:

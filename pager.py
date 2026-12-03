@@ -53,7 +53,7 @@ class DemoFrames(HTMLParser):
         fields = dict(attrs)
         if not fields.get("srcdoc") or not fields.get("title"):
             return
-        label = re.sub(r"^\d+\.\s*", "", self.label.strip())
+        label = fields.get("data-format") or re.sub(r"^\d+\.\s*", "", self.label.strip())
         if not label:
             return
         key = hashlib.sha256(f'demo:{len(self.cards)}:{fields["title"]}'.encode()).hexdigest()
@@ -191,10 +191,11 @@ def render_page(slots, heading="FANTASIA", groups=None):
     available = dict.fromkeys([*groups, "Canali seguiti"])
     for item in slots:
         is_animation = item.get("format_code", "").startswith("5.")
-        label = f'{item["position"]}. {"3D" if is_animation else item["format_label"]}'
+        format_label = "3D" if is_animation else item["format_label"]
+        label = f'{item["position"]}.'
         categories = card_categories(item, groups) or ["Senza categoria"]
         available.update(dict.fromkeys(categories))
-        tooltip = ", ".join(categories)
+        tooltip = " / ".join([format_label, *categories])
         search_text = " ".join((item["title"], item["format_label"], tooltip))
         game_button = ""
         if item.get("qwatdoku") and item["format_code"] != "7":
@@ -207,7 +208,7 @@ def render_page(slots, heading="FANTASIA", groups=None):
                      f'data-search="{escape(search_text, quote=True)}">'
                      f'<div class="card-label"><h2>{escape(label)}</h2>'
                      f'<p class="category-tip" id="category-{item["position"]}">{escape(tooltip)}</p></div>'
-                     f'<iframe title="{escape(item["title"])}" '
+                     f'<iframe title="{escape(item["title"])}" data-format="{escape(format_label)}" '
                      'loading="lazy" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" '
                      f'srcdoc="{escape(item["html"], quote=True)}"></iframe>{game_button}</section>')
     options = "".join(f'<option value="{escape(name, quote=True)}">{escape(name)}</option>' for name in available)
