@@ -1,9 +1,13 @@
 <!doctype html>
 <html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Qwatdoku · __QWAT_TITLE__</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&amp;display=swap">
 <style>
 *{box-sizing:border-box}body{margin:0;color:#ebf6ff;background:#152337;font:15px/1.35 system-ui}
-main{width:min(100%,480px);margin:auto;padding:12px}h1{font-size:1.15rem;margin:0;color:#a8ffe1}
+main{width:min(100%,480px);margin:auto;padding:12px}h1{font:400 clamp(1.35rem,5.5vw,1.9rem)/1.07 Bangers,Impact,fantasy;margin:0;letter-spacing:.025em;overflow-wrap:anywhere}
+h1 a{color:#fff;text-shadow:1px 2px #427393;text-underline-offset:.12em}
+.vote-row{display:flex;align-items:center;gap:.4rem;font-size:clamp(.75rem,4vw,.95rem);white-space:nowrap;margin:.5rem 0 .35rem}
+footer{text-align:right;margin-top:.4rem}
 h2{font-size:1.08rem;margin:.5rem 0}p{margin:.45rem 0}details{margin:.4rem 0}
 .board{width:min(100%,330px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:.6rem auto}
 .tile,.empty{width:100%;aspect-ratio:1;min-width:0;min-height:0;border-radius:10px}
@@ -14,15 +18,16 @@ h2{font-size:1.08rem;margin:.5rem 0}p{margin:.45rem 0}details{margin:.4rem 0}
 button:focus-visible,summary:focus-visible{outline:2px solid #ffdf9a}a{color:#a8ffe1}
 </style>
 <main>
-<h1>Qwatdoku <span title="Metti in ordine i tasselli da 1 a 8. Poi scegli una prova e valuta il titolo.">ⓘ</span></h1>
-<h2>__QWAT_TITLE__</h2>
-<p><strong>Questo titolo regge?</strong></p>
-<button type="button" data-vote="Regge">Regge</button>
-<button type="button" data-vote="Non regge">Non regge</button>
-<p id="vote" role="status"></p>
-<details><summary>Come si gioca</summary>Fai scorrere i tasselli da 1 a 8 verso il vuoto. Quando sono in ordine, tocca la svolta decisiva e conferma il giudizio sotto il titolo.</details>
+<h1>__QWAT_HEADING__</h1>
+<details><summary>Come si gioca?</summary>Fai scorrere i tasselli da 1 a 8 verso il vuoto. Quando sono in ordine, tocca la svolta decisiva e rispondi sotto la griglia.</details>
 <div class="board" aria-label="Griglia scorrevole 3 per 3"></div>
+<div class="vote-row" role="group" aria-labelledby="vote-question">
+  <strong id="vote-question">Questo titolo regge?</strong>
+  <button type="button" data-vote="Regge">Sì</button>
+  <button type="button" data-vote="Non regge">No</button>
+</div>
 <button type="button" id="reset">Ricomincia</button>
+<p id="vote" role="status"></p>
 <p id="progress" role="status"></p>
 <p id="result" role="status"></p>
 __QWAT_SOURCE__

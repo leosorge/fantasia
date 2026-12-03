@@ -5,7 +5,7 @@ import json
 import re
 import unicodedata
 from datetime import date, datetime
-from html import escape
+from html import escape, unescape
 from html.parser import HTMLParser
 from pathlib import Path
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
@@ -222,12 +222,16 @@ def render_page(slots, heading="FANTASIA", groups=None):
         tooltip = " / ".join([format_label, *categories])
         search_text = " ".join((item["title"], item["format_label"], tooltip))
         game_button = ""
-        if item.get("qwatdoku") and item["format_code"] != "7":
-            game = render_qwatdoku(item["qwatdoku"])
-            game_button = ('<button type="button" class="qwat-toggle" aria-pressed="false">Ti piace il titolo? Gioca a Qwatdoku!</button>'
-                           f'<template><iframe title="Qwatdoku" sandbox="allow-scripts" '
-                           f'srcdoc="{escape(game, quote=True)}"></iframe></template>')
         card_html = item["html"]
+        if item.get("qwatdoku"):
+            source = re.search(r'<a\s+href="([^"]+)"[^>]*>Materiale originale</a>', card_html)
+            game = render_qwatdoku(item["qwatdoku"], unescape(source[1]) if source else "")
+            if item["format_code"] == "7":
+                card_html = game
+            else:
+                game_button = ('<button type="button" class="qwat-toggle" aria-pressed="false">Ti piace il titolo? Gioca a Qwatdoku!</button>'
+                               f'<template><iframe title="Qwatdoku" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" '
+                               f'srcdoc="{escape(game, quote=True)}"></iframe></template>')
         if item["format_code"] == "6.1" or item["format_label"] == "American Comics":
             card_html = fit_comics_title(card_html)
         cards.append(f'<section class="feed-card" tabindex="0" aria-describedby="category-{item["position"]}" '

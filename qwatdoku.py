@@ -38,8 +38,14 @@ def extract_qwatdoku(title, text):
     return {"title": title, "points": selected, "decisive": None, "verdict": "Da verificare"}
 
 
-def render_qwatdoku(data, source=""):
+def render_qwatdoku(data, source_url=""):
     template = (Path(__file__).parent / "assets" / "qwatdoku.html").read_text(encoding="utf-8")
     payload = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
-    return re.sub(r"__QWAT_(TITLE|DATA|SOURCE)__",
-                  lambda m: {"TITLE": escape(data["title"]), "DATA": payload, "SOURCE": source}[m[1]], template)
+    title = escape(data["title"])
+    heading, footer = title, ""
+    if source_url.startswith(("https://", "http://")):
+        link = f'<a href="{escape(source_url)}" target="_blank" rel="noopener">'
+        heading = f'{link}{title}</a>'
+        footer = f'<footer>{link}Materiale originale</a></footer>'
+    fields = {"TITLE": title, "HEADING": heading, "DATA": payload, "SOURCE": footer}
+    return re.sub(r"__QWAT_(TITLE|HEADING|DATA|SOURCE)__", lambda m: fields[m[1]], template)

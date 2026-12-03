@@ -505,7 +505,7 @@ def run_expert(payload, *, preview=False):
     title = escape(payload["title"])
     source = source_link(payload)
     if code == "7":
-        card = render_qwatdoku(payload["qwatdoku"], source)
+        card = render_qwatdoku(payload["qwatdoku"], payload["source"])
     elif code in SCENES:
         settings = js_data({"scene": SCENES[code], "description": payload.get("scene_description", ""),
                             "color": "#24b8ad", "speed": 1})
