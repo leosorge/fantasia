@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manuale del backoffice · FANTASIA</title>
+<style>
+:root{color-scheme:dark;background:#101820;color:#eff7fb;font:17px/1.6 system-ui}
+body{max-width:780px;margin:auto;padding:24px}a{color:#95e6ce}
+h1,h2{line-height:1.2}nav ul{display:flex;flex-wrap:wrap;gap:8px 24px;padding:0;list-style:none}
+section{padding:16px 0;border-top:1px solid #526873}li+li{margin-top:5px}
+</style>
+</head>
+<body>
+<header><a href="./">← Amministrazione</a><h1>Manuale del backoffice</h1></header>
+<nav aria-label="Indice"><ul>
+<li><a href="#variante">Schede e varianti</a></li>
+<li><a href="#carousel">Carousel</a></li>
+<li><a href="#feed">Feed e categorie</a></li>
+<li><a href="#titoli">Memoria e mappa dei titoli</a></li>
+</ul></nav>
+<main>
+<section id="variante">
+<h2>Rivedere una scheda e pubblicare una variante</h2>
+<ol>
+<li>Seleziona la scheda pubblicata. Quando compare <strong>Apri old_txt</strong>, scarica il file indicato e caricalo come sorgente Fantasia News v1.</li>
+<li>Modifica i campi nell’editor e scegli formato e lingua di pubblicazione.</li>
+<li>Premi <strong>Genera anteprima</strong> per vedere la scheda nel formato scelto. Ripeti dopo ogni modifica che vuoi controllare.</li>
+<li>Premi <strong>Prepara nuova scheda</strong> e <strong>Copia richiesta</strong>.</li>
+<li>Apri GitHub Actions, scegli <strong>Run workflow</strong>, incolla il JSON in <strong>Richiesta JSON copiata dal pannello Fantasia</strong> e avvia. Quando l’esecuzione riesce, verifica la nuova scheda in homepage.</li>
+</ol>
+<p>La pubblicazione inserisce una nuova scheda nel feed. Per la produzione automatica e la creazione da link in ChatGPT puoi continuare a partire dal sorgente completo e dal formato desiderato.</p>
+</section>
+<section id="carousel">
+<h2>Pubblicare un carousel</h2>
+<p>Scegli Carousel, importa un manifest da Carousel Builder oppure usa <strong>Crea manifest dal testo</strong>. Scegli la direzione visiva, approva profilo e testi, genera l’anteprima e approva la prova visiva. A quel punto puoi preparare la richiesta di pubblicazione.</p>
+</section>
+<section id="feed">
+<h2>Rimuovere una scheda e aggiornare le categorie</h2>
+<p><strong>Rimuovi dal feed</strong> prepara la richiesta per la scheda selezionata. Il workflow la archivia e ricompatta le posizioni. Per cambiare categorie o parole chiave modifica le righe nel pannello e premi <strong>Prepara modifica categorie</strong>. In entrambi i casi invia il JSON attraverso GitHub Actions.</p>
+</section>
+<section id="titoli">
+<h2>Memoria e mappa dei titoli</h2>
+<p>Le revisioni editoriali vengono raccolte in <code>old_txt</code>. La generazione automatica delle proposte richiede la configurazione di un modello. La mappa dei 24 confronti usa gli embedding per mostrare quanto sono vicini i titoli e permette di confrontare i precedenti recuperati con le due ricerche.</p>
+<ul>
+<li><a href="https://chatgpt.com/library?file_id=libfile_19917d18c98881918dd12fd8e7841ef5&amp;account_id=personal">Mappa interattiva dei titoli</a></li>
+<li><a href="https://chatgpt.com/library?file_id=libfile_f1a2a4161ee4819185fa963a68143046&amp;account_id=personal">Export dei vettori e dei metadati</a></li>
+</ul>
+<p>Estrai lo ZIP, apri TensorFlow Embedding Projector e scegli <strong>Load</strong>. Carica <code>vectors.tsv</code> come vettori e <code>metadata.tsv</code> come metadati. Nel grafico puoi usare il formato come colore e il titolo come etichetta. <a href="https://projector.tensorflow.org/">Apri Embedding Projector</a>.</p>
+</section>
+</main>
+</body>
+</html>

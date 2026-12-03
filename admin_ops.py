@@ -8,6 +8,7 @@ from uuid import UUID
 
 from drive_io import DriveManager
 from expert_choice import choose_and_adapt, parse_source, run_expert
+from editorial_titles import remember, source_title
 from pager import archive_card, load, rotate_batch, save, topic_groups, write
 from translate_it import ItalianTranslator
 
@@ -73,6 +74,13 @@ def apply_request(drive, root, request):
     root = Path(root)
     state = load(root / "state_12.json")
     action = request.get("action")
+    if action == "title_revision":
+        before, after = request["before"].strip(), request["after"].strip()
+        if not before or not after or before == after or len(before) > 400 or len(after) > 400:
+            raise ValueError("Revisione del titolo non valida")
+        remember(drive, origin="chatgpt", material=str(UUID(request["id"])),
+                 format=request["format"], before=before, after=after)
+        return
     if action == "categories":
         update_categories(drive, root, request)
         save(state, root)
@@ -111,6 +119,15 @@ def apply_request(drive, root, request):
             card = run_expert(payload)
             card["html"] = card["html"].replace('<html lang="it">', f'<html lang="{language}">', 1)
             drive.archive_text(key, body)
+            original = next(card for card in state["slots"] if card["key"] == card_key)
+            before, after = original["title"], source_title(body)
+            if language == original.get("output_language", "it") and after and before != after:
+                remember(drive, origin="backoffice", material=card_key,
+                         format=card["format_code"], before=before, after=after)
+            archived = drive.archived_text_item(key)
+            if archived and after:
+                remember(drive, origin="baseline", material=key, format=card["format_code"],
+                         after=after, version=archived["version"])
             rotate_batch(state, [card | {"key": key, "source_archived": True,
                                          "output_language": language}], drive.archive)
     else:

@@ -115,10 +115,20 @@ class DriveManager:
         media = MediaIoBaseUpload(io.BytesIO(html.encode("utf-8")), mimetype="text/html", resumable=False)
         self.files.create(body=body, media_body=media, supportsAllDrives=True, fields="id").execute()
 
+    def title_memory_items(self):
+        query = (f"{query_literal(self.old_txt_id)} in parents and trashed=false and "
+                 "name contains 'fantasia-titoli-'")
+        return self.list_files(query, "id,name,mimeType")
+
+    def archived_title_sources(self):
+        query = f"{query_literal(self.old_txt_id)} in parents and trashed=false"
+        return (item for item in self.list_files(query, "id,name,mimeType,version")
+                if len(item["name"]) == 68 and item["name"].endswith(".txt"))
+
     def archived_text_item(self, key):
         query = (f"{query_literal(self.old_txt_id)} in parents and trashed=false and "
                  f"name = {query_literal(f'{key}.txt')}")
-        return next(self.list_files(query, "id,mimeType"), None)
+        return next(self.list_files(query, "id,mimeType,version"), None)
 
     def archive_text(self, key, content):
         from googleapiclient.http import MediaIoBaseUpload

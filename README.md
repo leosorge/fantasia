@@ -51,3 +51,28 @@ nel manifest, l’editor può pubblicare testi già approvati in quella lingua; 
 Il produttore automatico può continuare a preparare la sezione testuale CAROUSEL. Se è completa, il router può pubblicarla come Carousel con una delle quattro copertine Fantasia.
 Le copertine predefinite in `docs/carousel-covers/` provengono dai quattro file `carousel-*` nella cartella Drive FANTASIA.
 Un URL esplicito nel manifest sostituisce la copertina predefinita.
+
+## Memoria editoriale dei titoli
+
+Il workflow salva gli esempi editoriali in `old_txt`, in record
+`fantasia-titoli-*.txt` con contenuto JSON. Il registro rimane su Drive ed è
+esportabile. Al primo passaggio il workflow acquisisce la versione dei sorgenti
+delle schede attive. I sorgenti archiviati successivamente vengono registrati
+quando entrano nel feed. A ogni ciclo, le modifiche a `TITOLO` dei sorgenti
+registrati entrano nella memoria. Il confronto usa le versioni osservate
+dal workflow. Una pubblicazione dal backoffice registra un titolo cambiato
+quando la lingua di uscita coincide con quella originale.
+
+Per registrare una correzione esplicita concordata in ChatGPT, usa il campo
+`admin_request` del workflow con `action: "title_revision"`, un nuovo UUID
+in `id`, il codice effettivo in `format` e i titoli completi in `before` e
+`after`. Riusa lo stesso UUID quando ripeti la richiesta.
+
+La generazione automatica richiede le variabili Actions
+`FANTASIA_TITLE_MODEL_URL` (URL completo dell'endpoint compatibile con Chat
+Completions) e `FANTASIA_TITLE_MODEL`. Se il servizio richiede autenticazione,
+imposta il secret `FANTASIA_TITLE_MODEL_TOKEN`. Il servizio riceve un estratto
+del sorgente corrente e fino a quattro coppie di titoli pertinenti. Il primo
+rilascio genera titoli per News, Quiz, American Comics e Beatles. Gli altri
+formati seguono il percorso usuale. Se il modello è assente, irraggiungibile
+o restituisce un titolo fuori misura, si pubblica il titolo di partenza.

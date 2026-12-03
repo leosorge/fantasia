@@ -7,6 +7,7 @@ from pathlib import Path
 
 from drive_io import DriveManager, supported
 from expert_choice import choose_and_adapt, parse_source, run_expert, update_legacy_3d
+from editorial_titles import collect_archive_edits, propose_title, read_memory, remember, source_title
 from pager import initialize_feed, load, receipt, rotate_batch, save, save_state, today, write
 
 
@@ -34,7 +35,7 @@ def prepare(drive, root):
         if card["format_code"].startswith("5."):
             card["html"] = update_legacy_3d(card["html"])
         elif (card["format_code"] == "2" and 'className="quiz-badge"' not in card["html"]
-              or card["format_code"] == "4" and '<h1 class="article-title">Qwat!</h1>' not in card["html"]):
+              or card["format_code"] == "4" and 'Are you Qwat enough to play?' not in card["html"]):
             if card.get("source_archived") and hasattr(drive, "archived_text_item"):
                 item = drive.archived_text_item(card["key"])
                 if item:
@@ -44,6 +45,22 @@ def prepare(drive, root):
                         print(f'{card["title"]}: {exc} - scheda storica conservata.', file=sys.stderr)
                     else:
                         card["html"] = run_expert(payload)["html"]
+    records = read_memory(drive)
+    if hasattr(drive, "archived_title_sources"):
+        collect_archive_edits(drive, records)
+        tracked = {record.get("material") for record in records if record.get("origin") == "baseline"}
+        for card in state["slots"]:
+            if not card.get("source_archived") or card["key"] in tracked:
+                continue
+            archived = drive.archived_text_item(card["key"])
+            if archived:
+                try:
+                    original = source_title(drive.read(archived))
+                except (UnicodeError, ValueError):
+                    continue
+                if original:
+                    remember(drive, origin="baseline", material=card["key"], format=card["format_code"],
+                             after=original, version=archived["version"])
     entries = []
     seen = set(state["processed"])
     for item in drive.list_new():
@@ -58,10 +75,17 @@ def prepare(drive, root):
         except (UnicodeError, ValueError) as exc:
             print(f'{item["name"]}: {exc} — resta in coda.', file=sys.stderr)
             continue
+        if suggestion := propose_title(payload, records):
+            payload["title"] = suggestion
         entry = run_expert(payload) | {"key": key}
         if hasattr(drive, "archive_text"):
             drive.archive_text(key, body)
             entry["source_archived"] = True
+            if hasattr(drive, "archived_title_sources"):
+                archived = drive.archived_text_item(key)
+                if archived and (original := source_title(body)):
+                    remember(drive, origin="baseline", material=key, format=entry["format_code"],
+                             after=original, version=archived["version"])
         entries.append(entry)
         seen.add(key)
     rotate_batch(state, entries, drive.archive)
