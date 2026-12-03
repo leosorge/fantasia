@@ -76,7 +76,12 @@ def apply_request(drive, root, request):
     state = load(root / "state_12.json")
     action = request.get("action")
     if action == "rename_title_archive":
-        report = audit_and_rename(drive, publication_dates(root))
+        source_names = {}
+        report = audit_and_rename(drive, publication_dates(root), source_names)
+        for card in state["slots"]:
+            if name := source_names.get(card["key"]):
+                card["source_name"] = name
+        save(state, root)
         print(json.dumps(report, ensure_ascii=False))
         if summary := os.environ.get("GITHUB_STEP_SUMMARY"):
             with Path(summary).open("a", encoding="utf-8") as stream:

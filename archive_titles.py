@@ -24,7 +24,9 @@ def publication_dates(root):
     return dates
 
 
-def audit_and_rename(drive, dates):
+def audit_and_rename(drive, dates, source_names=None):
+    if source_names is None:
+        source_names = {}
     counts = Counter()
     items = list(drive.text_archive_items())
     names = {item["name"] for item in items}
@@ -43,14 +45,23 @@ def audit_and_rename(drive, dates):
                 fields, _ = parse_source(body)
                 counts["sorgente_con_titolo" if fields.get("titolo") or fields.get("title")
                        else "altri_testi"] += 1
-                continue
         except (UnicodeError, ValueError):
             counts["illeggibili"] += 1
             continue
-        counts["memoria"] += 1
-        if not name.startswith("fantasia-titoli-"):
-            continue
-        publication = dates.get(event.get("material"))
+        key = name.removesuffix(".txt")
+        if memory:
+            counts["memoria"] += 1
+            if not name.startswith("fantasia-titoli-"):
+                continue
+            publication = dates.get(event.get("material"))
+        else:
+            saved_key = (item.get("appProperties") or {}).get("fantasiaTextKey")
+            if saved_key:
+                source_names[saved_key] = name
+                continue
+            if not re.fullmatch(r"[0-9a-f]{64}", key):
+                continue
+            publication = dates.get(key)
         if not publication:
             counts["senza_data_di_pubblicazione"] += 1
             continue
@@ -62,10 +73,11 @@ def audit_and_rename(drive, dates):
         day = date.fromisoformat(stamp).strftime("%d%m%y")
         stem = f"fantasia-{'-'.join(words)[:65]}-{day}"
         target = f"{stem}.txt"
-        key = name.removesuffix(".txt")
         if target in names:
             target = f"{stem}-{key.rsplit('-', 1)[-1][:8]}.txt"
-        drive.rename_title_memory(item, target, key)
+        drive.rename_archived_text(item, target, key, memory=memory)
+        if not memory:
+            source_names[key] = target
         names.add(target)
         counts["rinominati"] += 1
     return dict(counts)

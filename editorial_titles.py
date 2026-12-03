@@ -58,7 +58,7 @@ def collect_archive_edits(drive, records):
             if key not in latest or int(record["version"]) >= int(latest[key]["version"]):
                 latest[key] = record
     for item in drive.archived_title_sources():
-        key = item["name"].removesuffix(".txt")
+        key = item["archive_key"]
         previous = latest.get(key)
         if previous is None or int(item["version"]) <= int(previous["version"]):
             continue

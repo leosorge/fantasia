@@ -125,16 +125,19 @@ class DriveManager:
                  "appProperties has { key='fantasiaTitleMemory' and value='1' })")
         return self.list_files(query, "id,name,mimeType")
 
-    def rename_title_memory(self, item, name, key):
+    def rename_archived_text(self, item, name, key, *, memory=False):
         properties = dict(item.get("appProperties") or {})
-        properties.update(fantasiaTitleMemory="1", fantasiaTextKey=key)
+        properties["fantasiaTextKey"] = key
+        if memory:
+            properties["fantasiaTitleMemory"] = "1"
         self.files.update(fileId=item["id"], body={"name": name, "appProperties": properties},
                           supportsAllDrives=True, fields="id").execute(num_retries=3)
 
     def archived_title_sources(self):
-        query = f"{query_literal(self.old_txt_id)} in parents and trashed=false"
-        return (item for item in self.list_files(query, "id,name,mimeType,version")
-                if len(item["name"]) == 68 and item["name"].endswith(".txt"))
+        for item in self.text_archive_items():
+            key = (item.get("appProperties") or {}).get("fantasiaTextKey", item["name"].removesuffix(".txt"))
+            if len(key) == 64 and all(char in "0123456789abcdef" for char in key):
+                yield item | {"archive_key": key}
 
     def archived_text_item(self, key):
         query = (f"{query_literal(self.old_txt_id)} in parents and trashed=false and "

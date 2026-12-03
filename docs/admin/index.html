@@ -346,9 +346,9 @@ function stage(data) {
   request.focus();
   request.select();
 }
-function archiveSearch(key) {
+function archiveSearch(key, filename = key + ".txt") {
   const link = document.createElement("a");
-  link.href = "https://drive.google.com/drive/u/0/search?q=" + encodeURIComponent(key + ".txt");
+  link.href = "https://drive.google.com/drive/u/0/search?q=" + encodeURIComponent(filename);
   link.target = "_blank";
   link.rel = "noopener";
   link.textContent = "Trova il sorgente completo in Drive";
@@ -364,7 +364,8 @@ function selected() {
     link.target = "_blank";
     link.rel = "noopener";
     link.textContent = "Apri old_txt";
-    source.append(archiveSearch(card.key), " · ", link, " · File: " + card.key + ".txt");
+    const filename = card.source_name || card.key + ".txt";
+    source.append(archiveSearch(card.key, filename), " · ", link, " · File: " + filename);
   } else {
     source.textContent = "Questa scheda precede l’archivio dei sorgenti. Carica il .txt originale se lo hai.";
   }
@@ -442,7 +443,7 @@ document.querySelector("#file").addEventListener("change", async event => {
       try { record = JSON.parse(raw); } catch {}
       if (record && typeof record.after === "string" && record.material) {
         importStatus.textContent = "Questo file contiene la memoria del titolo. Per modificare la scheda carica il sorgente completo. ";
-        if (/^[0-9a-f]{64}$/.test(record.material)) importStatus.append(archiveSearch(record.material));
+        if (/^[0-9a-f]{64}$/.test(record.material)) importStatus.append(archiveSearch(record.material, feed.find(card => card.key === record.material)?.source_name || undefined));
         return;
       }
     }
