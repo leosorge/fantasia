@@ -8,7 +8,7 @@ h2{font-size:1.08rem;margin:.5rem 0}p{margin:.45rem 0}details{margin:.4rem 0}
 .board{width:min(100%,330px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:.6rem auto}
 .tile,.empty{width:100%;aspect-ratio:1;min-width:0;min-height:0;border-radius:10px}
 .tile{display:grid;grid-template-rows:auto minmax(0,1fr);gap:3px;padding:5px;border:1px solid #6c849d;color:inherit;background:#20384e;font:inherit;cursor:pointer}
-.tile span{overflow:auto;overflow-wrap:anywhere;font-size:clamp(.65rem,2.7vw,.85rem)}
+.tile span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere;line-height:1.15;font-size:clamp(.65rem,2.7vw,.85rem)}
 .tile.movable,.tile[aria-pressed=true],button[aria-pressed=true]{border:2px solid #8ef3d5;background:#285247}
 .empty{border:1px dashed #6c849d}button{color:inherit;background:#20384e;border:1px solid #7690a1;border-radius:7px;padding:.4rem .6rem;font:inherit;cursor:pointer}
 button:focus-visible,summary:focus-visible{outline:2px solid #ffdf9a}a{color:#a8ffe1}
@@ -52,7 +52,16 @@ function render(focus) {
     if (value) {
       cell.type = "button";
       const label = document.createElement("span");
-      label.textContent = data.points[value - 1];
+      const detail = data.points[value - 1];
+      const words = detail.trim().split(/\s+/);
+      const short = [];
+      for (const word of words) {
+        if (short.length === 4 || (short.length && [...short, word].join(" ").length > 32)) break;
+        short.push(word);
+      }
+      label.textContent = short.join(" ") + (short.length < words.length ? "…" : "");
+      cell.title = detail;
+      cell.setAttribute("aria-label", value + ". " + detail);
       cell.append(value,label);
       cell.classList.toggle("movable",!complete && adjacent(index,blank));
       if (complete) cell.setAttribute("aria-pressed",String(evidence === value));
