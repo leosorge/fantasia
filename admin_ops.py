@@ -6,6 +6,7 @@ import re
 from pathlib import Path
 from uuid import UUID
 
+from archive_titles import audit_and_rename, publication_dates
 from drive_io import DriveManager
 from expert_choice import choose_and_adapt, parse_source, run_expert
 from editorial_titles import remember, source_title
@@ -74,6 +75,15 @@ def apply_request(drive, root, request):
     root = Path(root)
     state = load(root / "state_12.json")
     action = request.get("action")
+    if action == "rename_title_archive":
+        report = audit_and_rename(drive, publication_dates(root))
+        print(json.dumps(report, ensure_ascii=False))
+        if summary := os.environ.get("GITHUB_STEP_SUMMARY"):
+            with Path(summary).open("a", encoding="utf-8") as stream:
+                stream.write("## Analisi old_txt\n\n")
+                for name, count in sorted(report.items()):
+                    stream.write(f"- {name.replace('_', ' ')}: {count}\n")
+        return
     if action == "refresh_layout":
         save(state, root)
         return

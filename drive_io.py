@@ -115,10 +115,21 @@ class DriveManager:
         media = MediaIoBaseUpload(io.BytesIO(html.encode("utf-8")), mimetype="text/html", resumable=False)
         self.files.create(body=body, media_body=media, supportsAllDrives=True, fields="id").execute()
 
+    def text_archive_items(self):
+        query = f"{query_literal(self.old_txt_id)} in parents and trashed=false and mimeType != '{FOLDER}'"
+        return self.list_files(query, "id,name,mimeType,version,appProperties")
+
     def title_memory_items(self):
         query = (f"{query_literal(self.old_txt_id)} in parents and trashed=false and "
-                 "name contains 'fantasia-titoli-'")
+                 "(name contains 'fantasia-titoli-' or "
+                 "appProperties has { key='fantasiaTitleMemory' and value='1' })")
         return self.list_files(query, "id,name,mimeType")
+
+    def rename_title_memory(self, item, name, key):
+        properties = dict(item.get("appProperties") or {})
+        properties.update(fantasiaTitleMemory="1", fantasiaTextKey=key)
+        self.files.update(fileId=item["id"], body={"name": name, "appProperties": properties},
+                          supportsAllDrives=True, fields="id").execute(num_retries=3)
 
     def archived_title_sources(self):
         query = f"{query_literal(self.old_txt_id)} in parents and trashed=false"
@@ -127,7 +138,8 @@ class DriveManager:
 
     def archived_text_item(self, key):
         query = (f"{query_literal(self.old_txt_id)} in parents and trashed=false and "
-                 f"name = {query_literal(f'{key}.txt')}")
+                 f"(name = {query_literal(f'{key}.txt')} or appProperties has "
+                 f"{{ key='fantasiaTextKey' and value={query_literal(key)} }})")
         return next(self.list_files(query, "id,mimeType,version"), None)
 
     def archive_text(self, key, content):
