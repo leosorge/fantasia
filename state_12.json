@@ -26,7 +26,8 @@
       "key": "bec6580fba5f4096319e157bf961cabfd2b681a26da5593684d04a8d8cef916d",
       "source_archived": true,
       "position": 1,
-      "published_on": "2026-12-03"
+      "published_on": "2026-12-03",
+      "source_name": "fantasia-l-equazione-del-1994-che-031226-bec6580f.txt"
     },
     {
       "format_code": "4",
@@ -54,7 +55,8 @@
       "key": "eef070e8eff5831d636f7baae7febb68c2b587d129d8fb6dc5f027728e8aa996",
       "source_archived": true,
       "position": 2,
-      "published_on": "2026-12-03"
+      "published_on": "2026-12-03",
+      "source_name": "fantasia-come-gli-scienziati-hanno-osservato-031226-eef070e8.txt"
     },
     {
       "format_code": "2",
@@ -68,7 +70,8 @@
       "key": "f285924bfd527eacc6c92cfc15155449dfc9382482fec75a39023cc527a6df2b",
       "source_archived": true,
       "position": 3,
-      "published_on": "2026-12-03"
+      "published_on": "2026-12-03",
+      "source_name": "fantasia-i-computer-quantici-stanno-finalmente-031226-f285924b.txt"
     },
     {
       "format_code": "6.3",
@@ -97,7 +100,8 @@
       "key": "3d9f37879337ed62475d57d43da0781d8b6581318994cf22bffacd11c0f78ecc",
       "source_archived": true,
       "position": 4,
-      "published_on": "2026-12-03"
+      "published_on": "2026-12-03",
+      "source_name": "fantasia-quantum-memory-benchmark-il-lavoro-031226-3d9f3787.txt"
     },
     {
       "format_code": "3",
@@ -111,7 +115,8 @@
       "key": "688312149bbc0a5694c467af7ef6aa8555d0b5c9d8e03a153fb005e0061448bc",
       "source_archived": true,
       "position": 5,
-      "published_on": "2026-12-03"
+      "published_on": "2026-12-03",
+      "source_name": "fantasia-supercomputer-vs-quantum-computer-per-031226-68831214.txt"
     },
     {
       "format_code": "7",
@@ -139,7 +144,8 @@
       "key": "dcbc94a77f8ea0babf5156be67827176a0bd740aa05e3656f867a61cbd12de20",
       "source_archived": true,
       "position": 6,
-      "published_on": "2026-12-03"
+      "published_on": "2026-12-03",
+      "source_name": "fantasia-ai-vs-perfect-cryptography-comprensione-031226-dcbc94a7.txt"
     },
     {
       "format_code": "4",
@@ -167,7 +173,8 @@
       "key": "e44f5d27d4db2f367d1e605cf92803b964170da239026c588392807ea218b450",
       "source_archived": true,
       "position": 7,
-      "published_on": "2026-12-02"
+      "published_on": "2026-12-02",
+      "source_name": "fantasia-che-cosa-succede-se-l-021226-e44f5d27.txt"
     },
     {
       "format_code": "5.4",
@@ -195,7 +202,8 @@
       "key": "083bf336047d9bd0d7aebf722e725d7f430e190af54a60a7d38207694c31b92e",
       "source_archived": true,
       "position": 8,
-      "published_on": "2026-12-02"
+      "published_on": "2026-12-02",
+      "source_name": "fantasia-crittografia-di-internet-che-cosa-021226-083bf336.txt"
     },
     {
       "format_code": "6.1",
@@ -223,7 +231,8 @@
       "key": "0f6acf7db9dc06e935ee9359e4521dc478dd84273060a5cf2a8b05b98d4e47df",
       "source_archived": true,
       "position": 9,
-      "published_on": "2026-12-02"
+      "published_on": "2026-12-02",
+      "source_name": "fantasia-qiskit-e-cuda-q-due-021226-0f6acf7d.txt"
     },
     {
       "format_code": "1",
@@ -252,7 +261,8 @@
       "key": "74b416a694d69195b9a02ecf57bc983f03a41652aaaadd594d6b58d21cb1b6a1",
       "source_archived": true,
       "position": 10,
-      "published_on": "2026-12-02"
+      "published_on": "2026-12-02",
+      "source_name": "fantasia-quantum-bando-da-circa-20-021226-74b416a6.txt"
     },
     {
       "format_code": "6.2",
@@ -280,7 +290,8 @@
       "key": "6471d921b76914f941de751da9c20f8c3997434ecf1b84ac98854eb83145e5fc",
       "source_archived": true,
       "position": 11,
-      "published_on": "2026-12-01"
+      "published_on": "2026-12-01",
+      "source_name": "fantasia-lo-spazio-può-emergere-dall-011226-6471d921.txt"
     },
     {
       "format_code": "4",
@@ -294,7 +305,8 @@
       "key": "1206a469bdc3af902dcfb61cf602e6f1e3212e491e6f4db7b944f9ca9fd4980b",
       "source_archived": true,
       "position": 12,
-      "published_on": "2026-12-01"
+      "published_on": "2026-12-01",
+      "source_name": "fantasia-la-geometria-dei-reticoli-nella-011226-1206a469.txt"
     },
     {
       "format_code": "1",
@@ -308,7 +320,8 @@
       "key": "5fcd67e02690342760c973a79dc5b2509cda99433fe579cb5c674f7444fc09f5",
       "source_archived": true,
       "position": 13,
-      "published_on": "2026-12-01"
+      "published_on": "2026-12-01",
+      "source_name": "fantasia-rsa-2048-che-cosa-sappiamo-011226-5fcd67e0.txt"
     },
     {
       "format_code": "1",
@@ -336,7 +349,8 @@
       "key": "490b5ff50d42315e375f24b09e65a259e7e6c0240539fda67a43b70f8895cb9b",
       "source_archived": true,
       "position": 14,
-      "published_on": "2026-12-01"
+      "published_on": "2026-12-01",
+      "source_name": "fantasia-ia-e-computer-quantistici-come-011226-490b5ff5.txt"
     },
     {
       "format_code": "6.3",
@@ -350,7 +364,8 @@
       "key": "10ff4c6aba6c49667628c702094aabf063c97cbe0de41d4f8b0b9db5d3dd4f41",
       "source_archived": true,
       "position": 15,
-      "published_on": "2026-12-01"
+      "published_on": "2026-12-01",
+      "source_name": "fantasia-anthropic-pubblica-quattro-studi-sulla-011226-10ff4c6a.txt"
     },
     {
       "format_code": "5.4",
@@ -364,7 +379,8 @@
       "key": "7c25105543c462b4092426d5637c234a28d9c6c5f7e50946586781350da1b4e6",
       "source_archived": true,
       "position": 16,
-      "published_on": "2026-12-01"
+      "published_on": "2026-12-01",
+      "source_name": "fantasia-google-deepmind-usa-l-ia-011226-7c251055.txt"
     },
     {
       "format_code": "2",
@@ -392,7 +408,8 @@
         ],
         "decisive": 8,
         "verdict": "Regge"
-      }
+      },
+      "source_name": "fantasia-1-121-qubit-perché-conta-011226-05c74e0b.txt"
     },
     {
       "format_code": "4",
@@ -420,7 +437,8 @@
         ],
         "decisive": 8,
         "verdict": "Da verificare"
-      }
+      },
+      "source_name": "fantasia-willow-il-chip-quantistico-di-011226-1ff56459.txt"
     },
     {
       "format_code": "5.4",
@@ -449,7 +467,8 @@
         ],
         "decisive": 8,
         "verdict": "Regge"
-      }
+      },
+      "source_name": "fantasia-come-un-computer-quantistico-trasforma-011226-eb8e84b6.txt"
     },
     {
       "format_code": "4",
@@ -477,7 +496,8 @@
         ],
         "decisive": 8,
         "verdict": "Regge"
-      }
+      },
+      "source_name": "fantasia-come-funziona-il-calcolo-quantistico-011226-ffc62e75.txt"
     },
     {
       "format_code": "2",
@@ -506,7 +526,8 @@
         ],
         "decisive": 8,
         "verdict": "Regge"
-      }
+      },
+      "source_name": "fantasia-a-che-punto-è-il-011226-16e12293.txt"
     },
     {
       "format_code": "2",
@@ -534,7 +555,8 @@
         ],
         "decisive": 8,
         "verdict": "Da verificare"
-      }
+      },
+      "source_name": "fantasia-da-pagerank-a-gemini-quanto-011226-26e94c11.txt"
     },
     {
       "format_code": "1",
@@ -562,7 +584,8 @@
         ],
         "decisive": 8,
         "verdict": "Da verificare"
-      }
+      },
+      "source_name": "fantasia-anthropic-che-cosa-dimostra-il-011226-f307fcbf.txt"
     },
     {
       "format_code": "6.1",
@@ -590,7 +613,8 @@
         ],
         "decisive": 8,
         "verdict": "Da verificare"
-      }
+      },
+      "source_name": "fantasia-anthropic-e-i-reticoli-circola-011226-68d46716.txt"
     }
   ],
   "processed": {
