@@ -35,7 +35,8 @@ textarea[data-key="TESTO"]{min-height:9rem}textarea[data-key="QUIZ"],textarea[da
 <div class="controls"><select id="cards"></select><button id="remove" class="danger" type="button">Rimuovi dal feed</button></div>
 <p id="source" role="status"></p>
 <label for="file">Carica il sorgente Fantasia News v1 (.txt)</label>
-<input type="file" id="file" accept=".txt,text/plain">
+<input type="file" id="file" accept=".txt,text/plain" aria-describedby="import-status">
+<p id="import-status" role="status"></p>
 </section>
 <section class="taxonomy">
 <h2>Categorie e parole chiave</h2>
@@ -194,6 +195,9 @@ const makeVariant = name => {
     return manifest;
   };
   const importManifest = text => {
+    cover.value = "";
+    alt.value = "";
+    direction.selectedIndex = 0;
     manifestField.value = text;
     editedManifest = false;
     try {
@@ -342,6 +346,14 @@ function stage(data) {
   request.focus();
   request.select();
 }
+function archiveSearch(key) {
+  const link = document.createElement("a");
+  link.href = "https://drive.google.com/drive/u/0/search?q=" + encodeURIComponent(key + ".txt");
+  link.target = "_blank";
+  link.rel = "noopener";
+  link.textContent = "Trova il sorgente completo in Drive";
+  return link;
+}
 function selected() {
   const card = feed.find(item => item.key === cards.value);
   if (!card) return;
@@ -352,7 +364,7 @@ function selected() {
     link.target = "_blank";
     link.rel = "noopener";
     link.textContent = "Apri old_txt";
-    source.append(link, " e scarica " + card.key + ".txt.");
+    source.append(archiveSearch(card.key), " · ", link, " · File: " + card.key + ".txt");
   } else {
     source.textContent = "Questa scheda precede l’archivio dei sorgenti. Carica il .txt originale se lo hai.";
   }
@@ -414,30 +426,49 @@ fetch("categories.json",{cache:"no-cache"}).then(response=>{
 }).catch(()=>{categoryStatus.textContent = "Elenco categorie non disponibile.";});
 
 const variants = [makeVariant("A"), makeVariant("B")];
+const importStatus = document.querySelector("#import-status");
+let importSequence = 0;
 document.querySelector("#file").addEventListener("change", async event => {
   const file = event.target.files[0];
   if (!file) return;
-  const parts = (await file.text()).replace(/^\uFEFF/,"").replace(/\r\n/g,"\n")
-    .split(/^(TITOLO|FONTE|CATEGORIE|SOMMARIO|TESTO|CAROUSEL|QUIZ|GIOCO|3D|FRASE[- ]SINTESI|MANIFEST-CAROUSEL|QWATDOKU)[ \t]*$/gmi);
-  for (const variant of variants) {
-    for (const field of Object.values(variant.fields)) field.value = "";
-    for (let i=1; i<parts.length; i+=2) {
-      const key = parts[i].toUpperCase().replace("FRASE SINTESI","FRASE-SINTESI");
-      if (key === "MANIFEST-CAROUSEL") {
-        variant.importManifest(parts[i+1].trim());
-      } else if (key === "3D") {
-        for (const line of parts[i+1].split("\n")) {
-          const match = /^(Scena|Soggetto|Didascalia):\s*(.*)$/i.exec(line.trim());
-          if (match) {
-            const name = match[1][0].toUpperCase() + match[1].slice(1).toLowerCase();
-            variant.fields[name].value = match[2];
-          }
-        }
-      } else {
-        variant.fields[key].value = parts[i+1].trim();
+  event.target.value = "";
+  const current = ++importSequence;
+  importStatus.textContent = "Lettura di " + file.name + "…";
+  try {
+    const raw = (await file.text()).replace(/^\uFEFF/,"").replace(/\r\n?/g,"\n");
+    if (current !== importSequence) return;
+    if (raw.trimStart().startsWith("{")) {
+      let record;
+      try { record = JSON.parse(raw); } catch {}
+      if (record && typeof record.after === "string" && record.material) {
+        importStatus.textContent = "Questo file contiene la memoria del titolo. Per modificare la scheda carica il sorgente completo. ";
+        if (/^[0-9a-f]{64}$/.test(record.material)) importStatus.append(archiveSearch(record.material));
+        return;
       }
     }
-    variant.render();
+    const parts = raw.split(/^(TITOLO|FONTE|CATEGORIE|SOMMARIO|TESTO|CAROUSEL|QUIZ|GIOCO|3D|FRASE[- ]SINTESI|MANIFEST-CAROUSEL|QWATDOKU)[ \t]*$/gmi);
+    const values = {};
+    for (let i=1; i<parts.length; i+=2) {
+      const key = parts[i].toUpperCase().replace("FRASE SINTESI","FRASE-SINTESI");
+      values[key] = parts[i+1].trim();
+    }
+    if (!values.TITOLO || !(values.TESTO || values.SOMMARIO)) {
+      throw new Error("Il file deve contenere TITOLO e TESTO oppure SOMMARIO, ciascuno con la propria intestazione.");
+    }
+    if (!values.TESTO) values.TESTO = values.SOMMARIO;
+    for (const line of (values["3D"] || "").split("\n")) {
+      const match = /^(Scena|Soggetto|Didascalia):\s*(.*)$/i.exec(line.trim());
+      if (match) values[match[1][0].toUpperCase() + match[1].slice(1).toLowerCase()] = match[2];
+    }
+    for (const variant of variants) {
+      for (const [key,field] of Object.entries(variant.fields)) field.value = values[key] || "";
+      variant.importManifest(values["MANIFEST-CAROUSEL"] || "");
+    }
+    importStatus.textContent = "Sorgente caricato: " + values.TITOLO + ". Le varianti A e B sono modificabili.";
+    document.querySelector("#editor").scrollIntoView({block:"start"});
+    variants[0].fields.TITOLO.focus({preventScroll:true});
+  } catch (error) {
+    if (current === importSequence) importStatus.textContent = error.message || "Impossibile leggere il file.";
   }
 });
 cards.addEventListener("change", () => {
