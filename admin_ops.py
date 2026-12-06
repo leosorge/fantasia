@@ -8,7 +8,7 @@ from uuid import UUID
 
 from archive_titles import audit_and_rename, publication_dates
 from drive_io import DriveManager
-from expert_choice import LABELS, choose_and_adapt, parse_source, run_expert
+from expert_choice import LABELS, choose_and_adapt, parse_source, run_expert, short_pip_topic
 from editorial_titles import remember, source_title
 from pager import archive_card, load, rotate_batch, save, topic_groups, write
 from translate_it import ItalianTranslator
@@ -17,6 +17,8 @@ from translate_it import ItalianTranslator
 def translate_payload(payload, target):
     translator = ItalianTranslator(target)
     payload["title"], payload["body"] = translator.translate(payload["title"], payload["body"])
+    if payload["format_code"] == "4":
+        payload["game_topic"] = payload["title"]
     if translator.tokenizer is None:
         return
     for key in ("plain", "summary", "synthesis", "scene_details"):
@@ -73,11 +75,11 @@ def update_categories(drive, root, request):
 
 QUICK_TITLE_LIMIT = 72
 QUICK_TEXT_LIMIT = 450
-HEADINGS = (r"TITOLO|SOMMARIO|TESTO|QUIZ|FRASE[- ]SINTESI|FONTE|URL|FORMATO|"
+HEADINGS = (r"TITOLO|TITOLO[- ]BREVE|SOMMARIO|TESTO|QUIZ|FRASE[- ]SINTESI|FONTE|URL|FORMATO|"
             r"CAROUSEL|GIOCO|3D|CATEGORIE|MANIFEST-CAROUSEL|QWATDOKU")
 
 
-def quick_source(raw, title, summary=None):
+def quick_source(raw, title, summary=None, *, pip_title=False):
     """Patch the archived source without replacing details from unpublished sections."""
     clean = raw.lstrip("\ufeff").strip()
     if not re.match(r"(?i)^TITOLO[ \t]*\r?\n", clean):
@@ -85,6 +87,8 @@ def quick_source(raw, title, summary=None):
         source = fields.get("fonte") or fields.get("url") or ""
         categories = fields.get("categorie", "")
         sections = [("TITOLO", title), ("FONTE", source), ("CATEGORIE", categories), ("TESTO", body)]
+        if pip_title:
+            sections.append(("TITOLO-BREVE", title))
         if summary is not None:
             sections.append(("SOMMARIO", summary))
         return "\n\n".join(f"{key}\n{value}" for key, value in sections if value) + "\n"
@@ -99,7 +103,7 @@ def quick_source(raw, title, summary=None):
     revised = []
     for key, value in pairs:
         section = key.upper()
-        if section == "TITOLO":
+        if section == "TITOLO" or (pip_title and section in {"TITOLO-BREVE", "TITOLO BREVE"}):
             value = title
         elif section == "SOMMARIO" and summary is not None:
             value = summary
@@ -107,6 +111,8 @@ def quick_source(raw, title, summary=None):
         elif section == "QWATDOKU":
             value = re.sub(r"(?m)^Titolo:[^\r\n]*", lambda _: "Titolo: " + title, value, count=1)
         revised.append((key, value))
+    if pip_title and not any(key.upper() in {"TITOLO-BREVE", "TITOLO BREVE"} for key, _ in revised):
+        revised.append(("TITOLO-BREVE", title))
     if summary is not None and not found_summary:
         revised.append(("SOMMARIO", summary))
     return "\n\n".join(f"{key}\n{value}" for key, value in revised) + "\n"
@@ -130,6 +136,8 @@ def edit_current_card(drive, state, request, card_key):
         and not re.fullmatch(HEADINGS, requested.strip(), re.I)
     ):
         raise ValueError("Titolo non valido: usa una riga di massimo 72 caratteri")
+    if code == "4" and requested is not None and not short_pip_topic(requested, requested):
+        raise ValueError("Game-PIP: il titolo deve essere completo e di massimo 35 caratteri")
     summary = request.get("summary")
     if summary is not None and not (
         code == "1" and isinstance(summary, str) and 1 <= len(summary.strip()) <= QUICK_TEXT_LIMIT
@@ -148,7 +156,8 @@ def edit_current_card(drive, state, request, card_key):
     before = card["title"]
     title = requested.strip() if requested is not None else before
     source_heading = title if requested is not None else source_title(raw) or before
-    revised = quick_source(raw, source_heading, summary.strip() if summary is not None else None)
+    revised = quick_source(raw, source_heading, summary.strip() if summary is not None else None,
+                           pip_title=code == "4")
     payload = choose_and_adapt(revised, "admin", forced_choice=code)
     payload["title"] = title
     if summary is not None and payload["summary"] != summary.strip():

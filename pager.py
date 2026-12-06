@@ -10,7 +10,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-from expert_choice import refresh_kippu_card
+from expert_choice import fit_comics_layout, refresh_kippu_card
 
 LIMIT = 24
 
@@ -199,29 +199,28 @@ iframe{display:block;width:100%;aspect-ratio:4/5;border:0;border-radius:10px;bac
 from qwatdoku import render_qwatdoku
 
 
-def fit_comics_title(html):
-    style = """<style>
-.comics .body,.comics blockquote{overflow:hidden}
-.illustrated .body{height:36%}
-</style>"""
-    script = """<script>
-const comicBody = document.querySelector(".comics .body");
-const comicTitle = comicBody?.querySelector("blockquote");
-if (comicTitle) {
-  function fitComicTitle() {
-    comicTitle.style.fontSize = "";
-    let size = parseFloat(getComputedStyle(comicTitle).fontSize);
-    const style = getComputedStyle(comicBody);
-    const available = comicBody.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
-    while (comicTitle.scrollHeight > Math.min(available, comicTitle.clientHeight) && size > 10) {
-      comicTitle.style.fontSize = `${--size}px`;
-    }
-  }
-  new ResizeObserver(fitComicTitle).observe(comicBody);
-  document.fonts.ready.then(fitComicTitle);
-}
-</script>"""
-    return html.replace("</head>", style + "</head>", 1).replace("</body>", script + "</body>", 1)
+def apply_curated_titles(slots):
+    """One-time headline edits on existing cards; preserve content and positions."""
+    path = Path(__file__).with_name("editorial-title-fixes.json")
+    fixes = json.loads(path.read_text(encoding="utf-8"))
+    for card in slots:
+        edit = fixes.get(card["key"])
+        if not edit or card["title"] != edit["before"]:
+            continue
+        old, new = card["title"], edit["after"]
+        card["title"] = new
+        if (puzzle := card.get("qwatdoku")) and puzzle.get("verdict") == "Da verificare":
+            previous = puzzle.get("title", "")
+            if previous == old or (old.endswith("…") and previous.startswith(old[:-1])):
+                puzzle["title"] = new
+        html = card["html"]
+        html = re.sub(r"(>\s*)" + re.escape(escape(old)) + r"(\s*<)",
+                      lambda m: m[1] + escape(new) + m[2], html)
+        for ascii_only in (True, False):
+            quoted_old = json.dumps(old, ensure_ascii=ascii_only).replace("<", "\\u003c")
+            quoted_new = json.dumps(new, ensure_ascii=ascii_only).replace("<", "\\u003c")
+            html = html.replace(quoted_old, quoted_new)
+        card["html"] = html
 
 
 def render_page(slots, heading="FANTASIA", groups=None):
@@ -247,7 +246,7 @@ def render_page(slots, heading="FANTASIA", groups=None):
                                f'<template><iframe title="Qwatdoku" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" '
                                f'srcdoc="{escape(game, quote=True)}"></iframe></template>')
         if item["format_code"] == "6.1" or item["format_label"] == "American Comics":
-            card_html = fit_comics_title(card_html)
+            card_html = fit_comics_layout(card_html)
         cards.append(f'<section class="feed-card" tabindex="0" aria-describedby="category-{item["position"]}" '
                      f'data-categories="{escape(json.dumps(categories, ensure_ascii=False), quote=True)}" '
                      f'data-search="{escape(search_text, quote=True)}">'
@@ -295,6 +294,7 @@ def published_news_text(card):
 def save(state, root):
     root = Path(root)
     docs = root / "docs"
+    apply_curated_titles(state["slots"])
     for card in state["slots"]:
         if card["format_code"] == "4":
             card["html"] = refresh_kippu_card(card)
