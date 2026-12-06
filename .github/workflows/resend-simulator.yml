@@ -1,0 +1,48 @@
+name: Prova sul simulatore Resend
+on:
+  push:
+    branches: [resend-readonly-diagnostics]
+    paths: ['.github/workflows/resend-simulator.yml']
+permissions: {}
+jobs:
+  simulate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Prova invio al simulatore ufficiale
+        env:
+          DIAGNOSTIC_KEY: ${{ secrets.FANTASIA_ALERT_RESEND_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from urllib.request import build_opener, Request, HTTPRedirectHandler
+          from urllib.error import HTTPError, URLError
+          class NoRedirect(HTTPRedirectHandler):
+              def redirect_request(self, *args):
+                  return None
+          key = os.environ.get("DIAGNOSTIC_KEY","")
+          if not key:
+              print("SIMULATORE: chiave assente")
+              raise SystemExit
+          data = {"from":"FANTASIA <onboarding@resend.dev>", "to":["delivered@resend.dev"],
+                  "subject":"FANTASIA | simulatore", "text":"Test tecnico sintetico."}
+          req = Request("https://api.resend.com/emails", data=json.dumps(data).encode(), method="POST",
+                        headers={"Authorization":"Bearer " + key, "Content-Type":"application/json",
+                                 "User-Agent":"FANTASIA-delivery-diagnostics/1.0", "Idempotency-Key":"fantasia-simulator-dec06-v1"})
+          try:
+              with build_opener(NoRedirect()).open(req, timeout=15) as result:
+                  print("SIMULATORE: accettato" if json.loads(result.read(8192)).get("id") else "SIMULATORE: conferma mancante")
+          except HTTPError as exc:
+              try: error = json.loads(exc.read(8192))
+              except ValueError: error = {}
+              name = error.get("name","")
+              msg = str(error.get("message","")).casefold()
+              if "testing emails" in msg: name = "sandbox_recipient"
+              if "not verified" in msg: name = "unverified_sender"
+              allowed = {"missing_api_key","restricted_api_key","invalid_api_key","validation_error",
+                         "sandbox_recipient","unverified_sender","daily_quota_exceeded","monthly_quota_exceeded",
+                         "invalid_access","rate_limit_exceeded"}
+              print("SIMULATORE: HTTP", exc.code, name if name in allowed else "risposta non classificata")
+          except (URLError, TimeoutError, ValueError):
+              print("SIMULATORE: risposta non ricevuta")
+          PY
