@@ -1,0 +1,28 @@
+{
+  "cases": [
+    {
+      "format": "1",
+      "source": "Titolo: Confronto tra un supercomputer e un processore quantistico\n\nCaso fittizio: una simulazione confronta un supercomputer e un processore quantistico su 2.048 combinazioni di una rete. Il supercomputer completa prima il test su tutti gli input provati. Il consumo energetico non è stato misurato."
+    },
+    {
+      "format": "1",
+      "source": "Titolo: Chip fotonico per sistemi di inferenza\n\nCaso fittizio: un chip fotonico usa 32 canali. Il laboratorio misura circa 11 nanosecondi sul collegamento ottico. La latenza del sistema completo non è stata misurata."
+    },
+    {
+      "format": "1",
+      "source": "Titolo: Come cambia la raccolta della pioggia negli orti urbani\n\nCaso fittizio: tre orti urbani installano cisterne da 600 litri. Durante il test la pioggia ha coperto circa metà dell'irrigazione. Non ci sono dati per l'estate."
+    }
+  ],
+  "corrections": [
+    {
+      "format": "1",
+      "before": "Un supercomputer sfida il quantistico in un test",
+      "after": "Ricerca quantistica: test su 4.096 combinazioni"
+    },
+    {
+      "format": "1",
+      "before": "Chip fotonico e latenza della trasmissione",
+      "after": "Chip fotonico: circa 8 ns sul collegamento"
+    }
+  ]
+}

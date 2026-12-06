@@ -1,0 +1,23 @@
+name: Regolo synthetic pilot
+on:
+  push:
+    branches:
+      - regolo-synthetic-pilot
+permissions:
+  contents: read
+jobs:
+  compare:
+    if: github.ref == 'refs/heads/regolo-synthetic-pilot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Confronto A/B con soli dati sintetici
+        env:
+          FANTASIA_REGOLO_TEST_TOKEN: ${{ secrets.FANTASIA_REGOLO_TEST_TOKEN }}
+        run: python regolo_synthetic_pilot.py
