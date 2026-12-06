@@ -71,6 +71,103 @@ def update_categories(drive, root, request):
     write(path, "\n".join(lines))
 
 
+QUICK_TITLE_LIMIT = 72
+QUICK_TEXT_LIMIT = 450
+HEADINGS = (r"TITOLO|SOMMARIO|TESTO|QUIZ|FRASE[- ]SINTESI|FONTE|URL|FORMATO|"
+            r"CAROUSEL|GIOCO|3D|CATEGORIE|MANIFEST-CAROUSEL|QWATDOKU")
+
+
+def quick_source(raw, title, summary=None):
+    """Patch the archived source without replacing details from unpublished sections."""
+    clean = raw.lstrip("\ufeff").strip()
+    if not re.match(r"(?i)^TITOLO[ \t]*\r?\n", clean):
+        fields, body = parse_source(clean)
+        source = fields.get("fonte") or fields.get("url") or ""
+        categories = fields.get("categorie", "")
+        sections = [("TITOLO", title), ("FONTE", source), ("CATEGORIE", categories), ("TESTO", body)]
+        if summary is not None:
+            sections.append(("SOMMARIO", summary))
+        return "\n\n".join(f"{key}\n{value}" for key, value in sections if value) + "\n"
+
+    parts = re.split(rf"(?mi)^({HEADINGS})[ \t]*\r?$", clean)
+    pairs = [(parts[i], parts[i + 1].strip()) for i in range(1, len(parts), 2)]
+    if not any(key.upper() == "TESTO" and value for key, value in pairs) and summary is not None:
+        # Keep the original editorial body even when the file only had SOMMARIO.
+        _, body = parse_source(clean)
+        pairs.append(("TESTO", body))
+    found_summary = False
+    revised = []
+    for key, value in pairs:
+        section = key.upper()
+        if section == "TITOLO":
+            value = title
+        elif section == "SOMMARIO" and summary is not None:
+            value = summary
+            found_summary = True
+        elif section == "QWATDOKU":
+            value = re.sub(r"(?m)^Titolo:[^\r\n]*", lambda _: "Titolo: " + title, value, count=1)
+        revised.append((key, value))
+    if summary is not None and not found_summary:
+        revised.append(("SOMMARIO", summary))
+    return "\n\n".join(f"{key}\n{value}" for key, value in revised) + "\n"
+
+
+def edit_current_card(drive, state, request, card_key):
+    key = hashlib.sha256(f'admin-edit:{UUID(request["id"])}'.encode()).hexdigest()
+    if key in state["processed"]:
+        return
+    index = next((i for i, card in enumerate(state["slots"]) if card["key"] == card_key), None)
+    if index is None:
+        raise ValueError("La scheda è stata aggiornata o rimossa: ricarica il pannello")
+    card = state["slots"][index]
+    code = card["format_code"]
+    if code not in LABELS or card.get("output_language", "it") != "it" or not card.get("source_archived"):
+        raise ValueError("Per questa scheda usa l’editor completo con il sorgente originale")
+    requested = request.get("title")
+    if requested is not None and not (
+        isinstance(requested, str) and 1 <= len(requested.strip()) <= QUICK_TITLE_LIMIT
+        and len(requested.splitlines()) == 1
+        and not re.fullmatch(HEADINGS, requested.strip(), re.I)
+    ):
+        raise ValueError("Titolo non valido: usa una riga di massimo 72 caratteri")
+    summary = request.get("summary")
+    if summary is not None and not (
+        code == "1" and isinstance(summary, str) and 1 <= len(summary.strip()) <= QUICK_TEXT_LIMIT
+        and not re.search(rf"(?mi)^({HEADINGS})[ \t]*\r?$", summary)
+    ):
+        raise ValueError("Testo non valido: la modifica rapida del testo è per News, fino a 450 caratteri")
+    if requested is None and summary is None:
+        raise ValueError("Nessuna modifica")
+    archived = drive.archived_text_item(card_key)
+    if not archived:
+        raise ValueError("Il sorgente della scheda non si trova nell’archivio Drive")
+    raw = drive.read(archived)
+    fields, _ = parse_source(raw)
+    if code == "3" and (fields.get("news_v1") or {}).get("manifest-carousel"):
+        raise ValueError("Il Carousel ha un manifest approvato: modificalo nell’editor completo")
+    before = card["title"]
+    title = requested.strip() if requested is not None else before
+    source_heading = title if requested is not None else source_title(raw) or before
+    revised = quick_source(raw, source_heading, summary.strip() if summary is not None else None)
+    payload = choose_and_adapt(revised, "admin", forced_choice=code)
+    payload["title"] = title
+    if summary is not None and payload["summary"] != summary.strip():
+        raise ValueError("Il filtro editoriale ha rimosso parte del testo: controlla il contenuto")
+    rendered = run_expert(payload)
+    drive.archive_text(key, revised)
+    if before != rendered["title"]:
+        remember(drive, origin="backoffice", material=card_key, format=code,
+                 before=before, after=title)
+    revised_item = drive.archived_text_item(key)
+    if revised_item:
+        remember(drive, origin="baseline", material=key, format=code,
+                 after=source_heading, version=revised_item["version"])
+    updated = (card | rendered | {"key": key, "source_archived": True})
+    updated.pop("source_name", None)
+    state["slots"][index] = updated
+    state["processed"][key] = True
+
+
 def apply_request(drive, root, request):
     root = Path(root)
     state = load(root / "state_12.json")
@@ -106,7 +203,9 @@ def apply_request(drive, root, request):
     card_key = request.get("key", "")
     if not re.fullmatch(r"[0-9a-f]{64}", card_key):
         raise ValueError("Identificativo scheda non valido")
-    if action == "remove":
+    if action == "edit":
+        edit_current_card(drive, state, request, card_key)
+    elif action == "remove":
         for card in state["slots"]:
             if card["key"] == card_key:
                 archive_card(card, drive.archive)
@@ -147,8 +246,15 @@ def apply_request(drive, root, request):
             if archived and after:
                 remember(drive, origin="baseline", material=key, format=card["format_code"],
                          after=after, version=archived["version"])
-            rotate_batch(state, [card | {"key": key, "source_archived": True,
-                                         "output_language": language}], drive.archive)
+            entry = card | {"key": key, "source_archived": True, "output_language": language}
+            if request.get("replace") is True:
+                index = next(i for i, current in enumerate(state["slots"]) if current["key"] == card_key)
+                state["slots"][index] = entry | {
+                    field: original[field] for field in ("position", "published_on") if field in original
+                }
+                state["processed"][key] = True
+            else:
+                rotate_batch(state, [entry], drive.archive)
     else:
         raise ValueError("Azione amministrativa sconosciuta")
     save(state, root)

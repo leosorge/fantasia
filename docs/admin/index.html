@@ -36,6 +36,19 @@ textarea[data-key="TESTO"]{min-height:9rem}textarea[data-key="QUIZ"],textarea[da
 <label for="cards">Scheda pubblicata</label>
 <div class="controls"><select id="cards"></select><button id="remove" class="danger" type="button">Rimuovi dal feed</button></div>
 <p id="source" role="status"></p>
+<form id="quick-edit" hidden>
+<h2>Modifica la scheda selezionata</h2>
+<p id="quick-help"></p>
+<label for="quick-title">Titolo pubblicato</label>
+<input id="quick-title" type="text" maxlength="72" style="width:100%" required>
+<div id="quick-text-group" hidden>
+<label for="quick-text">Testo visibile nella News</label>
+<textarea id="quick-text" maxlength="450" rows="5"></textarea>
+</div>
+<button type="submit">Prepara aggiornamento della scheda</button>
+<p id="quick-status" role="status"></p>
+</form>
+<p>Per modificare il sorgente completo o preparare una variante A/B, usa il file originale:</p>
 <label for="file">Carica il sorgente Fantasia News v1 (.txt)</label>
 <input type="file" id="file" accept=".txt,text/plain" aria-describedby="import-status">
 <p id="import-status" role="status"></p>
@@ -97,7 +110,8 @@ textarea[data-key="TESTO"]{min-height:9rem}textarea[data-key="QUIZ"],textarea[da
 <div class="controls"><button type="button" class="generate">Genera anteprima</button></div>
 <div class="preview"><p role="status">Carica un sorgente o compila le sezioni.</p><iframe title="Anteprima della scheda" sandbox="allow-scripts" hidden></iframe></div>
 <button type="button" class="approve-visual" hidden disabled>Approva prova visiva</button>
-<button type="button" class="publish">Prepara nuova scheda</button>
+<div class="controls"><button type="button" class="publish">Prepara nuova scheda</button>
+<button type="button" class="replace">Aggiorna la scheda selezionata</button></div>
 </article>
 </template>
 <script>
@@ -334,7 +348,7 @@ const makeVariant = name => {
     }
   };
   button.addEventListener("click", previewVariant);
-  node.querySelector(".publish").addEventListener("click", () => {
+  const stageVariant = replace => {
     if (!cards.value || !fields.TITOLO.value.trim() || !fields.TESTO.value.trim()) {
       source.textContent = "Seleziona una scheda e compila almeno TITOLO e TESTO.";
       return;
@@ -356,12 +370,16 @@ const makeVariant = name => {
       return;
     }
     const data = {action:"publish",id:crypto.randomUUID(),key:cards.value,format:format.value,language:language.value,text};
+    if (replace) data.replace = true;
     if (new TextEncoder().encode(JSON.stringify(data)).length > 60000) {
       feedback.textContent = "La richiesta JSON supera 60 KB.";
       return;
     }
     stage(data);
-  });
+    if (replace) status.textContent = "Confermando su GitHub aggiorni la scheda selezionata, senza duplicarla.";
+  };
+  node.querySelector(".publish").addEventListener("click", () => stageVariant(false));
+  node.querySelector(".replace").addEventListener("click", () => stageVariant(true));
   document.querySelector("#editor").append(node);
   return {fields,format,language,render,importManifest,previewVariant};
 };
@@ -454,6 +472,44 @@ fetch("categories.json",{cache:"no-cache"}).then(response=>{
 }).catch(()=>{categoryStatus.textContent = "Elenco categorie non disponibile.";});
 
 const variants = [makeVariant("A"), makeVariant("B")];
+const quick = document.querySelector("#quick-edit");
+const quickTitle = document.querySelector("#quick-title");
+const quickText = document.querySelector("#quick-text");
+const quickTextGroup = document.querySelector("#quick-text-group");
+const quickHelp = document.querySelector("#quick-help");
+const quickStatus = document.querySelector("#quick-status");
+let quickOriginal;
+function loadQuickEdit(card) {
+  quickOriginal = card?.source_archived && (card.output_language ?? "it") === "it" ? card : null;
+  quick.hidden = !quickOriginal;
+  if (!quickOriginal) return;
+  quickTitle.value = card.title;
+  quickTextGroup.hidden = card.format_code !== "1" || typeof card.published_news_text !== "string";
+  quickText.value = quickTextGroup.hidden ? "" : card.published_news_text;
+  quickHelp.textContent = quickTextGroup.hidden
+    ? "Puoi cambiare il titolo. Per i campi specifici di questo formato usa il sorgente completo."
+    : "Puoi cambiare titolo e testo visibile. Il sorgente completo rimane su Drive.";
+  quickStatus.textContent = "";
+}
+quick.addEventListener("submit", event => {
+  event.preventDefault();
+  if (!quickOriginal || quickOriginal.key !== cards.value) return;
+  const title = quickTitle.value.trim();
+  const summary = quickText.value.trim();
+  if (!title || (!quickTextGroup.hidden && !summary)) {
+    quickStatus.textContent = "Titolo e testo visibile, se presente, non possono restare vuoti.";
+    return;
+  }
+  const changes = {};
+  if (title !== quickOriginal.title) changes.title = title;
+  if (!quickTextGroup.hidden && summary !== quickOriginal.published_news_text.trim()) changes.summary = summary;
+  if (!Object.keys(changes).length) {
+    quickStatus.textContent = "Nessuna modifica da preparare.";
+    return;
+  }
+  stage({action:"edit",id:crypto.randomUUID(),key:quickOriginal.key,...changes});
+  status.textContent = "Questa richiesta aggiorna la scheda nella stessa posizione, senza aggiungerne una seconda.";
+});
 const compareButton = document.querySelector("#compare");
 const compareStatus = document.querySelector("#compare-status");
 compareButton.addEventListener("click", async () => {
@@ -517,6 +573,7 @@ document.querySelector("#file").addEventListener("change", async event => {
 cards.addEventListener("change", () => {
   selected();
   const card = feed.find(item => item.key === cards.value);
+  loadQuickEdit(card);
   if (!card) return;
   for (const variant of variants) {
     if ([...variant.format.options].some(option => option.value === card.format_code)) {

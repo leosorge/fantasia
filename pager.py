@@ -267,6 +267,17 @@ def write(path, content):
     pending.replace(path)
 
 
+def published_news_text(card):
+    """Return only the already public prose of a News card, not its source."""
+    if card["format_code"] != "1":
+        return None
+    match = re.search(
+        r'<main class="news">.*?<div class="body"><p>([^<]*)</p></div>',
+        card["html"], flags=re.S,
+    )
+    return unescape(match[1]) if match else None
+
+
 def save(state, root):
     root = Path(root)
     docs = root / "docs"
@@ -276,7 +287,8 @@ def save(state, root):
     write(docs / "admin" / "categories.json", json.dumps(groups, ensure_ascii=False))
     cards = [{key: card[key] for key in ("key", "position", "title", "format_code", "format_label")}
              | {"source_archived": card.get("source_archived", False), "source_name": card.get("source_name"),
-                "output_language": card.get("output_language", "it")} for card in state["slots"]]
+                "output_language": card.get("output_language", "it"),
+                "published_news_text": published_news_text(card)} for card in state["slots"]]
     write(docs / "admin" / "feed.json", json.dumps(cards, ensure_ascii=False))
     for number in range(1, 5):
         (docs / f"page_{number}.html").unlink(missing_ok=True)
