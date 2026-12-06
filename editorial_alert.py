@@ -8,10 +8,11 @@ import os
 from pathlib import Path
 import re
 import sys
+from urllib.error import HTTPError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
-from editorial_titles import propose_title, title_identity
+from editorial_titles import propose_title, title_identity, title_tokens
 from editorial_rerank import numbers_ok, select
 
 ADMIN = "https://leosorge.github.io/fantasia/admin/"
@@ -83,6 +84,7 @@ def deliver(message, card_key, api_key):
 def generate(card, model, rerank_key=""):
     excerpt = card["published_news_text"]
     candidates = []
+    published_terms = set(title_tokens(excerpt))
     angles = (
         "Indica subito chi ha fatto cosa.",
         "Metti a fuoco il fatto tecnico centrale, senza aggiungere una conseguenza.",
@@ -100,6 +102,7 @@ def generate(card, model, rerank_key=""):
                                   [], report, complete_in_process=local_complete)
         if (report["generated"] and candidate and all(c.isprintable() for c in candidate)
                 and "…" not in candidate and "..." not in candidate and numbers_ok(candidate, excerpt)
+                and published_terms.intersection(title_tokens(candidate))
                 and all(title_identity(candidate) != title_identity(other) for other in candidates)):
             candidates.append(candidate)
     return select(excerpt, candidates, rerank_key)
@@ -150,6 +153,10 @@ def main():
         return
     try:
         deliver(message, card["key"], api_key)
+    except HTTPError as exc:
+        status = exc.code
+        exc.close()
+        raise SystemExit(f"Resend non ha accettato l’invio (HTTP {status}).") from None
     except (OSError, ValueError):
         raise SystemExit("Invio non confermato da Resend. Controllare il mittente e il registro prima di riprovare.") from None
     receipts_file.write_text(json.dumps((receipts + [card["key"]])[-250:]))
