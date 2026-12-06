@@ -123,11 +123,23 @@ def topic_groups(path=None):
     return groups
 
 
+TOPIC_CONTEXT = json.loads(Path(__file__).with_name("topic-context.json").read_text(encoding="utf-8"))
+CONTEXTUAL_TERMS = frozenset(searchable(term) for term in TOPIC_CONTEXT["terms"])
+QUANTUM_ANCHORS = frozenset(searchable(term) for term in TOPIC_CONTEXT["anchors"])
+
+
 def card_categories(item, groups):
     if categories := item.get("categories"):
         return categories
-    title = f' {searchable(item["title"])} '
-    return [name for name, terms in groups.items() if any(f" {searchable(term)} " in title for term in terms)]
+    words = searchable(item["title"])
+    title = f" {words} "
+    has_quantum = bool(QUANTUM_ANCHORS.intersection(words.split()))
+
+    def matches(term):
+        term = searchable(term)
+        return bool(term and f" {term} " in title and (term not in CONTEXTUAL_TERMS or has_quantum))
+
+    return [name for name, terms in groups.items() if any(matches(term) for term in terms)]
 
 
 FILTER_SCRIPT = r"""<script>
@@ -135,13 +147,13 @@ const query = document.querySelector("#feed-search");
 const category = document.querySelector("#feed-category");
 const status = document.querySelector("#search-status");
 const cards = [...document.querySelectorAll(".feed-card")];
-const normalize = text => text.normalize("NFKD").toLowerCase().replace(/\p{M}/gu,"");
+const tokens = text => text.normalize("NFKD").toLowerCase().replace(/\p{M}/gu,"").match(/[\p{L}\p{N}]+/gu) ?? [];
 function filter() {
-  const terms = normalize(query.value).trim().split(/\s+/).filter(Boolean);
+  const terms = tokens(query.value);
   let count = 0;
   for (const card of cards) {
     const matches = (!category.value || JSON.parse(card.dataset.categories).includes(category.value))
-      && terms.every(term => normalize(card.dataset.search).includes(term));
+      && terms.every(term => tokens(card.dataset.search).some(word => word.startsWith(term)));
     card.hidden = !matches;
     if (matches) count++;
   }
@@ -220,7 +232,7 @@ def render_page(slots, heading="FANTASIA", groups=None):
         categories = card_categories(item, groups) or ["Senza categoria"]
         available.update(dict.fromkeys(categories))
         tooltip = " / ".join([format_label, *categories])
-        search_text = " ".join((item["title"], item["format_label"], tooltip))
+        search_text = item["title"]
         game_button = ""
         card_html = item["html"]
         if item.get("qwatdoku"):
@@ -243,7 +255,7 @@ def render_page(slots, heading="FANTASIA", groups=None):
                      f'srcdoc="{escape(card_html, quote=True)}"></iframe>{game_button}</section>')
     options = "".join(f'<option value="{escape(name, quote=True)}">{escape(name)}</option>' for name in available)
     filters = ('<div class="feed-filters"><label>Cerca <input id="feed-search" type="search" '
-               'placeholder="Titolo o categoria"></label><label>Categoria <select id="feed-category">'
+               'placeholder="Solo titolo"></label><label>Categoria <select id="feed-category">'
                f'<option value="">Tutte</option>{options}</select></label>'
                f'<span id="search-status" role="status">{len(cards)} schede</span></div>')
     body = "".join(cards) or "<p>Nessun contenuto nel feed.</p>"

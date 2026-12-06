@@ -46,6 +46,48 @@ class TitleSummaryTests(unittest.TestCase):
         prompt = json.loads(json.loads(request.data)["messages"][1]["content"])
         self.assertEqual(prompt["esempi"], [{"before": CORRECTION["before"], "after": CORRECTION["after"]}])
 
+    def test_cosmetic_changes_keep_exact_original(self):
+        report = Counter()
+        model_output = '«NOVITÀ   SUI CHIP.»'
+        with patch.dict(os.environ, CONFIG, clear=True), patch("urllib.request.urlopen", return_value=reply(model_output)):
+            self.assertEqual(propose_title(PAYLOAD, [], report), PAYLOAD["title"])
+        self.assertEqual(report["unchanged"], 1)
+        self.assertEqual(report["generated"], 0)
+
+    def test_long_reply_gets_one_retry_with_same_evidence(self):
+        report = Counter()
+        long = "Il circuito fotonico riesce a integrare ben ventiquattro canali ottici distinti"
+        with (patch.dict(os.environ, CONFIG, clear=True),
+              patch("urllib.request.urlopen", side_effect=[reply(long), reply("Chip ottico a 24 canali")]) as send):
+            self.assertEqual(propose_title(PAYLOAD, [CORRECTION], report), "Chip ottico a 24 canali")
+        messages = [json.loads(call.args[0].data)["messages"] for call in send.call_args_list]
+        self.assertIn("massimo 56 caratteri", messages[1][0]["content"])
+        self.assertEqual(messages[0][1], messages[1][1])
+        self.assertEqual((report["requests"], report["length_retries"], report["generated"]), (2, 1, 1))
+
+    def test_second_overlong_reply_keeps_original_without_truncating(self):
+        report = Counter()
+        long = "Questo titolo è troppo lungo e non deve mai essere ritagliato automaticamente"
+        with (patch.dict(os.environ, CONFIG, clear=True),
+              patch("urllib.request.urlopen", side_effect=[reply(long), reply(long)]) as send):
+            self.assertIsNone(propose_title(PAYLOAD, [], report))
+        self.assertEqual(send.call_count, 2)
+        self.assertEqual((report["length_retries"], report["invalid"]), (1, 1))
+
+    def test_number_punctuation_is_not_treated_as_cosmetic(self):
+        report = Counter()
+        input_payload = PAYLOAD | {"title": "Chip ottico: latenza 8,5 ns"}
+        with patch.dict(os.environ, CONFIG, clear=True), patch("urllib.request.urlopen", return_value=reply("Chip ottico: latenza 85 ns")):
+            propose_title(input_payload, [], report)
+        self.assertEqual(report["unchanged"], 0)
+
+    def test_exact_copy_of_example_is_not_published(self):
+        report = Counter()
+        model_output = '«' + CORRECTION["after"] + '.»'
+        with patch.dict(os.environ, CONFIG, clear=True), patch("urllib.request.urlopen", return_value=reply(model_output)):
+            self.assertIsNone(propose_title(PAYLOAD, [CORRECTION], report))
+        self.assertEqual((report["invalid"], report["copied_example"], report["generated"]), (1, 1, 0))
+
     def test_summary_is_append_only_and_contains_counts_not_private_text(self):
         with TemporaryDirectory() as temp:
             path = Path(temp, "summary.md")

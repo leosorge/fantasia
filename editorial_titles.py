@@ -97,9 +97,11 @@ def write_title_summary(report, records):
         f"- Schede fuori dai formati supportati: {report['unsupported']}",
         f"- Schede idonee con RAG spento (titolo originale): {report['disabled']}",
         f"- Richieste al modello: {report['requests']}",
+        f"- Tentativi di accorciamento: {report['length_retries']}",
         f"- Titoli generati diversi dall'originale: {report['generated']}",
         f"- Risposte uguali all'originale: {report['unchanged']}",
         f"- Titoli originali mantenuti per risposta non valida: {report['invalid']}",
+        f"- Di cui risposte che copiavano un esempio: {report['copied_example']}",
         f"- Titoli originali mantenuti per errore del modello: {report['error']}",
         f"- Correzioni editoriali incluse nelle richieste: {report['corrections_sent']}",
         f"- Altri esempi inclusi nelle richieste: {report['other_sent']}",
@@ -187,6 +189,12 @@ def select_title_examples(payload, records):
     return chosen
 
 
+def title_identity(value):
+    """Treat framing punctuation, case and spacing as editorially unchanged."""
+    return (" ".join(unicodedata.normalize("NFKC", value).casefold().split())
+            .strip(" \"'«»“”‘’").rstrip(" .!?…:;").strip(" \"'«»“”‘’"))
+
+
 def propose_title(payload, records, report=None):
     if report is None:
         report = Counter()
@@ -211,24 +219,45 @@ def propose_title(payload, records, report=None):
     headers = {"Content-Type": "application/json"}
     if token := os.environ.get("FANTASIA_TITLE_MODEL_TOKEN"):
         headers["Authorization"] = "Bearer " + token
-    try:
-        request = urllib.request.Request(endpoint, json.dumps(data).encode(), headers=headers)
+    corrections_sent = sum(r.get("origin") in CORRECTION_ORIGINS for r in chosen)
+
+    def complete(retry=False):
+        prompt = data
+        if retry:
+            messages = [
+                {"role": "system", "content": data["messages"][0]["content"] +
+                 f" La risposta precedente era troppo lunga. Riscrivi il titolo in una sola riga, "
+                 f"massimo {limit} caratteri, senza tagliare parole o perdere numeri e qualificatori."},
+                data["messages"][1],
+            ]
+            prompt = data | {"messages": messages}
+        request = urllib.request.Request(endpoint, json.dumps(prompt).encode(), headers=headers)
         report["requests"] += 1
-        corrections_sent = sum(r.get("origin") in CORRECTION_ORIGINS for r in chosen)
         report["corrections_sent"] += corrections_sent
         report["other_sent"] += len(chosen) - corrections_sent
         with urllib.request.urlopen(request, timeout=20) as response:
             result = json.load(response)["choices"][0]["message"]["content"]
+        return result.strip() if isinstance(result, str) else None
+
+    try:
+        candidate = complete()
+        if candidate and len(candidate) > limit and not re.search(r"[\r\n]", candidate):
+            report["length_retries"] += 1
+            candidate = complete(retry=True)
     except (OSError, ValueError, KeyError, TypeError, IndexError) as exc:
         report["error"] += 1
         print(f"Modello titoli non disponibile ({type(exc).__name__}).", file=sys.stderr)
         return None
-    if not isinstance(result, str):
+    if not candidate or not 5 <= len(candidate) <= limit or re.search(r"[\r\n]", candidate):
         report["invalid"] += 1
         return None
-    result = result.strip()
-    if not (5 <= len(result) <= limit and "\n" not in result and "\r" not in result):
+    identity = title_identity(candidate)
+    if identity == title_identity(payload["title"]):
+        report["unchanged"] += 1
+        return payload["title"]
+    if any(identity == title_identity(example[key]) for example in examples for key in ("before", "after")):
         report["invalid"] += 1
+        report["copied_example"] += 1
         return None
-    report["unchanged" if result == payload["title"] else "generated"] += 1
-    return result
+    report["generated"] += 1
+    return candidate

@@ -1,5 +1,17 @@
 # FANTASIA
 
+## Precisione delle ricerche
+
+Per la ricerca per parole chiave, YouTube fornisce i candidati. FANTASIA
+conferma una parola nel titolo oppure nelle prime due righe della descrizione
+(massimo 320 caratteri), dove la stessa frase deve contenere un riferimento
+quantistico. Per le parole ambigue elencate in `topic-context.json`, il
+riferimento è richiesto anche nel titolo. Tag YouTube, hashtag, URL e coda
+della descrizione non sono evidenza. A parità di precedenza dei canali
+seguiti, i risultati con riscontro nel titolo vengono prima degli altri.
+Nel feed, il campo Cerca lavora sui titoli; per la tassonomia usa il menu
+Categoria. La ricerca non rietichetta le schede già classificate.
+
 ## Canali YouTube seguiti
 
 Modifica [youtube-canali.txt](youtube-canali.txt) per aggiungere o togliere un canale. Incolla un URL di canale o scrivi un `@handle` per riga. Le righe vuote e quelle con `#` iniziale sono ignorate.
@@ -80,7 +92,10 @@ pertinenza preferisce le correzioni editoriali. Se nessun esempio passa, il
 modello riceve la sola fonte. Non usa embedding né un secondo modello. Il primo
 rilascio genera titoli per News, Quiz, American Comics e Beatles. Gli altri
 formati seguono il percorso usuale. Se il modello è assente, irraggiungibile
-o restituisce un titolo fuori misura, si pubblica il titolo di partenza.
+o restituisce un titolo ancora troppo lungo dopo un solo tentativo di riscrittura,
+si pubblica il titolo di partenza. Cambiamenti limitati a maiuscole, spazi e
+punteggiatura ai bordi non sostituiscono il titolo originale. Una risposta che
+riproduce uno degli esempi letteralmente viene scartata.
 
 Nel riepilogo di un ciclo di preparazione, **RAG dei titoli** distingue
 assenza di configurazione, titoli modificati, risposte uguali all'originale
@@ -95,5 +110,6 @@ La prova mostra gli esempi recuperati per conteggio e non usa la rete. Con
 `--generate` produce anche i due titoli chiamando il modello configurato: il
 servizio riceve gli estratti dei sorgenti e gli esempi selezionati. Le due
 varianti mantengono gli esempi incorporati; solo la seconda aggiunge le
-correzioni del file. Valuta i risultati su fonti diverse da quelle usate come
+correzioni del file. Le proposte sui quattro scenari sintetici sono in
+`fixtures/rag_news_examples.json`: solo per calibrazione, non per valutazione. Valuta i risultati su fonti diverse da quelle usate come
 esempi. Nessuna delle due modalità scrive su Drive o pubblica su Pages.

@@ -238,3 +238,20 @@ class PipelineTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class TopicPrecisionTests(unittest.TestCase):
+    def test_ambiguous_topics_require_quantum_context(self):
+        from pager import card_categories
+        groups = {"Macchine": ["Tempo", "Willow"], "Chip": ["qubit"]}
+        self.assertEqual(card_categories({"title": "Il tempo della corsa"}, groups), [])
+        self.assertEqual(card_categories({"title": "Willow, processore quantistico"}, groups), ["Macchine"])
+        self.assertEqual(card_categories({"title": "Acqubit di prova"}, groups), [])
+        self.assertEqual(card_categories({"title": "Fotografia", "categories": ["Scelta manuale"]}, groups), ["Scelta manuale"])
+
+    def test_homepage_search_index_only_has_card_title(self):
+        from pager import render_page
+        item = {"title": "Il chip ottico", "format_label": "News", "format_code": "1",
+                "html": "<main>Corpo</main>", "categories": ["Chip"], "position": 1}
+        page = render_page([item], groups={"Chip": ["fotonico"]})
+        self.assertIn('data-search="Il chip ottico"', page)
+        self.assertIn('placeholder="Solo titolo"', page)

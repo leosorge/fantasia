@@ -1,0 +1,25 @@
+{
+  "note": "Quattro esempi editoriali costruiti su scenari simulati, per calibrazione. Non usare per la valutazione né importare automaticamente nella memoria Drive.",
+  "corrections": [
+    {
+      "format": "1",
+      "before": "Il supercomputer misura la ricerca quantistica",
+      "after": "Ricerca quantistica: test su 4.096 combinazioni"
+    },
+    {
+      "format": "1",
+      "before": "Computer quantistico e combinazioni per ottimizzare la rete",
+      "after": "Reti: il supercomputer è più rapido sui casi piccoli"
+    },
+    {
+      "format": "1",
+      "before": "Un chip fotonico per l'inferenza al margine della rete",
+      "after": "Chip fotonico: circa 8 ns sul collegamento"
+    },
+    {
+      "format": "1",
+      "before": "Nuovi strumenti per migrare a Kubernetes",
+      "after": "Kubernetes: conversione in beta per risorse stateless"
+    }
+  ]
+}

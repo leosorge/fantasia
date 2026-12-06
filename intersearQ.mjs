@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { readFile, writeFile, rename } from "node:fs/promises";
 import { parseArgs } from "node:util";
 import { pathToFileURL } from "node:url";
@@ -18,29 +19,57 @@ export function parseTopics(text) {
   return topics.map(group=>({...group,terms:[...new Set(group.terms)]}));
 }
 
-const contextual = new Set(["Willow","Helios","Nighthawk","Tempo","Cirq","Braket","cryptanalysis","drug discovery","portfolio optimization","materials simulation","industry pilot project","control electronics","hybrid workflow"]);
+const context = JSON.parse(readFileSync(new URL("./topic-context.json", import.meta.url), "utf8"));
+const contextual = new Set(context.terms.map(normalize));
+const quantumTerms = context.anchors.map(termPattern);
 const quote = term => '"' + term.replace(/["|]/g,"") + '"';
 export function planSearch(topics) {
   return topics.flatMap(({name,terms})=>{
     const batches = [];
     for (let offset=0;offset<terms.length;offset+=4) {
       const batch=terms.slice(offset,offset+4);
-      batches.push({group:name,terms:batch,query:batch.map(term=>quote(term)+(contextual.has(term) ? " quantum" : "")).join("|")});
+      batches.push({group:name,terms:batch,query:batch.map(term=>quote(term)+(contextual.has(normalize(term)) ? " quantum" : "")).join("|")});
     }
     return batches;
   });
 }
 
 function normalize(text) {
-  return text.toLowerCase().normalize("NFKC").replace(/[‐‑–—]/g,"-").replace(/\s+/g," ");
+  return text.toLowerCase().normalize("NFKC").replace(/[‐‑–—]/g,"-").replace(/\s+/g," ").trim();
 }
+
+function termPattern(term) {
+  const escaped=normalize(term).replace(/[.*+?^{}()|[\]\\$]/g,"\\$&");
+  return new RegExp("(?<![\\p{L}\\p{N}\\p{M}])"+escaped+"(?![\\p{L}\\p{N}\\p{M}])","u");
+}
+
+function prose(text) {
+  return text.replace(/(?:https?:\/\/|www\.)\S+/gi," ").replace(/#[\p{L}\p{N}_]+/gu," ").trim();
+}
+
+function descriptionLead(description) {
+  const stripped = description.trim();
+  const excerpt = stripped.slice(0,320);
+  const bounded = stripped.length > excerpt.length ? excerpt.replace(/\S+$/,"") : excerpt;
+  return bounded.split(/\r?\n/).filter(line=>line.trim()).slice(0,2)
+    .flatMap(line=>prose(line).split(/(?<=[.!?])\s+/))
+    .map(normalize).filter(Boolean);
+}
+
 function termsInVideo(plan,item) {
   const snippet=item.snippet;
-  const raw=normalize([snippet.title,snippet.description,...(snippet.tags ?? [])].join(" "));
-  return plan.terms.filter(term=>{
-    const escaped=normalize(term).replace(/[.*+?^{}()|[\]\\]/g,"\\$&");
-    return new RegExp("(?<![\\p{L}\\p{N}])"+escaped+"(?![\\p{L}\\p{N}])","u").test(raw)
-      && (!contextual.has(term) || /\bquantum\b|\bqubits?\b/.test(raw));
+  const title=normalize(prose(snippet.title ?? ""));
+  const lead=descriptionLead(snippet.description ?? "");
+  const hasQuantum = field => quantumTerms.some(pattern=>pattern.test(field));
+  return plan.terms.flatMap(term=>{
+    const termRE = termPattern(term);
+    if (termRE.test(title) && (!contextual.has(normalize(term)) || hasQuantum(title))) {
+      return [{term,evidence:"titolo"}];
+    }
+    if (lead.some(field=>termRE.test(field) && hasQuantum(field))) {
+      return [{term,evidence:"introduzione"}];
+    }
+    return [];
   });
 }
 const channelIdPattern = /^UC[\w-]{22}$/;
@@ -126,13 +155,15 @@ export async function scan(topics,{request,days=1,channels=new Set(),watchedChan
       if (!duration) continue;
       const seconds=(+duration[1]||0)*3600+(+duration[2]||0)*60+(+duration[3]||0);
       if (seconds<240 || seconds>1200) continue;
-      const tags=candidates.get(id).flatMap(plan=>termsInVideo(plan,item).map(term=>({category:plan.group,term})));
+      const tags=candidates.get(id).flatMap(plan=>termsInVideo(plan,item).map(hit=>({category:plan.group,...hit})));
       if (watchedChannel) tags.unshift({category:"Canali seguiti",term:watchedChannel});
       if (!tags.length) continue;
       results.push({id,title:snippet.title,description:snippet.description ?? "",channel:snippet.channelTitle,channelId:snippet.channelId,published:snippet.publishedAt,seconds,tags,url:"https://www.youtube.com/watch?v="+id,watched:Boolean(watchedChannel)});
     }
   }
-  return results.sort((a,b)=>Number(b.watched)-Number(a.watched) || b.published.localeCompare(a.published));
+  const titleMatch = video => !video.watched && video.tags.some(tag=>tag.evidence==="titolo");
+  return results.sort((a,b)=>Number(b.watched)-Number(a.watched) ||
+    Number(titleMatch(b))-Number(titleMatch(a)) || b.published.localeCompare(a.published));
 }
 
 const escape = value => String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
