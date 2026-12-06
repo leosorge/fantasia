@@ -10,7 +10,7 @@ import re
 import sys
 from urllib.error import HTTPError
 from urllib.parse import urlencode
-from urllib.request import Request, urlopen
+from urllib.request import HTTPRedirectHandler, Request, build_opener, urlopen
 
 from editorial_titles import propose_title, title_identity, title_tokens
 from editorial_rerank import numbers_ok, select
@@ -62,6 +62,11 @@ def make_alert(card, alternative, sender):
     return message
 
 
+class NoResendRedirect(HTTPRedirectHandler):
+    def redirect_request(self, *args):
+        return None
+
+
 def deliver(message, card_key, api_key):
     payload = {
         "from": str(message["From"]),
@@ -74,8 +79,9 @@ def deliver(message, card_key, api_key):
                       data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
                       headers={"Authorization": "Bearer " + api_key,
                                "Content-Type": "application/json",
+                               "User-Agent": "FANTASIA-editorial-alert/1.0",
                                "Idempotency-Key": "fantasia-editorial/" + card_key})
-    with urlopen(request, timeout=20) as response:
+    with build_opener(NoResendRedirect()).open(request, timeout=20) as response:
         result = json.loads(response.read(32000))
     if not isinstance(result, dict) or not isinstance(result.get("id"), str) or not result["id"]:
         raise ValueError("Il mailer non ha confermato la consegna al proprio servizio")
@@ -118,7 +124,10 @@ def main():
     receipts = json.loads(receipts_file.read_text()) if receipts_file.exists() else []
     if mode == "send":
         event = os.getenv("GITHUB_EVENT_NAME")
-        if (event not in {"schedule", "workflow_dispatch"} or os.getenv("GITHUB_REF") != "refs/heads/main"
+        allowed = event in {"schedule", "workflow_dispatch"} or (
+            event == "push" and os.getenv("FANTASIA_FIRST_SEND") == "true"
+        )
+        if (not allowed or os.getenv("GITHUB_REF") != "refs/heads/main"
                 or os.getenv("SEND_MODE") != "send" or os.getenv("FANTASIA_EDITORIAL_ALERTS") == "false"):
             raise SystemExit("Invio non autorizzato in questa esecuzione")
         sender = os.environ.get("FANTASIA_ALERT_SENDER") or "onboarding@resend.dev"
@@ -155,8 +164,30 @@ def main():
         deliver(message, card["key"], api_key)
     except HTTPError as exc:
         status = exc.code
-        exc.close()
-        raise SystemExit(f"Resend non ha accettato l’invio (HTTP {status}).") from None
+        try:
+            if exc.headers.get_content_type() == "application/json":
+                payload = json.loads(exc.read(8192))
+                detail = str(payload.get("message", "")).casefold()
+                error_name = payload.get("name", "")
+            else:
+                detail = ""
+                error_name = ""
+        except (OSError, ValueError, AttributeError):
+            detail = ""
+            error_name = ""
+        finally:
+            exc.close()
+        if "testing emails" in detail:
+            reason = " Il mittente di prova può scrivere solo alla casella dell’account Resend."
+        elif "not verified" in detail:
+            reason = " Il dominio del mittente non è verificato."
+        elif error_name in ("invalid_api_key", "restricted_api_key"):
+            reason = " Resend non accetta la chiave per questo invio."
+        elif status == 409:
+            reason = " Richiesta già registrata o in corso: non ritentare senza controllare il log."
+        else:
+            reason = ""
+        raise SystemExit(f"Resend non ha accettato l’invio (HTTP {status})." + reason) from None
     except (OSError, ValueError):
         raise SystemExit("Invio non confermato da Resend. Controllare il mittente e il registro prima di riprovare.") from None
     receipts_file.write_text(json.dumps((receipts + [card["key"]])[-250:]))

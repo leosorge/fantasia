@@ -52,9 +52,12 @@ class AlertTest(TestCase):
 
     def test_mailer_envelope_is_branded_and_idempotent(self):
         message = make_alert(CARD, "Misurato il link quantistico", "avvisi@example.org")
-        with patch("editorial_alert.urlopen", return_value=io.BytesIO(b'{"id":"test"}')) as call:
+        with patch("editorial_alert.build_opener") as build:
+            call = build.return_value.open
+            call.return_value = io.BytesIO(b'{"id":"test"}')
             deliver(message, CARD["key"], "test-key-not-real")
         request = call.call_args.args[0]
+        self.assertEqual(request.get_header("User-agent"), "FANTASIA-editorial-alert/1.0")
         body = json.loads(request.data)
         self.assertEqual(request.full_url, "https://api.resend.com/emails")
         self.assertEqual(body["from"], "FANTASIA <avvisi@example.org>")
