@@ -28,7 +28,7 @@ jobs:
                   "subject":"FANTASIA | simulatore", "text":"Test tecnico sintetico."}
           req = Request("https://api.resend.com/emails", data=json.dumps(data).encode(), method="POST",
                         headers={"Authorization":"Bearer " + key, "Content-Type":"application/json",
-                                 "User-Agent":"FANTASIA-delivery-diagnostics/1.0", "Idempotency-Key":"fantasia-simulator-dec06-v1"})
+                                 "Idempotency-Key":"fantasia-simulator-dec06-original-client-v1"})
           try:
               with build_opener(NoRedirect()).open(req, timeout=15) as result:
                   print("SIMULATORE: accettato" if json.loads(result.read(8192)).get("id") else "SIMULATORE: conferma mancante")
