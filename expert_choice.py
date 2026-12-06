@@ -541,6 +541,41 @@ def render_carousel_manifest(manifest, source, preview, *, automatic=False):
     return document(cover_title, content, script, css)
 
 
+def render_kippu(title, questions, source="", topic=None):
+    compact = clip(" ".join((topic or title).split()).rstrip("?!…"), 35)
+    template = (HERE / "assets" / "kippu-world.html").read_text(encoding="utf-8")
+    fields = {"TITLE": escape(compact), "TOPIC": escape(compact),
+              "SOURCE": source_link({"source": source}), "DATA": js_data(questions)}
+    return re.sub(r"__KIPPU_(TITLE|TOPIC|SOURCE|DATA)__", lambda match: fields[match[1]], template)
+
+
+def refresh_kippu_card(card):
+    """Update an existing Pip card from its public game data, without rereading Drive."""
+    html = card["html"]
+    if 'data-pip-layout="2"' in html:
+        return html
+    data = re.search(r'<script id="kippu-data" type="application/json">(.*?)</script>', html, re.S)
+    if not data:
+        return html
+    try:
+        questions = json.loads(data[1])
+    except ValueError:
+        return html
+    if not isinstance(questions, list) or len(questions) != 3:
+        return html
+    for question, choices in zip(questions, ("AB", "AC", "ABC")):
+        if (not isinstance(question, dict) or not isinstance(question.get("t"), str)
+                or not isinstance(question.get("o"), dict) or set(question["o"]) != set(choices)
+                or not isinstance(question.get("answer"), str) or question["answer"] not in choices
+                or len(question["answer"]) != 1):
+            return html
+    link = re.search(r'<a\s+href="([^"]+)"[^>]*>Materiale originale</a>', html)
+    source = safe_url(unescape(link[1])) if link else ""
+    revived = render_kippu(card["title"], questions, source)
+    language = card.get("output_language", "it")
+    return revived.replace('<html lang="it">', f'<html lang="{language}">', 1) if language in {"en", "ja", "zh"} else revived
+
+
 def run_expert(payload, *, preview=False):
     code = payload["format_code"]
     title = escape(payload["title"])
@@ -553,10 +588,7 @@ def run_expert(payload, *, preview=False):
         body = "\n\n".join(part for part in (payload.get("scene_details"), payload["body"]) if part)
         card = render_3d(settings, body, source)
     elif code == "4":
-        template = (HERE / "assets" / "kippu-world.html").read_text(encoding="utf-8")
-        topic = re.split(r"[,;:]|\s+[–—]\s+", payload["title"], maxsplit=1)[0].strip().rstrip("?!…")
-        parts = {"TITLE": title, "TOPIC": escape(payload.get("game_topic") or topic or payload["title"]), "SOURCE": source, "DATA": js_data(payload["questions"])}
-        card = re.sub(r"__KIPPU_(TITLE|TOPIC|SOURCE|DATA)__", lambda match: parts[match[1]], template)
+        card = render_kippu(payload["title"], payload["questions"], payload["source"], payload.get("game_topic"))
     elif code == "2":
         script = (HERE / "assets" / "interaction.js").read_text(encoding="utf-8")
         data = js_data({"questions": payload["questions"]})

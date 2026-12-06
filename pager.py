@@ -10,6 +10,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
+from expert_choice import refresh_kippu_card
+
 LIMIT = 24
 
 
@@ -293,6 +295,9 @@ def published_news_text(card):
 def save(state, root):
     root = Path(root)
     docs = root / "docs"
+    for card in state["slots"]:
+        if card["format_code"] == "4":
+            card["html"] = refresh_kippu_card(card)
     path = root / "Qlist.txt"
     groups = topic_groups(path if path.is_file() else None)
     write(docs / "index.html", render_page(state["slots"], groups=groups))
