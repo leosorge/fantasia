@@ -105,6 +105,25 @@ class PipelineTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             choose_and_adapt(draft.replace("GIOCO\nFrase:", "GIOCO\nTesto:"), "youtube", "4")
 
+    def test_video_metadata_is_excluded_from_editorial_formats(self):
+        from unittest.mock import Mock
+        translator = Mock()
+        translator.translate.return_value = (
+            "Prototipo quantistico",
+            "Il video è stato pubblicato su YouTube da Lab. La durata del video è di 240 secondi. "
+            "Il prototipo integra 24 unità di calcolo. I consumi scendono del 15%. "
+            "Il laboratorio ha eseguito 8 prove in condizioni controllate.",
+        )
+        draft = notify({"id": "123456789ab", "title": "Prototype"}, translator)
+        for word in ("YouTube", "240", "pubblicato", "durata del video"):
+            self.assertNotIn(word, draft)
+        game = choose_and_adapt(draft, "youtube", "4")
+        self.assertEqual([q["o"][q["answer"]] for q in game["questions"]], ["24", "15%", "8"])
+        self.assertNotIn('id="rewards"', run_expert(game)["html"])
+        translator.translate.return_value = ("Prototipo", "Il laboratorio presenta un nuovo prototipo.")
+        sparse = notify({"id": "123456789ab", "title": "Prototype"}, translator)
+        self.assertNotIn("\nGIOCO\n", sparse)
+
     def test_carousel_builder_manifest_preserves_approved_copy(self):
         raw = ("TITOLO\nTitolo della notizia\n\nTESTO\nNotizia test.\n\nCAROUSEL\nBozza da sostituire.\n\n"
                "MANIFEST-CAROUSEL\n")

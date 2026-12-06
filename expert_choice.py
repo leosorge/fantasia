@@ -84,11 +84,41 @@ def parse_source(text):
     return fields, body
 
 
+VIDEO_METADATA = re.compile(
+    r"(?i)(?:^|\b)(?:"
+    r"su quale piattaforma (?:è uscito|è stato pubblicato)|"
+    r"quale canale ha pubblicato il video|quanto dura (?:il|questo) video|"
+    r"in quale (?:anno|mese|giorno) è stato pubblicato|la data di pubblicazione è|"
+    r"il (?:giorno|mese) di pubblicazione è|la pubblicazione$|la durata$|"
+    r"durata \d+ min \d+ s|"
+    r"ha pubblicato questo video(?: il)?|"
+    r"(?:il|questo) video(?: «[^»]+»)? (?:è stato pubblicato|è uscito|dura|ha una durata)|"
+    r"la durata (?:del|di questo) video"
+    r")"
+)
+
+
+def strip_video_metadata(text):
+    """Remove publication boilerplate from imported video copy."""
+    return "\n".join(
+        " ".join(sentence for sentence in re.split(r"(?<=[.!?]) +", line)
+                 if not VIDEO_METADATA.search(sentence))
+        for line in text.splitlines()
+    ).strip()
+
+
+def editorial_sentences(text):
+    return list(dict.fromkeys(
+        " ".join(sentence.split())
+        for sentence in re.split(r"(?<=[.!?])\s+|\n+", strip_video_metadata(text))
+        if sentence.strip() and not re.search(r"https?://|www\.|^\s*(?:\d{1,2}:)?\d{1,2}:\d{2}\b", sentence)
+    ))
+
+
 def complete_quiz(questions, title, text, source):
     """Keep editorial questions and supplement older sources with verifiable details."""
-    result = [q for q in questions if "___" not in q["t"]][:5]
-    lines = [" ".join(line.split()) for line in re.split(r"(?<=[.!?])\s+|\n+", text)]
-    facts = list(dict.fromkeys(line for line in lines if 12 <= len(line) <= 240 and not re.search(r"https?://", line)))
+    result = [q for q in questions if "___" not in q["t"] and not any(VIDEO_METADATA.search(value) for value in (q["t"], *q["o"], q["explanation"]))][:5]
+    facts = [line for line in editorial_sentences(text) if 12 <= len(line) <= 240]
     candidates = [
         ("Qual è il titolo della scheda?", title, "Aggiornamento senza titolo", "Nessun titolo indicato"),
         ("Come si consulta la fonte originale?", "Tramite il collegamento in fondo alla scheda" if source else "La scheda non indica un collegamento",
@@ -118,7 +148,7 @@ def complete_quiz(questions, title, text, source):
 def numeric_trail(text):
     """Tre fatti numerici, con cartelli AB, AC e ABC."""
     facts = []
-    for clause in re.split(r"(?<=[.!?])\s+|[;\n]+", text):
+    for clause in re.split(r"(?<=[.!?])\s+|[;\n]+", "\n".join(editorial_sentences(text))):
         matches = list(re.finditer(r"(?<![\w.,])\d+(?:[.,]\d+)?(?:\s*%)?(?![\w.,]\d)", clause))
         if not matches or not 12 <= len(clause) <= 100 or "___" in clause:
             continue
@@ -215,12 +245,13 @@ def choose_and_adapt(raw_text, source_name, forced_choice=None):
         links = re.findall(r'https?://[^\s<>"\]]+', body)
         source = next((url for link in links if (url := safe_url(link.rstrip(".,;:!)")))), "")
     code = str(forced_choice or fields.get("formato", "")).strip()
+    video_source = bool(re.fullmatch(r"https?://www\.youtube\.com/watch\?v=[\w-]{11}", source))
+    if video_source:
+        body = strip_video_metadata(body)
+        for field in ("sommario", "sintesi"):
+            fields[field] = strip_video_metadata(fields.get(field, ""))
+        plain = " ".join(body.split())
     editorial = body
-    if re.fullmatch(r"https?://www\.youtube\.com/watch\?v=[\w-]{11}", source):
-        editorial = re.sub(
-            r"(?:^|\n\n)[^\n]+ ha pubblicato questo video il \d{4}-\d{2}-\d{2}\. Durata \d+ min \d+ s\.$",
-            "", body,
-        ).strip()
     questions = complete_quiz([], title, editorial, source) if editorial else []
     trail = numeric_trail(editorial)
     blocks = [part.strip() for part in re.split(r"\n[ \t]*\n", body) if part.strip()]
@@ -239,11 +270,18 @@ def choose_and_adapt(raw_text, source_name, forced_choice=None):
     scene_details = ""
     scene_description = ""
     if structured:
+        if video_source and qwatdoku and any(VIDEO_METADATA.search(point) for point in qwatdoku["points"]):
+            qwatdoku = extract_qwatdoku(fields.get("titolo") or title, editorial)
         questions = section_questions(structured.get("quiz", ""))
         if questions or code == "2":
             questions = complete_quiz(questions, title, editorial, source)
         trail = section_questions(structured.get("gioco", ""), game=True)
         blocks = section_blocks(structured.get("carousel", ""))
+        if video_source:
+            if any(VIDEO_METADATA.search(q["t"]) for q in trail):
+                trail = numeric_trail(editorial)
+            if any(VIDEO_METADATA.search(block) for block in blocks):
+                blocks = [f"{clip(fact, 60)}\n{fact}" for fact in editorial_sentences(editorial)[:5]]
         if manifest_text := structured.get("manifest-carousel"):
             manifest = parse_carousel_manifest(manifest_text)
         automatic_carousel = manifest is None and 3 <= len(blocks) <= 6 and all("\n" in block for block in blocks)
@@ -253,6 +291,9 @@ def choose_and_adapt(raw_text, source_name, forced_choice=None):
         scene_code = {"processore": "5.1", "reticolo": "5.2", "satellite": "5.3"}.get(
             scene_description.casefold(), "5.4" if scene_description else ""
         )
+        if video_source:
+            scene_description = strip_video_metadata(scene_description)
+            scene["didascalia"] = strip_video_metadata(scene.get("didascalia", ""))
         if scene_code and scene.get("soggetto") and scene.get("didascalia"):
             scene_details = f'{scene["soggetto"]}\n{scene["didascalia"]}'
         synthesis = fields["sintesi"]
@@ -261,7 +302,7 @@ def choose_and_adapt(raw_text, source_name, forced_choice=None):
             eligible.append("2")
         if carousel_ok:
             eligible.append("3")
-        if trail:
+        if len(trail) == 3:
             eligible.append("4")
         if scene_details:
             eligible.append(scene_code)

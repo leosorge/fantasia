@@ -3,10 +3,11 @@ import argparse
 import json
 import re
 import sys
+from html import unescape
 from pathlib import Path
 
 from drive_io import DriveManager, supported
-from expert_choice import choose_and_adapt, parse_source, run_expert, update_legacy_3d
+from expert_choice import VIDEO_METADATA, choose_and_adapt, parse_source, run_expert, update_legacy_3d
 from editorial_titles import collect_archive_edits, propose_title, read_memory, remember, source_title
 from pager import initialize_feed, load, receipt, rotate_batch, save, save_state, today, write
 
@@ -32,19 +33,37 @@ def prepare(drive, root):
     repair_legacy_news(state)
     initialize_feed(state, root / "index.html", drive.archive)
     for card in state["slots"]:
-        if card["format_code"].startswith("5."):
+        code = card["format_code"]
+        if code.startswith("5."):
             card["html"] = update_legacy_3d(card["html"])
-        elif (card["format_code"] == "2" and 'className="quiz-badge"' not in card["html"]
-              or card["format_code"] == "4" and 'Are you Qwat enough to play?' not in card["html"]):
-            if card.get("source_archived") and hasattr(drive, "archived_text_item"):
-                item = drive.archived_text_item(card["key"])
-                if item:
-                    try:
-                        payload = choose_and_adapt(drive.read(item), card["title"], forced_choice=card["format_code"])
-                    except (UnicodeError, ValueError) as exc:
-                        print(f'{card["title"]}: {exc} - scheda storica conservata.', file=sys.stderr)
-                    else:
-                        card["html"] = run_expert(payload)["html"]
+        has_video_metadata = VIDEO_METADATA.search(unescape(card["html"])) or any(
+            VIDEO_METADATA.search(point) for point in (card.get("qwatdoku") or {}).get("points", [])
+        )
+        needs_refresh = (
+            has_video_metadata
+            or (code == "2" and 'className="quiz-badge"' not in card["html"])
+            or (code == "4" and ('Are you Qwat enough to play?' not in card["html"]
+                                or 'id="rewards"' in card["html"]))
+        )
+        if not needs_refresh or not card.get("source_archived") or not hasattr(drive, "archived_text_item"):
+            continue
+        item = drive.archived_text_item(card["key"])
+        if not item:
+            continue
+        try:
+            raw = drive.read(item)
+            try:
+                payload = choose_and_adapt(raw, card["title"], forced_choice=code)
+            except ValueError:
+                if not has_video_metadata:
+                    raise
+                payload = choose_and_adapt(raw, card["title"], forced_choice="1")
+            payload["title"] = card["title"]
+            replacement = run_expert(payload)
+        except (UnicodeError, ValueError) as exc:
+            print(f'{card["title"]}: {exc} - scheda storica conservata.', file=sys.stderr)
+        else:
+            card.update(replacement)
     records = read_memory(drive)
     if hasattr(drive, "archived_title_sources"):
         collect_archive_edits(drive, records)
