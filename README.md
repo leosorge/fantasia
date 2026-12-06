@@ -72,7 +72,12 @@ La generazione automatica richiede le variabili Actions
 `FANTASIA_TITLE_MODEL_URL` (URL completo dell'endpoint compatibile con Chat
 Completions) e `FANTASIA_TITLE_MODEL`. Se il servizio richiede autenticazione,
 imposta il secret `FANTASIA_TITLE_MODEL_TOKEN`. Il servizio riceve un estratto
-del sorgente corrente e fino a quattro coppie di titoli pertinenti. Il primo
+del sorgente corrente e fino a quattro coppie di titoli. Il recupero lessicale
+forma una rosa di 12 esempi dello stesso formato. Il reranking dà più peso
+alle parole e alle coppie di parole del titolo corrente che ritrova nel
+titolo corretto, scarta gli agganci deboli e rimuove i duplicati. A parità di
+pertinenza preferisce le correzioni editoriali. Se nessun esempio passa, il
+modello riceve la sola fonte. Non usa embedding né un secondo modello. Il primo
 rilascio genera titoli per News, Quiz, American Comics e Beatles. Gli altri
 formati seguono il percorso usuale. Se il modello è assente, irraggiungibile
 o restituisce un titolo fuori misura, si pubblica il titolo di partenza.

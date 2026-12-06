@@ -5,6 +5,7 @@ import os
 import re
 import sys
 import urllib.request
+import unicodedata
 
 from collections import Counter
 from pathlib import Path
@@ -112,16 +113,78 @@ def write_title_summary(report, records):
         print("Riepilogo del RAG non scrivibile.", file=sys.stderr)
 
 
+STOPWORDS = frozenset("""
+anche ancora articolo avere caso come con cosa cui dagli dai dal dalla dalle dei del
+della delle dello dopo dove ecco essere fra gli hai hanno lancia mese nei nella
+nelle nello notizia novita nuovo nuova nuovi oltre per piu prima proprio
+pubblica pubblicato quale quali quando quello questa queste questi questo senza
+secondo solo sono stata state stati stato stesso tale tra tutti tutto ultima ultimo
+una uno usa verso viene video why how this that these those about from into the and
+for with was were has have are over news new first their what which will can
+""".split())
+RETRIEVAL_LIMIT = 12
+PROMPT_LIMIT = 4
+
+
+def title_tokens(value):
+    normalized = unicodedata.normalize("NFKD", value.casefold())
+    normalized = "".join(char for char in normalized if not unicodedata.combining(char))
+    return [word for word in re.findall(r"[^\W_]{3,}", normalized)
+            if word not in STOPWORDS and not word.isdecimal()]
+
+
+def title_bigrams(tokens):
+    return set(zip(tokens, tokens[1:]))
+
+
 def select_title_examples(payload, records):
+    """Retrieve a lexical shortlist, then rerank and filter it for the current headline."""
     code = payload["format_code"]
+    title = title_tokens(payload["title"])
+    lead = title_tokens(payload["plain"][:2500])
+    title_terms, lead_terms = set(title), set(lead)
+    all_terms = title_terms | lead_terms
 
-    def words(value):
-        return set(re.findall(r"\w{3,}", value.casefold()))
+    unique_pairs = {}
+    for record in records:
+        if record.get("format") != code or record.get("origin") == "baseline":
+            continue
+        if not isinstance(record.get("before"), str) or not isinstance(record.get("after"), str):
+            continue
+        before, after = title_tokens(record["before"]), title_tokens(record["after"])
+        shared = len(all_terms & (set(before) | set(after)))
+        if not shared or not after:
+            continue
+        confirmed = record.get("origin") in CORRECTION_ORIGINS
+        identity = (tuple(before), tuple(after))
+        existing = unique_pairs.get(identity)
+        if existing is None or (confirmed and not existing[1]):
+            unique_pairs[identity] = (shared, confirmed, before, after, record)
+    shortlist = sorted(unique_pairs.values(), key=lambda candidate: candidate[:2], reverse=True)
 
-    context = words(payload["title"] + " " + payload["plain"][:2500])
-    candidates = [r for r in records if r.get("format") == code and r.get("origin") != "baseline"]
-    candidates.sort(key=lambda r: len(context & words(r["before"] + " " + r["after"])), reverse=True)
-    return candidates[:4]
+    query_phrases = title_bigrams(title)
+    scored = []
+    for shared, confirmed, before, after, record in shortlist[:RETRIEVAL_LIMIT]:
+        previous, revised = set(before), set(after)
+        in_headline = title_terms & (previous | revised)
+        in_body = lead_terms & (previous | revised)
+        if not in_headline and len(in_body) < 2:
+            continue  # A lone match deep in the text is too weak to act as a style cue.
+        phrases = query_phrases & title_bigrams(after)
+        score = 4 * len(title_terms & revised) + 2 * len(title_terms & previous)
+        score += len(in_body - title_terms) + 3 * len(phrases)
+        scored.append((score, confirmed, shared, tuple(after), record))
+    scored.sort(key=lambda item: item[:3], reverse=True)
+
+    chosen, seen = [], set()
+    for _, _, _, identity, record in scored:
+        if identity in seen:
+            continue
+        seen.add(identity)
+        chosen.append(record)
+        if len(chosen) == PROMPT_LIMIT:
+            break
+    return chosen
 
 
 def propose_title(payload, records, report=None):

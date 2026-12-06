@@ -63,8 +63,8 @@ class TitleSummaryTests(unittest.TestCase):
     def test_ab_changes_prompt_for_three_distinct_sources(self):
         queries = [
             PAYLOAD,
-            PAYLOAD | {"title": "Moduli ottici", "plain": "Il modulo ottico riduce i consumi."},
-            PAYLOAD | {"title": "Nuovo prototipo", "plain": "Il chip è stato provato in laboratorio."},
+            PAYLOAD | {"title": "Modulo ottico", "plain": "Il modulo ottico riduce i consumi."},
+            PAYLOAD | {"title": "Nuovo prototipo", "plain": "Il chip ottico è stato provato in laboratorio."},
         ]
         correction = CORRECTION | {"origin": "test"}
         with patch("urllib.request.urlopen") as send:
