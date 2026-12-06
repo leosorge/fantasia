@@ -10,7 +10,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-from expert_choice import fit_comics_layout, refresh_kippu_card
+from expert_choice import fit_comics_layout, refresh_kippu_card, refresh_prism_excerpt
 
 LIMIT = 24
 
@@ -149,6 +149,25 @@ const query = document.querySelector("#feed-search");
 const category = document.querySelector("#feed-category");
 const status = document.querySelector("#search-status");
 const cards = [...document.querySelectorAll(".feed-card")];
+const categoryDots = [...document.querySelectorAll(".category-dot")];
+function closeCategoryDots(except) {
+  for (const dot of categoryDots) if (dot !== except) dot.removeAttribute("data-open");
+}
+for (const dot of categoryDots) {
+  dot.addEventListener("click", event => {
+    if (event.pointerType !== "touch" && !matchMedia("(hover:none)").matches) return;
+    const wasOpen = dot.hasAttribute("data-open");
+    closeCategoryDots();
+    if (!wasOpen) dot.setAttribute("data-open", "");
+  });
+}
+document.addEventListener("pointerdown", event => closeCategoryDots(event.target.closest(".category-dot")));
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && event.target instanceof Element) {
+    closeCategoryDots();
+    if (event.target.matches(".category-dot:focus-visible")) event.target.blur();
+  }
+});
 const tokens = text => text.normalize("NFKD").toLowerCase().replace(/\p{M}/gu,"").match(/[\p{L}\p{N}]+/gu) ?? [];
 function filter() {
   const terms = tokens(query.value);
@@ -189,8 +208,16 @@ iframe{display:block;width:100%;aspect-ratio:4/5;border:0;border-radius:10px;bac
 .feed-filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:12px 0}
 .feed-filters input,.feed-filters select{font:inherit;color:inherit;background:#162a3a;border:1px solid #597787;border-radius:6px;padding:6px;max-width:100%}
 .qwat-toggle{margin-top:5px;font:400 clamp(18px,2.1vw,24px)/1.1 Bangers,Impact,fantasy;letter-spacing:.035em;text-transform:uppercase;color:#fff;text-shadow:1px 2px #427393;background:#133343;border:1px solid #688496;border-radius:6px;padding:6px 9px;cursor:pointer}
-.feed-card{position:relative}.category-tip{display:none;position:absolute;z-index:2;top:0;left:0;padding:8px 10px;background:#192e41;color:#fff;border:1px solid #688496;border-radius:6px;font-size:13px;margin:1px 0;pointer-events:none}
-.feed-card:hover .category-tip,.feed-card:focus-within .category-tip{display:block}
+.feed-card{position:relative}
+.category-marker{position:absolute;z-index:3;top:3px;right:3px}
+.category-dot{display:grid;place-items:center;width:25px;height:25px;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer}
+.category-dot::before{content:"";width:9px;height:9px;border-radius:50%;background:#c9f1fb;border:1px solid #203544;box-shadow:0 0 0 1px #eff7fb}
+.category-dot:focus-visible{outline:2px solid #8ce2f7;outline-offset:0;background:#172b3b}
+.category-tip{display:none;position:absolute;top:100%;right:0;width:max-content;max-width:min(280px,calc(100vw - 40px));
+ padding:7px 9px;margin:2px 0 0;background:#192e41;color:#fff;border:1px solid #688496;border-radius:6px;font-size:13px;
+ overflow-wrap:anywhere;pointer-events:none}
+@media(hover:hover){.category-dot:hover + .category-tip{display:block}}
+.category-dot:focus-visible + .category-tip,.category-dot[data-open] + .category-tip{display:block}
 @media(max-width:1050px){main{grid-template-columns:repeat(2,minmax(0,480px))}}
 @media(max-width:660px){main{grid-template-columns:minmax(0,480px)}}
 """
@@ -247,10 +274,12 @@ def render_page(slots, heading="FANTASIA", groups=None):
                                f'srcdoc="{escape(game, quote=True)}"></iframe></template>')
         if item["format_code"] == "6.1" or item["format_label"] == "American Comics":
             card_html = fit_comics_layout(card_html)
-        cards.append(f'<section class="feed-card" tabindex="0" aria-describedby="category-{item["position"]}" '
+        cards.append(f'<section class="feed-card" tabindex="0" '
                      f'data-categories="{escape(json.dumps(categories, ensure_ascii=False), quote=True)}" '
                      f'data-search="{escape(search_text, quote=True)}">'
-                     f'<p class="category-tip" id="category-{item["position"]}">{escape(tooltip)}</p>'
+                     f'<div class="category-marker"><button class="category-dot" type="button" '
+                     f'aria-label="Tipo e categoria della scheda" aria-describedby="category-{item["position"]}"></button>'
+                     f'<p class="category-tip" role="tooltip" id="category-{item["position"]}">{escape(tooltip)}</p></div>'
                      f'<iframe title="{escape(item["title"])}" data-format="{escape(format_label)}" '
                      'loading="lazy" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" '
                      f'srcdoc="{escape(card_html, quote=True)}"></iframe>{game_button}</section>')
@@ -298,6 +327,8 @@ def save(state, root):
     for card in state["slots"]:
         if card["format_code"] == "4":
             card["html"] = refresh_kippu_card(card)
+        elif card["format_code"] == "6.2":
+            card["html"] = refresh_prism_excerpt(card["html"])
     path = root / "Qlist.txt"
     groups = topic_groups(path if path.is_file() else None)
     write(docs / "index.html", render_page(state["slots"], groups=groups))

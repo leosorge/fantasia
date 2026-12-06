@@ -654,6 +654,16 @@ def fit_comics_layout(html):
     return html.replace("</head>", style + "</head>", 1).replace("</body>", script + "</body>", 1)
 
 
+PRISM_TEXT_LIMIT = 150
+
+
+def refresh_prism_excerpt(html):
+    """Update an already rendered Prism excerpt without changing its title."""
+    pattern = r'(<main class="quote prism">.*?<blockquote>)([^<]*)(</blockquote>)'
+    return re.sub(pattern, lambda match: match[1] + escape(clip(unescape(match[2]), PRISM_TEXT_LIMIT)) + match[3],
+                  html, count=1, flags=re.S)
+
+
 def run_expert(payload, *, preview=False):
     code = payload["format_code"]
     title = escape(payload["title"])
@@ -739,7 +749,11 @@ def run_expert(payload, *, preview=False):
         quote = re.search(r'«([^»]+)»|“([^”]+)”|"([^"\n]+)"', payload["plain"]) if style and not payload.get("structured") else None
         fragment = (next(group for group in quote.groups() if group is not None) if quote
                     else (payload.get("synthesis") if style else payload.get("summary")) or payload["plain"])
-        text = escape(fragment if quote else clip(fragment, 260 if style else 450))
+        if style == "prism":
+            fragment = clip(fragment, PRISM_TEXT_LIMIT)
+        elif not quote:
+            fragment = clip(fragment, 260 if style else 450)
+        text = escape(fragment)
         if style in {"comics", "beatles"}:
             text = title
         illustration = HERE / "assets" / "american-comics.jpg"
