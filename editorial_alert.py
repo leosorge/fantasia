@@ -124,10 +124,7 @@ def main():
     receipts = json.loads(receipts_file.read_text()) if receipts_file.exists() else []
     if mode == "send":
         event = os.getenv("GITHUB_EVENT_NAME")
-        allowed = event in {"schedule", "workflow_dispatch"} or (
-            event == "push" and os.getenv("FANTASIA_FIRST_SEND") == "true"
-        )
-        if (not allowed or os.getenv("GITHUB_REF") != "refs/heads/main"
+        if (event not in {"schedule", "workflow_dispatch"} or os.getenv("GITHUB_REF") != "refs/heads/main"
                 or os.getenv("SEND_MODE") != "send" or os.getenv("FANTASIA_EDITORIAL_ALERTS") == "false"):
             raise SystemExit("Invio non autorizzato in questa esecuzione")
         sender = os.environ.get("FANTASIA_ALERT_SENDER") or "onboarding@resend.dev"
