@@ -21,7 +21,7 @@ jobs:
         env:
           FANTASIA_REGOLO_TEST_TOKEN: ${{ secrets.FANTASIA_REGOLO_TEST_TOKEN }}
         run: python regolo_rerank_synthetic.py
-      - name: Confronto A/B con soli dati sintetici (Apertus 70B)
+      - name: Confronto A/B facoltativo con soli dati sintetici (Apertus 70B)
         env:
-          FANTASIA_REGOLO_TEST_TOKEN: ${{ secrets.FANTASIA_REGOLO_TEST_TOKEN }}
+          FANTASIA_REGOLO_TEST_TOKEN: ${{ secrets.FANTASIA_REGOLO_GENERATION_TEST_TOKEN }}
         run: python regolo_synthetic_pilot.py
