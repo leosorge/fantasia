@@ -76,3 +76,19 @@ del sorgente corrente e fino a quattro coppie di titoli pertinenti. Il primo
 rilascio genera titoli per News, Quiz, American Comics e Beatles. Gli altri
 formati seguono il percorso usuale. Se il modello è assente, irraggiungibile
 o restituisce un titolo fuori misura, si pubblica il titolo di partenza.
+
+Nel riepilogo di un ciclo di preparazione, **RAG dei titoli** distingue
+assenza di configurazione, titoli modificati, risposte uguali all'originale
+e ripieghi. Mostra il numero di correzioni lette e quante sono state incluse
+nelle richieste, senza esporre titoli, credenziali o testi sorgente.
+
+Per una prova A/B senza deploy, usa `python title_ab.py prova.json` con un file
+locale contenente `cases` (lista di oggetti `format`, `source`, con il sorgente
+Fantasia in linea) e `corrections` (lista di oggetti `format`, `before`, `after`).
+Usa i codici di formato come stringhe: `1`, `2`, `6.1`, `6.3`.
+La prova mostra gli esempi recuperati per conteggio e non usa la rete. Con
+`--generate` produce anche i due titoli chiamando il modello configurato: il
+servizio riceve gli estratti dei sorgenti e gli esempi selezionati. Le due
+varianti mantengono gli esempi incorporati; solo la seconda aggiunge le
+correzioni del file. Valuta i risultati su fonti diverse da quelle usate come
+esempi. Nessuna delle due modalità scrive su Drive o pubblica su Pages.

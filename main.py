@@ -3,12 +3,15 @@ import argparse
 import json
 import re
 import sys
+from collections import Counter
 from html import unescape
 from pathlib import Path
 
 from drive_io import DriveManager, supported
 from expert_choice import VIDEO_METADATA, choose_and_adapt, parse_source, run_expert, update_legacy_3d
-from editorial_titles import collect_archive_edits, propose_title, read_memory, remember, source_title
+from editorial_titles import (
+    collect_archive_edits, propose_title, read_memory, remember, source_title, write_title_summary,
+)
 from pager import initialize_feed, load, receipt, rotate_batch, save, save_state, today, write
 
 
@@ -80,6 +83,7 @@ def prepare(drive, root):
                 if original:
                     remember(drive, origin="baseline", material=card["key"], format=card["format_code"],
                              after=original, version=archived["version"])
+    title_report = Counter()
     entries = []
     seen = set(state["processed"])
     for item in drive.list_new():
@@ -94,7 +98,7 @@ def prepare(drive, root):
         except (UnicodeError, ValueError) as exc:
             print(f'{item["name"]}: {exc} — resta in coda.', file=sys.stderr)
             continue
-        if suggestion := propose_title(payload, records):
+        if suggestion := propose_title(payload, records, title_report):
             payload["title"] = suggestion
         entry = run_expert(payload) | {"key": key}
         if hasattr(drive, "archive_text"):
@@ -109,6 +113,7 @@ def prepare(drive, root):
         seen.add(key)
     rotate_batch(state, entries, drive.archive)
     save(state, root)
+    write_title_summary(title_report, records)
     return len(entries)
 
 

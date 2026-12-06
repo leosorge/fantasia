@@ -6,9 +6,13 @@ import re
 import sys
 import urllib.request
 
+from collections import Counter
+from pathlib import Path
+
 from expert_choice import parse_source
 
 PREFIX = "fantasia-titoli-"
+CORRECTION_ORIGINS = {"archive", "backoffice", "chatgpt"}
 
 RULES = {
     "6.1": "Scrivi uno strillo breve. Mantieni i nomi tecnici che identificano il fatto.",
@@ -73,12 +77,43 @@ def collect_archive_edits(drive, records):
             records.append(event)
 
 
-def propose_title(payload, records):
-    endpoint = os.environ.get("FANTASIA_TITLE_MODEL_URL")
-    model = os.environ.get("FANTASIA_TITLE_MODEL")
+def title_model_settings():
+    return (os.environ.get("FANTASIA_TITLE_MODEL_URL", "").strip(),
+            os.environ.get("FANTASIA_TITLE_MODEL", "").strip())
+
+
+def write_title_summary(report, records):
+    path = os.environ.get("GITHUB_STEP_SUMMARY")
+    if not path:
+        return
+    configured = "configurato" if all(title_model_settings()) else "spento (URL o nome modello mancante)"
+    corrections = sum(record.get("origin") in CORRECTION_ORIGINS for record in records)
+    lines = [
+        "## RAG dei titoli",
+        "",
+        f"- Modello: **{configured}**",
+        f"- Correzioni editoriali lette dalla memoria: {corrections}",
+        f"- Schede fuori dai formati supportati: {report['unsupported']}",
+        f"- Schede idonee con RAG spento (titolo originale): {report['disabled']}",
+        f"- Richieste al modello: {report['requests']}",
+        f"- Titoli generati diversi dall'originale: {report['generated']}",
+        f"- Risposte uguali all'originale: {report['unchanged']}",
+        f"- Titoli originali mantenuti per risposta non valida: {report['invalid']}",
+        f"- Titoli originali mantenuti per errore del modello: {report['error']}",
+        f"- Correzioni editoriali incluse nelle richieste: {report['corrections_sent']}",
+        f"- Altri esempi inclusi nelle richieste: {report['other_sent']}",
+        "",
+        "Gli esempi si contano per richiesta: lo stesso esempio può comparire più volte.",
+    ]
+    try:
+        with Path(path).open("a", encoding="utf-8") as stream:
+            stream.write("\n".join(lines) + "\n\n")
+    except OSError:
+        print("Riepilogo del RAG non scrivibile.", file=sys.stderr)
+
+
+def select_title_examples(payload, records):
     code = payload["format_code"]
-    if not endpoint or not model or code not in RULES:
-        return None
 
     def words(value):
         return set(re.findall(r"\w{3,}", value.casefold()))
@@ -86,7 +121,23 @@ def propose_title(payload, records):
     context = words(payload["title"] + " " + payload["plain"][:2500])
     candidates = [r for r in records if r.get("format") == code and r.get("origin") != "baseline"]
     candidates.sort(key=lambda r: len(context & words(r["before"] + " " + r["after"])), reverse=True)
-    examples = [{k: r[k] for k in ("before", "after")} for r in candidates[:4]]
+    return candidates[:4]
+
+
+def propose_title(payload, records, report=None):
+    if report is None:
+        report = Counter()
+    endpoint, model = title_model_settings()
+    code = payload["format_code"]
+    if code not in RULES:
+        report["unsupported"] += 1
+        return None
+    if not endpoint or not model:
+        report["disabled"] += 1
+        return None
+
+    chosen = select_title_examples(payload, records)
+    examples = [{k: r[k] for k in ("before", "after")} for r in chosen]
     limit = 72 if code == "6.1" else 56
     data = {"model": model, "messages": [
         {"role": "system", "content": f"Rispondi con il solo titolo italiano, entro {limit} caratteri. "
@@ -97,12 +148,24 @@ def propose_title(payload, records):
     headers = {"Content-Type": "application/json"}
     if token := os.environ.get("FANTASIA_TITLE_MODEL_TOKEN"):
         headers["Authorization"] = "Bearer " + token
-    request = urllib.request.Request(endpoint, json.dumps(data).encode(), headers=headers)
     try:
+        request = urllib.request.Request(endpoint, json.dumps(data).encode(), headers=headers)
+        report["requests"] += 1
+        corrections_sent = sum(r.get("origin") in CORRECTION_ORIGINS for r in chosen)
+        report["corrections_sent"] += corrections_sent
+        report["other_sent"] += len(chosen) - corrections_sent
         with urllib.request.urlopen(request, timeout=20) as response:
-            result = json.load(response)["choices"][0]["message"]["content"].strip()
-        if 5 <= len(result) <= limit and "\n" not in result and "\r" not in result:
-            return result
+            result = json.load(response)["choices"][0]["message"]["content"]
     except (OSError, ValueError, KeyError, TypeError, IndexError) as exc:
+        report["error"] += 1
         print(f"Modello titoli non disponibile ({type(exc).__name__}).", file=sys.stderr)
-    return None
+        return None
+    if not isinstance(result, str):
+        report["invalid"] += 1
+        return None
+    result = result.strip()
+    if not (5 <= len(result) <= limit and "\n" not in result and "\r" not in result):
+        report["invalid"] += 1
+        return None
+    report["unchanged" if result == payload["title"] else "generated"] += 1
+    return result
