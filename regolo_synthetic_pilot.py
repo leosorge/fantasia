@@ -20,6 +20,22 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
+class PilotHTTPFailure(Exception):
+    pass
+
+
+class StopOnHTTPError(urllib.request.HTTPErrorProcessor):
+    def http_response(self, request, response):
+        if not 200 <= response.code < 300:
+            kind = response.headers.get_content_type()
+            category = kind if kind in {"application/json", "text/html"} else "altro"
+            response.close()
+            raise PilotHTTPFailure(f"Regolo: HTTP {response.code} ({category}).")
+        return response
+
+    https_response = http_response
+
+
 class ConstrainPilot(urllib.request.BaseHandler):
     def https_request(self, request):
         if request.full_url != ENDPOINT or request.get_method() != "POST":
@@ -39,13 +55,17 @@ def main():
     os.environ.pop("FANTASIA_TITLE_MODEL_TOKEN", None)
     if key:
         os.environ["FANTASIA_TITLE_MODEL_TOKEN"] = key
-    urllib.request.install_opener(urllib.request.build_opener(NoRedirect(), ConstrainPilot()))
+    urllib.request.install_opener(urllib.request.build_opener(NoRedirect(), ConstrainPilot(), StopOnHTTPError()))
     # Exclude all application seeds. Only the fixed synthetic fixtures may be sent.
     title_ab.SEEDS = ()
     sys.argv = ["title_ab.py", str(FIXTURE), *(["--generate"] if key else [])]
     out = StringIO()
-    with contextlib.redirect_stdout(out):
-        title_ab.cli()
+    try:
+        with contextlib.redirect_stdout(out):
+            title_ab.cli()
+    except PilotHTTPFailure as exc:
+        print(str(exc))
+        return 1
     report = json.loads(out.getvalue())
     rows = report["casi"]
     arms = [row[name] for row in rows for name in ("senza_correzioni", "con_correzioni")]
