@@ -1,0 +1,70 @@
+name: Diagnostica Resend in sola lettura
+on:
+  push:
+    branches: [resend-readonly-diagnostics]
+permissions: {}
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Controlla esito Resend senza inviare mail
+        env:
+          DIAGNOSTIC_KEY: ${{ secrets.FANTASIA_ALERT_RESEND_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re
+          from datetime import datetime
+          from urllib.request import build_opener, Request, HTTPRedirectHandler
+          from urllib.error import HTTPError, URLError
+          class NoRedirect(HTTPRedirectHandler):
+              def redirect_request(self, *args):
+                  return None
+          key = os.environ.get("DIAGNOSTIC_KEY")
+          if not key:
+              print("Secret non visibile a questa esecuzione.")
+              raise SystemExit
+          def get(path):
+              req = Request("https://api.resend.com" + path, headers={"Authorization":"Bearer " + key, "User-Agent":"FANTASIA-delivery-diagnostics/1.0"})
+              with build_opener(NoRedirect()).open(req, timeout=12) as res:
+                  return json.loads(res.read(262144))
+          try:
+              rows = get("/logs?limit=10")["data"]
+              target = datetime.fromisoformat("2026-12-06T08:01:09+00:00")
+              found = False
+              for row in rows:
+                  if row.get("endpoint") != "/emails" or row.get("method") != "POST":
+                      continue
+                  try:
+                      seconds = (datetime.fromisoformat(row["created_at"].replace("Z","+00:00")) - target).total_seconds()
+                  except (KeyError, ValueError, TypeError):
+                      continue
+                  if not -45 <= seconds <= 5 or not re.fullmatch(r"[a-f0-9-]{36}", row.get("id","")):
+                      continue
+                  entry = get("/logs/" + row["id"])
+                  req = entry.get("request_body") or {}
+                  if isinstance(req, str):
+                      req = json.loads(req)
+                  if not isinstance(req, dict) or req.get("to") not in (["cloudscene@gmail.com"],"cloudscene@gmail.com"):
+                      continue
+                  if not str(req.get("subject","")).startswith("FANTASIA |"):
+                      continue
+                  out = entry.get("response_body") or {}
+                  if isinstance(out,str):
+                      try: out = json.loads(out)
+                      except ValueError: out = {}
+                  msg = str(out.get("message","")).casefold() if isinstance(out,dict) else ""
+                  reason = ("sandbox destinatario diverso" if "testing emails" in msg else
+                            "dominio non verificato" if "not verified" in msg else
+                            "chiave non valida" if "api key is invalid" in msg else
+                            "risposta non classificata")
+                  print("Invio FANTASIA abbinato: HTTP", int(entry["response_status"]), reason)
+                  found = True
+                  break
+              if not found:
+                  print("Nessuna richiesta FANTASIA corrispondente nei log accessibili.")
+          except HTTPError as exc:
+              print("Lettura dei log Resend non disponibile: HTTP", exc.code)
+          except (URLError, TimeoutError, ValueError, KeyError, TypeError):
+              print("Lettura dei log Resend non disponibile: risposta non leggibile.")
+          PY
