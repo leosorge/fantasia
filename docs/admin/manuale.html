@@ -24,8 +24,8 @@ section{padding:16px 0;border-top:1px solid #526873}li+li{margin-top:5px}
 <h2>Rivedere una scheda e pubblicare una variante</h2>
 <ol>
 <li>Seleziona la scheda pubblicata. Quando compare <strong>Apri old_txt</strong>, scarica il file indicato e caricalo come sorgente Fantasia News v1.</li>
-<li>Modifica i campi nell’editor e scegli formato e lingua di pubblicazione.</li>
-<li>Premi <strong>Genera anteprima</strong> per vedere la scheda nel formato scelto. Ripeti dopo ogni modifica che vuoi controllare.</li>
+<li>Il sorgente inizializza A e B nello stesso formato. Mantieni A come riferimento e modifica B, oppure modifica entrambe. Il formato e la lingua restano indipendenti.</li>
+<li>Premi <strong>Genera entrambe le anteprime</strong> per il confronto editoriale, oppure genera una sola anteprima. Le anteprime non modificano il feed e non scrivono nella memoria. Non è un test con suddivisione dei visitatori.</li>
 <li>Premi <strong>Prepara nuova scheda</strong> e <strong>Copia richiesta</strong>.</li>
 <li>Apri GitHub Actions, scegli <strong>Run workflow</strong>, incolla il JSON in <strong>Richiesta JSON copiata dal pannello Fantasia</strong> e avvia. Quando l’esecuzione riesce, verifica la nuova scheda in homepage.</li>
 </ol>
@@ -41,7 +41,7 @@ section{padding:16px 0;border-top:1px solid #526873}li+li{margin-top:5px}
 </section>
 <section id="titoli">
 <h2>Memoria e mappa dei titoli</h2>
-<p>Le revisioni editoriali vengono raccolte in <code>old_txt</code>. La generazione automatica delle proposte richiede la configurazione di un modello. La mappa dei 24 confronti usa gli embedding per mostrare quanto sono vicini i titoli e permette di confrontare i precedenti recuperati con le due ricerche.</p>
+<p>Quando pubblichi una variante in italiano nello stesso formato e cambi il titolo, il workflow registra la coppia prima/dopo in <code>old_txt</code>. Una semplice anteprima non conta come correzione. La generazione automatica delle proposte richiede la configurazione di un modello. La mappa dei 24 confronti usa gli embedding per mostrare quanto sono vicini i titoli e permette di confrontare i precedenti recuperati con le due ricerche.</p>
 <ul>
 <li><a href="https://chatgpt.com/library?file_id=libfile_19917d18c98881918dd12fd8e7841ef5&amp;account_id=personal">Mappa interattiva dei titoli</a></li>
 <li><a href="https://chatgpt.com/library?file_id=libfile_f1a2a4161ee4819185fa963a68143046&amp;account_id=personal">Export dei vettori e dei metadati</a></li>

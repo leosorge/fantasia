@@ -24,6 +24,8 @@ textarea[data-key="TESTO"]{min-height:9rem}textarea[data-key="QUIZ"],textarea[da
 .preview p{margin:0 0 8px}
 #request{min-height:8rem}#send{margin-top:16px}#cards{max-width:100%}
 @media(max-width:760px){body{padding:15px}.editor{grid-template-columns:1fr}}
+[hidden]{display:none!important}.compare{margin-top:16px}
+#editor{scroll-margin-top:12px}
 </style>
 </head>
 <body>
@@ -38,13 +40,22 @@ textarea[data-key="TESTO"]{min-height:9rem}textarea[data-key="QUIZ"],textarea[da
 <input type="file" id="file" accept=".txt,text/plain" aria-describedby="import-status">
 <p id="import-status" role="status"></p>
 </section>
-<section class="taxonomy">
-<h2>Categorie e parole chiave</h2>
+<details class="taxonomy">
+<summary>Categorie e parole chiave</summary>
+<section>
+<h2>Modifica categorie e parole chiave</h2>
 <p>Una parola chiave o una frase per riga. «Canali seguiti» viene assegnata automaticamente.</p>
 <div id="taxonomy-groups"></div>
 <div class="controls"><button id="add-category" type="button" disabled>Aggiungi categoria</button>
 <button id="stage-categories" type="button" disabled>Prepara modifica categorie</button></div>
 <p id="taxonomy-status" role="status"></p>
+</section>
+</details>
+<section class="compare">
+<h2>Confronto A/B</h2>
+<p>A e B sono bozze indipendenti. Le anteprime non pubblicano nulla.</p>
+<div class="controls"><button id="compare" type="button">Genera entrambe le anteprime</button></div>
+<p id="compare-status" role="status"></p>
 </section>
 <div class="editor" id="editor"></div>
 <section id="send" hidden>
@@ -60,7 +71,7 @@ textarea[data-key="TESTO"]{min-height:9rem}textarea[data-key="QUIZ"],textarea[da
 <article>
 <h2></h2>
 <div class="controls">
-<label>Formato <select class="format"><option value="1">News</option><option value="2">Quiz</option><option value="3">Carousel</option><option value="4">Game-PIP</option><option value="5">3D</option><option value="6">Quote Card</option><option value="7">Qwatdoku</option></select></label>
+<label>Formato <select class="format"><option value="1">News</option><option value="2">Quiz</option><option value="3">Carousel</option><option value="4">Game-PIP</option><optgroup label="3D"><option value="5.4">Scena libera</option><option value="5.1">Processore</option><option value="5.2">Reticolo</option><option value="5.3">Satellite</option></optgroup><optgroup label="Quote Card"><option value="6.1">American Comics</option><option value="6.2">Prism</option><option value="6.3">Beatles</option></optgroup><option value="7">Qwatdoku</option></select></label>
 <label>Lingua di pubblicazione <select class="language"><option value="it">Italiano</option><option value="en">Inglese</option><option value="zh">Cinese</option><option value="ja">Giapponese</option></select></label>
 </div>
 <div class="fields"></div>
@@ -79,7 +90,7 @@ textarea[data-key="TESTO"]{min-height:9rem}textarea[data-key="QUIZ"],textarea[da
 <p>Scrivi ogni slide in CAROUSEL, con il titolo sulla prima riga e una riga vuota tra le slide. Lascia vuoto l’URL per usare la copertina Fantasia della direzione scelta.</p>
 <label>Importa manifest Carousel Builder (.json) <input type="file" class="carousel-file" accept=".json,application/json"></label>
 <label>Manifest <textarea class="carousel-manifest" spellcheck="false"></textarea></label>
-<p>Usa il manifest e la copertina della direzione scelta. Pubblica dopo l’approvazione della prova visiva.</p>
+<p>Lascia vuoto il manifest per usare il Carousel automatico con 3–6 slide. Se usi un manifest, approva la prova visiva.</p>
 </div>
 <h3>Anteprima interattiva</h3>
 <p>La scheda usa il testo nell’editor. La traduzione nella lingua scelta avviene alla pubblicazione.</p>
@@ -133,6 +144,15 @@ const workerSource = () => {
     }
   };
 };
+function resetEngine(message) {
+  for (const job of pending.values()) {
+    clearTimeout(job.timer);
+    job.reject(new Error(message));
+  }
+  pending.clear();
+  engine?.terminate();
+  engine = null;
+}
 function generatePreview(text, format) {
   if (!engine) {
     const url = URL.createObjectURL(new Blob(["("+workerSource.toString()+")()"], {type:"text/javascript"}));
@@ -141,18 +161,15 @@ function generatePreview(text, format) {
     engine.onmessage = ({data}) => {
       const job = pending.get(data.id);
       pending.delete(data.id);
+      if (job) clearTimeout(job.timer);
       if (job) data.error ? job.reject(new Error(data.error)) : job.resolve(data.html);
     };
-    engine.onerror = () => {
-      for (const job of pending.values()) job.reject(new Error("Il motore di anteprima non è disponibile."));
-      pending.clear();
-      engine.terminate();
-      engine = null;
-    };
+    engine.onerror = () => resetEngine("Il motore di anteprima non è disponibile. Riprova.");
   }
   const id = ++sequence;
   return new Promise((resolve,reject) => {
-    pending.set(id,{resolve,reject});
+    const timer = setTimeout(() => resetEngine("L’anteprima non ha risposto. Riprova."), 45000);
+    pending.set(id,{resolve,reject,timer});
     engine.postMessage({id,text,format});
   });
 }
@@ -221,11 +238,13 @@ const makeVariant = name => {
     const text = sections.map(key => key + "\n" + (key === "3D"
     ? ["Scena","Soggetto","Didascalia"].map(name => name + ": " + fields[name].value.trim().replace(/\s+/g," ")).join("\n")
     : fields[key].value.trim())).join("\n\n") + "\n";
-    return format.value === "3" ? text + "\nMANIFEST-CAROUSEL\n" + JSON.stringify(manifestRequest()) + "\n" : text;
+    return format.value === "3" && manifestField.value.trim() ? text + "\nMANIFEST-CAROUSEL\n" + JSON.stringify(manifestRequest()) + "\n" : text;
   };
   let revision = 0;
   const render = () => {
     revision++;
+    frame.hidden = true;
+    frame.removeAttribute("srcdoc");
     carousel.hidden = format.value !== "3";
     approveVisual.hidden = carousel.hidden;
     approveVisual.disabled = true;
@@ -288,30 +307,33 @@ const makeVariant = name => {
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     } catch (error) { feedback.textContent = error.message; }
   });
-  button.addEventListener("click", async () => {
+  const previewVariant = async () => {
     if (!fields.TITOLO.value.trim() || !fields.TESTO.value.trim()) {
       feedback.textContent = "Compila TITOLO e TESTO.";
-      return;
+      return false;
     }
     const current = revision;
     button.disabled = true;
     feedback.textContent = "Generazione in corso…";
     try {
       const text = serialize();
-      const manifest = format.value === "3" ? manifestRequest() : null;
+      const manifest = format.value === "3" && manifestField.value.trim() ? manifestRequest() : null;
       const html = await generatePreview(text,format.value);
-      if (current !== revision) return;
+      if (current !== revision) return false;
       frame.srcdoc = html;
       frame.hidden = false;
       renderedManifest = manifest ? JSON.stringify(manifest) : "";
       approveVisual.disabled = manifest?.workflow_state !== "testi_approvati";
       feedback.textContent = "";
+      return true;
     } catch (error) {
       if (current === revision) feedback.textContent = error.message || "Anteprima non disponibile.";
+      return false;
     } finally {
       button.disabled = false;
     }
-  });
+  };
+  button.addEventListener("click", previewVariant);
   node.querySelector(".publish").addEventListener("click", () => {
     if (!cards.value || !fields.TITOLO.value.trim() || !fields.TESTO.value.trim()) {
       source.textContent = "Seleziona una scheda e compila almeno TITOLO e TESTO.";
@@ -320,7 +342,7 @@ const makeVariant = name => {
     let text;
     try {
       text = serialize();
-      if (format.value === "3") {
+      if (format.value === "3" && manifestField.value.trim()) {
         const manifest = manifestRequest();
         if (manifest.proof?.approved !== true || !["prova_visuale_approvata","rendering","qa","consegnato"].includes(manifest.workflow_state))
           throw new Error("Il manifest richiede la prova visiva approvata.");
@@ -333,10 +355,15 @@ const makeVariant = name => {
       source.textContent = "Il sorgente supera 45 KB.";
       return;
     }
-    stage({action:"publish",id:crypto.randomUUID(),key:cards.value,format:format.value,language:language.value,text});
+    const data = {action:"publish",id:crypto.randomUUID(),key:cards.value,format:format.value,language:language.value,text};
+    if (new TextEncoder().encode(JSON.stringify(data)).length > 60000) {
+      feedback.textContent = "La richiesta JSON supera 60 KB.";
+      return;
+    }
+    stage(data);
   });
   document.querySelector("#editor").append(node);
-  return {fields,format,render,importManifest};
+  return {fields,format,language,render,importManifest,previewVariant};
 };
 function stage(data) {
   request.value = JSON.stringify(data);
@@ -427,6 +454,20 @@ fetch("categories.json",{cache:"no-cache"}).then(response=>{
 }).catch(()=>{categoryStatus.textContent = "Elenco categorie non disponibile.";});
 
 const variants = [makeVariant("A"), makeVariant("B")];
+const compareButton = document.querySelector("#compare");
+const compareStatus = document.querySelector("#compare-status");
+compareButton.addEventListener("click", async () => {
+  compareButton.disabled = true;
+  compareStatus.textContent = "Generazione di A e B…";
+  try {
+    const results = await Promise.all(variants.map(variant => variant.previewVariant()));
+    compareStatus.textContent = results.every(Boolean)
+      ? "Anteprime A e B pronte. Nessuna scheda è stata pubblicata."
+      : "Almeno una variante non è pronta. Leggi il messaggio nel suo riquadro.";
+  } finally {
+    compareButton.disabled = false;
+  }
+});
 const importStatus = document.querySelector("#import-status");
 let importSequence = 0;
 document.querySelector("#file").addEventListener("change", async event => {
@@ -447,7 +488,7 @@ document.querySelector("#file").addEventListener("change", async event => {
         return;
       }
     }
-    const parts = raw.split(/^(TITOLO|FONTE|CATEGORIE|SOMMARIO|TESTO|CAROUSEL|QUIZ|GIOCO|3D|FRASE[- ]SINTESI|MANIFEST-CAROUSEL|QWATDOKU)[ \t]*$/gmi);
+    const parts = raw.split(/^(TITOLO|FONTE|URL|CATEGORIE|SOMMARIO|TESTO|CAROUSEL|QUIZ|GIOCO|3D|FRASE[- ]SINTESI|MANIFEST-CAROUSEL|QWATDOKU)[ \t]*$/gmi);
     const values = {};
     for (let i=1; i<parts.length; i+=2) {
       const key = parts[i].toUpperCase().replace("FRASE SINTESI","FRASE-SINTESI");
@@ -457,6 +498,7 @@ document.querySelector("#file").addEventListener("change", async event => {
       throw new Error("Il file deve contenere TITOLO e TESTO oppure SOMMARIO, ciascuno con la propria intestazione.");
     }
     if (!values.TESTO) values.TESTO = values.SOMMARIO;
+    if (!values.FONTE) values.FONTE = values.URL;
     for (const line of (values["3D"] || "").split("\n")) {
       const match = /^(Scena|Soggetto|Didascalia):\s*(.*)$/i.exec(line.trim());
       if (match) values[match[1][0].toUpperCase() + match[1].slice(1).toLowerCase()] = match[2];
@@ -474,11 +516,18 @@ document.querySelector("#file").addEventListener("change", async event => {
 });
 cards.addEventListener("change", () => {
   selected();
-  const code = feed.find(item => item.key === cards.value)?.format_code[0];
-  if ("1234567".includes(code ?? "0")) {
-    variants[0].format.value = code;
-    variants[0].render();
+  const card = feed.find(item => item.key === cards.value);
+  if (!card) return;
+  for (const variant of variants) {
+    if ([...variant.format.options].some(option => option.value === card.format_code)) {
+      variant.format.value = card.format_code;
+    }
+    variant.language.value = card.output_language || "it";
+    variant.render();
   }
+  compareStatus.textContent = "";
+  send.hidden = true;
+  request.value = "";
 });
 document.querySelector("#remove").addEventListener("click", () => {
   if (cards.value) stage({action:"remove",key:cards.value});
@@ -489,7 +538,7 @@ document.querySelector("#copy").addEventListener("click", async () => {
     status.textContent = "Richiesta copiata.";
   } catch {
     request.select();
-    status.textContent = "Premi Ctrl+C per copiare la richiesta selezionata.";
+    status.textContent = "Copia il testo selezionato con il menu del telefono o Ctrl+C sul computer.";
   }
 });
 fetch("feed.json", {cache:"no-cache"}).then(response => {

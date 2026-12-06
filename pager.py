@@ -275,7 +275,8 @@ def save(state, root):
     write(docs / "index.html", render_page(state["slots"], groups=groups))
     write(docs / "admin" / "categories.json", json.dumps(groups, ensure_ascii=False))
     cards = [{key: card[key] for key in ("key", "position", "title", "format_code", "format_label")}
-             | {"source_archived": card.get("source_archived", False), "source_name": card.get("source_name")} for card in state["slots"]]
+             | {"source_archived": card.get("source_archived", False), "source_name": card.get("source_name"),
+                "output_language": card.get("output_language", "it")} for card in state["slots"]]
     write(docs / "admin" / "feed.json", json.dumps(cards, ensure_ascii=False))
     for number in range(1, 5):
         (docs / f"page_{number}.html").unlink(missing_ok=True)

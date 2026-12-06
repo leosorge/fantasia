@@ -8,7 +8,7 @@ from uuid import UUID
 
 from archive_titles import audit_and_rename, publication_dates
 from drive_io import DriveManager
-from expert_choice import choose_and_adapt, parse_source, run_expert
+from expert_choice import LABELS, choose_and_adapt, parse_source, run_expert
 from editorial_titles import remember, source_title
 from pager import archive_card, load, rotate_batch, save, topic_groups, write
 from translate_it import ItalianTranslator
@@ -120,7 +120,7 @@ def apply_request(drive, root, request):
             if not any(card["key"] == card_key for card in state["slots"]):
                 raise ValueError("La scheda originale non è più nel feed")
             body, code, language = request["text"], request["format"], request["language"]
-            if language not in {"it", "en", "zh", "ja"} or code not in "1 2 3 4 5 6".split():
+            if language not in {"it", "en", "zh", "ja"} or code not in (LABELS.keys() | {"5", "6"}):
                 raise ValueError("Lingua o formato non ammessi")
             if not isinstance(body, str) or len(body.encode()) > 45_000:
                 raise ValueError("Sorgente oltre 45 KB")
@@ -139,7 +139,8 @@ def apply_request(drive, root, request):
             drive.archive_text(key, body)
             original = next(card for card in state["slots"] if card["key"] == card_key)
             before, after = original["title"], source_title(body)
-            if language == original.get("output_language", "it") and after and before != after:
+            if (language == original.get("output_language", "it") == "it"
+                    and card["format_code"] == original["format_code"] and after and before != card["title"]):
                 remember(drive, origin="backoffice", material=card_key,
                          format=card["format_code"], before=before, after=after)
             archived = drive.archived_text_item(key)
