@@ -34,7 +34,7 @@ textarea[data-key="TESTO"]{min-height:9rem}textarea[data-key="QUIZ"],textarea[da
 <p><a href="manuale.html">Manuale del backoffice</a></p>
 <section>
 <label for="cards">Scheda pubblicata</label>
-<div class="controls"><select id="cards"></select><button id="remove" class="danger" type="button">Rimuovi dal feed</button></div>
+<div class="controls"><select id="cards"></select><button id="remove" class="danger" type="button">Prepara rimozione</button></div>
 <p id="source" role="status"></p>
 <p id="email-review-status" role="status" hidden></p>
 <form id="quick-edit" hidden>
@@ -591,7 +591,11 @@ cards.addEventListener("change", () => {
   request.value = "";
 });
 document.querySelector("#remove").addEventListener("click", () => {
-  if (cards.value) stage({action:"remove",key:cards.value});
+  const card = feed.find(item => item.key === cards.value);
+  if (!card) return;
+  stage({action:"remove",key:card.key});
+  status.textContent = "Rimozione preparata per «" + card.title +
+    "». La scheda è ancora online: verrà archiviata solo dopo la conferma in GitHub Actions.";
 });
 document.querySelector("#copy").addEventListener("click", async () => {
   try {
