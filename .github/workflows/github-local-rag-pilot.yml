@@ -1,0 +1,61 @@
+name: RAG synthetic on GitHub runner
+on:
+  push:
+    branches:
+      - github-local-rag-pilot
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    if: github.ref == 'refs/heads/github-local-rag-pilot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [qwen3-4b, qwen2.5-7b]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Compila il motore CPU
+        env:
+          CC: gcc
+          CXX: g++
+          CMAKE_BUILD_PARALLEL_LEVEL: '4'
+          CMAKE_ARGS: -DGGML_NATIVE=OFF -DGGML_OPENMP=ON
+        run: python -m pip install --no-cache-dir 'llama-cpp-python==0.3.38'
+      - name: Scarica e verifica i pesi
+        id: weights
+        env:
+          PILOT_MODEL: ${{ matrix.model }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/rag-weights"
+          cd "$RUNNER_TEMP/rag-weights"
+          download() {
+            local repo="$1" rev="$2" file="$3" digest="$4"
+            curl --fail --silent --show-error --location --retry 2 --max-time 300 \
+              "https://huggingface.co/$repo/resolve/$rev/$file" --output "$file"
+            printf '%s  %s\n' "$digest" "$file" | sha256sum --check
+          }
+          if [[ "$PILOT_MODEL" == qwen3-4b ]]; then
+            model=Qwen3-4B-Instruct-2507-Q4_K_M.gguf
+            download unsloth/Qwen3-4B-Instruct-2507-GGUF a06e946bb6b655725eafa393f4a9745d460374c9 "$model" 3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597
+          else
+            repo=Qwen/Qwen2.5-7B-Instruct-GGUF
+            rev=bb5d59e06d9551d752d08b292a50eb208b07ab1f
+            model=qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf
+            download "$repo" "$rev" "$model" dfce12e3862a5283ccfb88221b48480e58745165de856439950d0f22590580db
+            download "$repo" "$rev" qwen2.5-7b-instruct-q4_k_m-00002-of-00002.gguf 539cf93f78e887edea1c04e2d7d8cdaca9d01dae9c9025bcb8accbe29df3d72a
+          fi
+          echo "path=$PWD/$model" >> "$GITHUB_OUTPUT"
+      - name: Confronto sintetico A/B senza rete
+        env:
+          PILOT_MODEL: ${{ matrix.model }}
+          PILOT_MODEL_PATH: ${{ steps.weights.outputs.path }}
+          OPENBLAS_NUM_THREADS: '1'
+        run: python github_local_rag_pilot.py

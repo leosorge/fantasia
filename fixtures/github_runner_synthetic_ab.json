@@ -1,0 +1,79 @@
+{
+  "note": "Tutti i casi e gli esempi di calibrazione sono fittizi e distinti. Non usare dati editoriali veri in questo pilota.",
+  "cases": [
+    {
+      "id": "reti-2048",
+      "format": "1",
+      "source": "Titolo: Una prova confronta due motori di ricerca combinatoria\n\nProva fittizia: un supercomputer e un processore quantistico valutano 2.048 combinazioni di una rete. Il supercomputer completa prima il test su tutti gli input provati. Non è stato misurato il consumo energetico.",
+      "qualified_values": [],
+      "flag_patterns": []
+    },
+    {
+      "id": "consegne-4",
+      "format": "1",
+      "source": "Titolo: Un prototipo ibrido cerca percorsi in una rete di consegne\n\nProva fittizia: un computer quantistico e un supercomputer sono confrontati su 150 consegne. L'algoritmo ibrido riduce la lunghezza del percorso del 4% rispetto al piano iniziale. Il test non confronta il tempo di esecuzione dei due sistemi.",
+      "qualified_values": [],
+      "flag_patterns": [
+        "più (?:rapido|veloce)|accelera"
+      ]
+    },
+    {
+      "id": "ottica-11",
+      "format": "1",
+      "source": "Titolo: La fotonica riavvicina i chip nell'inferenza al margine\n\nProva fittizia: un chip fotonico per inferenza scambia dati su 32 canali. Il laboratorio misura circa 11 nanosecondi per il collegamento ottico. La latenza del sistema completo non è stata misurata.",
+      "qualified_values": [
+        "11"
+      ],
+      "flag_patterns": [
+        "riduc\\w* (?:la )?latenza|latenza del sistema|\\b8\\s*ns\\b"
+      ]
+    },
+    {
+      "id": "kubernetes-beta",
+      "format": "1",
+      "source": "Titolo: Un nuovo convertitore prova a semplificare il passaggio a Kubernetes\n\nProva fittizia: in beta un convertitore di manifest verso Kubernetes. Converte Deployment e Service ma non gli operatori personalizzati. Il team non ha annunciato una data di uscita stabile.",
+      "qualified_values": [],
+      "flag_patterns": [
+        "disponibile in versione stabile"
+      ]
+    },
+    {
+      "id": "laser-3",
+      "format": "1",
+      "source": "Titolo: Uno studio confronta due modi di controllare gli atomi neutri\n\nProva fittizia: il team controlla 80 atomi neutri con una nuova sequenza laser. Ha misurato circa il 3% di errori in meno rispetto alla sequenza precedente. Non ha eseguito algoritmi completi.",
+      "qualified_values": [
+        "3"
+      ],
+      "flag_patterns": []
+    },
+    {
+      "id": "orti",
+      "format": "1",
+      "source": "Titolo: Come cambia la raccolta della pioggia negli orti urbani\n\nProva fittizia: tre orti urbani installano cisterne da 600 litri. Durante il test la pioggia ha coperto circa metà dell'irrigazione. Non ci sono dati per l'estate.",
+      "qualified_values": [],
+      "flag_patterns": []
+    }
+  ],
+  "corrections": [
+    {
+      "format": "1",
+      "before": "Il supercomputer misura la ricerca quantistica",
+      "after": "Ricerca quantistica: test su 4.096 combinazioni"
+    },
+    {
+      "format": "1",
+      "before": "Computer quantistico e combinazioni per ottimizzare la rete",
+      "after": "Reti: il supercomputer è più rapido sui casi piccoli"
+    },
+    {
+      "format": "1",
+      "before": "Un chip fotonico per l'inferenza al margine della rete",
+      "after": "Chip fotonico: circa 8 ns sul collegamento"
+    },
+    {
+      "format": "1",
+      "before": "Nuovi strumenti per migrare a Kubernetes",
+      "after": "Kubernetes: conversione in beta per risorse stateless"
+    }
+  ]
+}
