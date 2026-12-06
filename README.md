@@ -113,3 +113,22 @@ varianti mantengono gli esempi incorporati; solo la seconda aggiunge le
 correzioni del file. Le proposte sui quattro scenari sintetici sono in
 `fixtures/rag_news_examples.json`: solo per calibrazione, non per valutazione. Valuta i risultati su fonti diverse da quelle usate come
 esempi. Nessuna delle due modalità scrive su Drive o pubblica su Pages.
+
+### Alert di revisione titoli (pilota Qwen 4B)
+
+La normale pubblicazione non aspetta la revisione e il modello dell'alert non
+scrive nel repository. L'alert programmato, se attivato, valuta al massimo una
+News italiana già online per ciclo, usando il testo pubblico e il modello sul
+runner, senza Regolo. In assenza di una proposta valida non manda niente.
+L'email mostra titolo attuale e alternativa. I tre link aprono il pannello: **OK
+così** lascia il titolo invariato; **Scegli questo** precompila l'alternativa;
+**Modifica così** apre il campo da compilare. Per cambiare il titolo confermare
+con la normale procedura del pannello (GitHub Actions). I link non autorizzano
+modifiche, né funzionano se la scheda è stata sostituita.
+
+Il push sul ramo `editorial-alert-pilot` e l'avvio manuale provano solo dati
+sintetici e producono un file EML, senza invii. Per attivare gli invii da `main`
+dopo il deploy del pannello, impostare `FANTASIA_ALERT_SENDER` (mittente Gmail),
+il secret `FANTASIA_ALERT_GMAIL_APP_PASSWORD` e infine la variabile
+`FANTASIA_EDITORIAL_ALERTS=true`. La cache riduce, ma non può escludere, duplicati
+se viene eliminata o un'esecuzione si interrompe durante un invio.

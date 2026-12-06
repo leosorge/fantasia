@@ -36,6 +36,7 @@ textarea[data-key="TESTO"]{min-height:9rem}textarea[data-key="QUIZ"],textarea[da
 <label for="cards">Scheda pubblicata</label>
 <div class="controls"><select id="cards"></select><button id="remove" class="danger" type="button">Rimuovi dal feed</button></div>
 <p id="source" role="status"></p>
+<p id="email-review-status" role="status" hidden></p>
 <form id="quick-edit" hidden>
 <h2>Modifica la scheda selezionata</h2>
 <p id="quick-help"></p>
@@ -114,7 +115,8 @@ textarea[data-key="TESTO"]{min-height:9rem}textarea[data-key="QUIZ"],textarea[da
 <button type="button" class="replace">Aggiorna la scheda selezionata</button></div>
 </article>
 </template>
-<script>
+<script type="module">
+import { reviewFromHash } from "./editorial-review.mjs";
 "use strict";
 const sections = ["TITOLO","TITOLO-BREVE","FONTE","CATEGORIE","SOMMARIO","TESTO","CAROUSEL","QUIZ","GIOCO","3D","FRASE-SINTESI","QWATDOKU"];
 const cards = document.querySelector("#cards");
@@ -600,6 +602,28 @@ document.querySelector("#copy").addEventListener("click", async () => {
     status.textContent = "Copia il testo selezionato con il menu del telefono o Ctrl+C sul computer.";
   }
 });
+function openEmailReview() {
+  const review = reviewFromHash(location.hash, feed);
+  const reviewStatus = document.querySelector("#email-review-status");
+  reviewStatus.hidden = !review;
+  if (!review) return;
+  if (review.error) {
+    reviewStatus.textContent = review.error;
+    return;
+  }
+  cards.value = review.key;
+  cards.dispatchEvent(new Event("change"));
+  if (review.choice === "keep") {
+    reviewStatus.textContent = "Il titolo resta com’è. Nessuna modifica da inviare.";
+  } else {
+    quickTitle.value = review.choice === "choose" ? review.alternative : quickOriginal.title;
+    reviewStatus.textContent = "Controlla il titolo qui sotto, poi prepara la modifica. Il titolo online non è cambiato.";
+    quickTitle.focus({preventScroll:true});
+    if (review.choice === "custom") quickTitle.select();
+  }
+  reviewStatus.scrollIntoView({block:"start"});
+}
+window.addEventListener("hashchange", openEmailReview);
 fetch("feed.json", {cache:"no-cache"}).then(response => {
   if (!response.ok) throw new Error();
   return response.json();
@@ -607,6 +631,7 @@ fetch("feed.json", {cache:"no-cache"}).then(response => {
   feed = data;
   for (const card of feed) cards.add(new Option(card.position + ". " + card.title + " · " + card.format_label, card.key));
   cards.dispatchEvent(new Event("change"));
+  openEmailReview();
 }).catch(() => { source.textContent = "Elenco schede non aggiornato. È necessario un ciclo di pubblicazione."; });
 </script>
 </body>
