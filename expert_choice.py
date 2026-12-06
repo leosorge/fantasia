@@ -431,19 +431,28 @@ def summarize_3d(body):
     return excerpt + "…"
 
 
-def render_3d(settings, body, source):
+def render_3d(settings, body, source, title=""):
     template = (HERE / "assets" / "satellite.html").read_text(encoding="utf-8")
-    slots = {"SETTINGS": settings, "TEXT": escape(summarize_3d(body)), "SOURCE": source}
-    return re.sub(r"__FANTASIA_53_(SETTINGS|TEXT|SOURCE)__", lambda match: slots[match[1]], template)
+    heading = f'<h1 class="scene-title">{escape(title)}</h1>' if title else ""
+    slots = {"SETTINGS": settings, "TEXT": escape(summarize_3d(body)), "SOURCE": source,
+             "TITLE": escape(title or "3D"), "HEADING": heading}
+    return re.sub(r"__FANTASIA_53_(SETTINGS|TEXT|SOURCE|TITLE|HEADING)__", lambda match: slots[match[1]], template)
 
 
-def update_legacy_3d(card):
-    if "fantasia-3d-height" not in card:
+def update_legacy_3d(card, title=""):
+    if 'class="scene-title"' in card or (not title and "fantasia-3d-height" not in card):
         return card
-    description = re.search(r'<div class="description"><p>(.*?)</p>(.*?)</div>', card, re.S)
+    description = re.search(r'<div class="description"[^>]*><p>(.*?)</p>(.*?)</div>', card, re.S)
     settings = re.search(r'<script id="settings" type="application/json">(.*?)</script>', card, re.S)
     if description and settings:
-        return render_3d(settings[1], unescape(description[1]), description[2])
+        link = re.search(r'<a\s+href="([^"]+)"[^>]*>Materiale originale</a>', card)
+        if link:
+            source = source_link({"source": safe_url(unescape(link[1]))})
+        else:
+            source = ""
+        updated = render_3d(settings[1], unescape(description[1]), source, title)
+        language = re.search(r'<html\s+lang="(en|ja|zh)">', card)
+        return updated.replace('<html lang="it">', f'<html lang="{language[1]}">', 1) if language else updated
     return card
 
 
@@ -674,7 +683,7 @@ def run_expert(payload, *, preview=False):
         settings = js_data({"scene": SCENES[code], "description": payload.get("scene_description", ""),
                             "color": "#24b8ad", "speed": 1})
         body = "\n\n".join(part for part in (payload.get("scene_details"), payload["body"]) if part)
-        card = render_3d(settings, body, source)
+        card = render_3d(settings, body, source, payload["title"])
     elif code == "4":
         card = render_kippu(payload["title"], payload["questions"], payload["source"], payload.get("game_topic"))
     elif code == "2":

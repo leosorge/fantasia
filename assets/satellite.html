@@ -3,11 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>3D — Formato</title>
+<title>__FANTASIA_53_TITLE__</title>
 <style>
 :root{color-scheme:dark;font:16px system-ui;color:#ebf4fd;background:#081423}
 *{box-sizing:border-box}body,p{margin:0}
-.preview{display:grid;grid-template-rows:minmax(0,2fr) minmax(0,3fr) auto auto;width:100%;max-width:480px;aspect-ratio:4/5;margin:auto;overflow:hidden}
+.preview{display:grid;grid-template-rows:auto minmax(0,2fr) minmax(0,3fr) auto auto;width:100%;max-width:480px;aspect-ratio:4/5;margin:auto;overflow:hidden}
+.preview:not(:has(.scene-title)){grid-template-rows:minmax(0,2fr) minmax(0,3fr) auto auto}
+.scene-title{font:700 26.67px/1.12 system-ui;margin:0;padding:16px 46px 8px 16px;overflow-wrap:anywhere}
+@media(max-width:380px){.scene-title{font-size:21px}}
 .description{min-height:0;overflow:auto;padding:10px 16px;line-height:1.43;font-size:clamp(13px,4vw,17px);white-space:pre-wrap;overflow-wrap:anywhere;overscroll-behavior:contain;scrollbar-gutter:stable}
 .preview footer{padding:4px 16px 9px;font-size:13px}.preview footer a{color:#adffe5}
 .canvas-wrap{display:grid;place-items:center;min-height:0;overflow:hidden;background:#081423}
@@ -20,6 +23,7 @@ button:hover{background:#243d4d}
 <main>
   
   <section class="preview" aria-label="Anteprima 3D">
+    __FANTASIA_53_HEADING__
     <div class="description" tabindex="0" aria-label="Riassunto della notizia"><p>__FANTASIA_53_TEXT__</p></div>
     <div class="canvas-wrap"><canvas id="view" width="1080" height="760" aria-label="Scena tridimensionale ruotabile"></canvas></div>
     <div class="controls">

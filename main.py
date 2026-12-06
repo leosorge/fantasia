@@ -38,7 +38,7 @@ def prepare(drive, root):
     for card in state["slots"]:
         code = card["format_code"]
         if code.startswith("5."):
-            card["html"] = update_legacy_3d(card["html"])
+            card["html"] = update_legacy_3d(card["html"], card["title"])
         has_video_metadata = VIDEO_METADATA.search(unescape(card["html"])) or any(
             VIDEO_METADATA.search(point) for point in (card.get("qwatdoku") or {}).get("points", [])
         )
