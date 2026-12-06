@@ -20,6 +20,15 @@ class PrismAndTooltipTests(unittest.TestCase):
         self.assertIn(f"<title>{title}</title>", card["html"])
         self.assertLessEqual(len(excerpt(card["html"])), 150)
 
+    def test_short_and_full_quotes_use_the_same_font(self):
+        for text in ("Citazione breve.", " ".join(["Dati & misure"] * 20)):
+            payload = choose_and_adapt(f"Titolo: Il titolo resta intero\n\n«{text}»", "prova", "6.2")
+            rendered = run_expert(payload)["html"]
+            self.assertIn('id="prism-fixed-type"', rendered)
+            self.assertIn(".quote.prism blockquote{font:800 22px/1.04 Arial,sans-serif", rendered)
+            self.assertLessEqual(len(excerpt(rendered)), 150)
+            self.assertEqual(refresh_prism_excerpt(rendered), rendered)
+
     def test_existing_prism_is_shortened_without_treating_html_entities_as_length(self):
         content = "&amp;" * 152
         old = f'<title>Non toccare</title><main class="quote prism"><blockquote>{content}</blockquote></main>'

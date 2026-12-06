@@ -664,13 +664,26 @@ def fit_comics_layout(html):
 
 
 PRISM_TEXT_LIMIT = 150
+PRISM_FONT_CSS = """<style id="prism-fixed-type">
+.quote.prism .body{position:absolute;inset:34px 6% 37px;max-height:none;min-height:0;
+ padding:0;margin:0;display:grid;align-content:center;overflow:auto}
+.quote.prism blockquote{font:800 22px/1.04 Arial,sans-serif;letter-spacing:-.045em;
+ margin:0;white-space:normal;overflow-wrap:anywhere}
+</style>"""
 
 
 def refresh_prism_excerpt(html):
-    """Update an already rendered Prism excerpt without changing its title."""
+    """Keep title intact, show at most 150 characters in one fixed type size."""
     pattern = r'(<main class="quote prism">.*?<blockquote>)([^<]*)(</blockquote>)'
-    return re.sub(pattern, lambda match: match[1] + escape(clip(unescape(match[2]), PRISM_TEXT_LIMIT)) + match[3],
-                  html, count=1, flags=re.S)
+
+    def shorten(match):
+        fragment = " ".join(unescape(match[2]).split())
+        return match[1] + escape(clip(fragment, PRISM_TEXT_LIMIT)) + match[3]
+
+    updated, count = re.subn(pattern, shorten, html, count=1, flags=re.S)
+    if count and 'id="prism-fixed-type"' not in updated:
+        updated = updated.replace("</head>", PRISM_FONT_CSS + "</head>", 1)
+    return updated
 
 
 def run_expert(payload, *, preview=False):
@@ -776,6 +789,8 @@ def run_expert(payload, *, preview=False):
             quote_css = (HERE / "assets" / "quote-styles.css").read_text(encoding="utf-8")
             card = document(payload["title"], f'<main class="quote {style}"><div class="body">'
                             f'<blockquote>{text}</blockquote></div>{source}</main>', extra_css=quote_css)
+            if style == "prism":
+                card = refresh_prism_excerpt(card)
         else:
             panels = '<div class="comic-panels" aria-hidden="true"><span></span><span></span><span></span></div>' if comics else ""
             card = document(payload["title"], f'<main class="{"comics" if comics else "news"}"><h1>{title}</h1>{panels}'
