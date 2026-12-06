@@ -116,7 +116,7 @@ textarea[data-key="TESTO"]{min-height:9rem}textarea[data-key="QUIZ"],textarea[da
 </template>
 <script>
 "use strict";
-const sections = ["TITOLO","FONTE","CATEGORIE","SOMMARIO","TESTO","CAROUSEL","QUIZ","GIOCO","3D","FRASE-SINTESI","QWATDOKU"];
+const sections = ["TITOLO","TITOLO-BREVE","FONTE","CATEGORIE","SOMMARIO","TESTO","CAROUSEL","QUIZ","GIOCO","3D","FRASE-SINTESI","QWATDOKU"];
 const cards = document.querySelector("#cards");
 const source = document.querySelector("#source");
 const request = document.querySelector("#request");
@@ -194,9 +194,10 @@ const makeVariant = name => {
   const editorKeys = sections.flatMap(key => key === "3D" ? ["Scena","Soggetto","Didascalia"] : [key]);
   for (const key of editorKeys) {
     const label = document.createElement("label");
-    label.textContent = key;
+    label.textContent = key === "TITOLO-BREVE" ? "Titolo breve Game-PIP (max 35 caratteri)" : key;
     const field = document.createElement("textarea");
     field.dataset.key = key;
+    if (key === "TITOLO-BREVE") field.maxLength = 35;
     label.append(field);
     node.querySelector(".fields").append(label);
     fields[key] = field;
@@ -484,6 +485,7 @@ function loadQuickEdit(card) {
   quick.hidden = !quickOriginal;
   if (!quickOriginal) return;
   quickTitle.value = card.title;
+  quickTitle.maxLength = card.format_code === "4" ? 35 : 72;
   quickTextGroup.hidden = card.format_code !== "1" || typeof card.published_news_text !== "string";
   quickText.value = quickTextGroup.hidden ? "" : card.published_news_text;
   quickHelp.textContent = quickTextGroup.hidden
@@ -544,10 +546,10 @@ document.querySelector("#file").addEventListener("change", async event => {
         return;
       }
     }
-    const parts = raw.split(/^(TITOLO|FONTE|URL|CATEGORIE|SOMMARIO|TESTO|CAROUSEL|QUIZ|GIOCO|3D|FRASE[- ]SINTESI|MANIFEST-CAROUSEL|QWATDOKU)[ \t]*$/gmi);
+    const parts = raw.split(/^(TITOLO|TITOLO[- ]BREVE|FONTE|URL|CATEGORIE|SOMMARIO|TESTO|CAROUSEL|QUIZ|GIOCO|3D|FRASE[- ]SINTESI|MANIFEST-CAROUSEL|QWATDOKU)[ \t]*$/gmi);
     const values = {};
     for (let i=1; i<parts.length; i+=2) {
-      const key = parts[i].toUpperCase().replace("FRASE SINTESI","FRASE-SINTESI");
+      const key = parts[i].toUpperCase().replace("FRASE SINTESI","FRASE-SINTESI").replace("TITOLO BREVE","TITOLO-BREVE");
       values[key] = parts[i+1].trim();
     }
     if (!values.TITOLO || !(values.TESTO || values.SOMMARIO)) {

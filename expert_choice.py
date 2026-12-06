@@ -59,11 +59,11 @@ def safe_url(value):
 def parse_source(text):
     text = text.strip()
     if re.match(r"TITOLO[ \t]*\r?\n", text, re.I):
-        parts = re.split(r"(?mi)^(TITOLO|SOMMARIO|TESTO|QUIZ|FRASE[- ]SINTESI|FONTE|URL|FORMATO|CAROUSEL|GIOCO|3D|CATEGORIE|MANIFEST-CAROUSEL|QWATDOKU)[ \t]*\r?$", text)
+        parts = re.split(r"(?mi)^(TITOLO|TITOLO[- ]BREVE|SOMMARIO|TESTO|QUIZ|FRASE[- ]SINTESI|FONTE|URL|FORMATO|CAROUSEL|GIOCO|3D|CATEGORIE|MANIFEST-CAROUSEL|QWATDOKU)[ \t]*\r?$", text)
         sections = {parts[i].lower(): parts[i + 1].strip() for i in range(1, len(parts), 2)}
         body = sections.get("testo") or sections.get("sommario")
         if body and sections.get("titolo"):
-            fields = {"titolo": sections["titolo"], "sommario": sections.get("sommario", ""), "formato": sections.get("formato", ""),
+            fields = {"titolo": sections["titolo"], "titolo-breve": sections.get("titolo-breve") or sections.get("titolo breve", ""), "sommario": sections.get("sommario", ""), "formato": sections.get("formato", ""),
                       "categorie": sections.get("categorie", ""),
                       "sintesi": sections.get("frase-sintesi") or sections.get("frase sintesi", "")}
             if sections.keys() & {"carousel", "gioco", "3d", "manifest-carousel", "qwatdoku"}:
@@ -73,9 +73,9 @@ def parse_source(text):
             return fields, body
     fields, lines = {}, []
     for line in text.strip().splitlines():
-        match = re.match(r"^(titolo|title|fonte|url|formato|carousel|categorie)\s*:\s*(.*)$", line, re.I)
+        match = re.match(r"^(titolo|titolo[- ]breve|title|fonte|url|formato|carousel|categorie)\s*:\s*(.*)$", line, re.I)
         if match and not lines:
-            fields[match[1].lower()] = match[2].strip()
+            fields[match[1].lower().replace(" ", "-")] = match[2].strip()
         else:
             lines.append(line)
     body = "\n".join(lines).strip()
@@ -232,11 +232,38 @@ def section_questions(section, game=False):
     return questions
 
 
-def choose_and_adapt(raw_text, source_name, forced_choice=None):
+PIP_TOPICS = (
+    (r"\bgroq\b.*\b(?:quanti|quantum)", "Groq e gli errori quantistici"),
+    (r"\b(?:cpu|gpu|npu|tpu|unità di elaborazione)\b", "CPU, GPU e altri processori"),
+    (r"\b(?:azioni quantistiche|titoli quantistici)\b", "Le azioni del settore quantistico"),
+    (r"\b(?:fotonic[oaie]|fotonica)\b.*\b(?:chip|processore|inferenza)\b|\b(?:chip|processore|inferenza)\b.*\bfotonic", "Chip fotonici"),
+    (r"\b(?:crittografia post-quantum|post-quantum cryptography|pqc)\b", "Crittografia post-quantum"),
+    (r"\b(?:qubit|qubits)\b", "Come funzionano i qubit"),
+    (r"\b(?:ioni intrappolati|trapped ions?)\b", "Calcolo con ioni intrappolati"),
+)
+
+
+def short_pip_topic(title, explicit=None):
+    """Use a complete headline or a named editorial topic; never cut a title."""
+    if explicit:
+        proposed = " ".join(explicit.split())
+        return proposed if len(proposed) <= 35 and not proposed.endswith(("…", "...")) and not VIDEO_METADATA.search(proposed) else ""
+    normalized = " ".join(title.split())
+    if not normalized:
+        return ""
+    if (len(normalized) <= 35 and not normalized.endswith(("…", "..."))
+            and not VIDEO_METADATA.search(normalized)
+            and not re.search(r"\bin\s+\d+\s+(?:minuti?|secondi?|ore)\b", normalized, re.I)):
+        return normalized
+    return next((label for pattern, label in PIP_TOPICS if re.search(pattern, normalized, re.I)), "")
+
+
+def choose_and_adapt(raw_text, source_name, forced_choice=None, *, game_topic_override=None):
     fields, body = parse_source(raw_text)
     plain = " ".join(body.split())
     title = fields.get("titolo") or fields.get("title") or re.split(r"(?<=[.!?])\s+", plain)[0]
-    title = clip(title, 72)
+    title = " ".join(title.split())
+    game_topic = short_pip_topic(title, game_topic_override or fields.get("titolo-breve"))
     declared_source = fields.get("fonte", fields.get("url", ""))
     source = safe_url(declared_source)
     if declared_source and not source:
@@ -302,7 +329,7 @@ def choose_and_adapt(raw_text, source_name, forced_choice=None):
             eligible.append("2")
         if carousel_ok:
             eligible.append("3")
-        if len(trail) == 3:
+        if len(trail) == 3 and game_topic:
             eligible.append("4")
         if scene_details:
             eligible.append(scene_code)
@@ -310,6 +337,8 @@ def choose_and_adapt(raw_text, source_name, forced_choice=None):
             eligible.append("6")
         if code == "5" and scene_details:
             code = scene_code
+        if code == "4" and not game_topic:
+            raise ValueError("Game-PIP: inserisci un TITOLO-BREVE completo, massimo 35 caratteri")
         if code and code not in eligible and not (
             (scene_details and code in SCENES and (code != "5.4" or scene_code == "5.4"))
             or (synthesis and code in QUOTES)
@@ -324,7 +353,7 @@ def choose_and_adapt(raw_text, source_name, forced_choice=None):
             code = "5"
         elif re.search(r"\b(citazione|fumetto|quote)\b", hint) or editorial.startswith(("«", "“", '"')):
             code = "6"
-        elif len(trail) == 3 and re.search(r"\b(gioco|sfida|missione|game)\b", hint):
+        elif len(trail) == 3 and game_topic and re.search(r"\b(gioco|sfida|missione|game)\b", hint):
             code = "4"
         elif questions and re.search(r"\b(quiz|esercizio|test)\b", hint):
             code = "2"
@@ -332,7 +361,7 @@ def choose_and_adapt(raw_text, source_name, forced_choice=None):
             eligible = ["1", "7"] if qwatdoku else ["1"]
             if questions:
                 eligible.append("2")
-            if len(trail) == 3:
+            if len(trail) == 3 and game_topic:
                 eligible.append("4")
             if editorial and re.search(r"\b(?:chip|processori?|qubits?|fotonic\w*|quantistic\w*|quantum)\b", hint):
                 eligible.append("5")
@@ -350,13 +379,16 @@ def choose_and_adapt(raw_text, source_name, forced_choice=None):
         raise ValueError("Qwatdoku: servono otto svolte distinte")
     if code == "2" and not questions:
         raise ValueError("quiz: servono frasi abbastanza lunghe e termini distinti")
+    if code == "4" and not game_topic:
+        raise ValueError("Game-PIP: inserisci un TITOLO-BREVE completo, massimo 35 caratteri")
     if code == "4" and len(trail) != 3:
         raise ValueError("Game-PIP: servono tre frasi brevi con un numero o una percentuale ciascuna")
     theme = fields.get("carousel", "narrativo").casefold()
     themes = {"narrativo":"narrative", "a sezioni":"sectional", "verbatim":"verbatim"}
     if code == "3" and theme not in themes:
         raise ValueError("Carousel: usa Narrativo, A sezioni o Verbatim")
-    return {"format_code": code, "format_label": LABELS[code], "title": title,
+    return {"format_code": code, "format_label": LABELS[code], "title": game_topic if code == "4" else title,
+            "game_topic": game_topic if code == "4" else "",
             "source_name": source_name, "source": source, "plain": plain,
             "qwatdoku": qwatdoku, "summary": fields.get("sommario", ""), "synthesis": synthesis,
             "blocks": blocks, "body": body, "questions": trail if code == "4" else questions,
@@ -542,7 +574,9 @@ def render_carousel_manifest(manifest, source, preview, *, automatic=False):
 
 
 def render_kippu(title, questions, source="", topic=None):
-    compact = clip(" ".join((topic or title).split()).rstrip("?!…"), 35)
+    compact = short_pip_topic(title, topic)
+    if not compact:
+        raise ValueError("Game-PIP: serve un titolo completo di massimo 35 caratteri")
     template = (HERE / "assets" / "kippu-world.html").read_text(encoding="utf-8")
     fields = {"TITLE": escape(compact), "TOPIC": escape(compact),
               "SOURCE": source_link({"source": source}), "DATA": js_data(questions)}
@@ -552,7 +586,7 @@ def render_kippu(title, questions, source="", topic=None):
 def refresh_kippu_card(card):
     """Update an existing Pip card from its public game data, without rereading Drive."""
     html = card["html"]
-    if 'data-pip-layout="2"' in html:
+    if 'data-pip-layout="3"' in html:
         return html
     data = re.search(r'<script id="kippu-data" type="application/json">(.*?)</script>', html, re.S)
     if not data:
@@ -571,9 +605,53 @@ def refresh_kippu_card(card):
             return html
     link = re.search(r'<a\s+href="([^"]+)"[^>]*>Materiale originale</a>', html)
     source = safe_url(unescape(link[1])) if link else ""
-    revived = render_kippu(card["title"], questions, source)
+    topic = short_pip_topic(card["title"]) or "La sfida di Pip"
+    revived = render_kippu(topic, questions, source)
     language = card.get("output_language", "it")
     return revived.replace('<html lang="it">', f'<html lang="{language}">', 1) if language in {"en", "ja", "zh"} else revived
+
+
+def fit_comics_layout(html):
+    """Fit the headline inside the white interior of the embedded 4:5 image."""
+    if 'class="comics illustrated"' not in html or 'id="comic-bubble-fit"' in html:
+        return html
+    style = """<style id="comic-bubble-fit">
+.comics.illustrated .body{position:absolute;inset:41.5% 15% 40.5%;display:grid;
+ place-items:center;margin:0;padding:2px;max-height:none;overflow:hidden}
+.comics.illustrated blockquote{width:100%;margin:0;padding:0;max-height:none;transform:none;
+ line-height:1.04;overflow:visible;overflow-wrap:anywhere;white-space:normal;
+ -webkit-text-stroke:.35px #161313}
+.comics.illustrated footer{position:absolute;bottom:7%;left:10%;right:10%;margin:0}
+</style>"""
+    script = """<script>
+(() => {
+  const box=document.querySelector('.comics.illustrated .body');
+  const title=box?.querySelector('blockquote');
+  if(!title)return;
+  const text=document.createRange();
+  text.selectNodeContents(title);
+  function fit(){
+    const area=box.getBoundingClientRect();
+    if(!area.width||!area.height)return;
+    const min=5;
+    let low=min,high=Math.max(low,Math.min(46,Math.floor(area.width*.14))),best=low;
+    while(low<=high){
+      const size=(low+high)>>1;
+      title.style.fontSize=size+'px';
+      const lines=[...text.getClientRects()];
+      const ok=lines.length&&lines.every(line=>line.left>=area.left+2&&line.right<=area.right-2&&
+        line.top>=area.top+2&&line.bottom<=area.bottom-2);
+      if(ok){best=size;low=size+1;}else high=size-1;
+    }
+    title.style.fontSize=best+'px';
+  }
+  fit();
+  if(typeof ResizeObserver==='function')new ResizeObserver(fit).observe(box);
+  else window.addEventListener('resize',fit);
+  document.fonts?.ready.then(fit);
+})();
+</script>"""
+    return html.replace("</head>", style + "</head>", 1).replace("</body>", script + "</body>", 1)
 
 
 def run_expert(payload, *, preview=False):
@@ -670,6 +748,7 @@ def run_expert(payload, *, preview=False):
             card = document(payload["title"], '<main class="comics illustrated">'
                             f'<div class="body"><blockquote>{text}</blockquote></div>{source}</main>',
                             extra_css=f'.illustrated{{background-image:url(data:image/jpeg;base64,{image})}}')
+            card = fit_comics_layout(card)
         elif style and not comics:
             quote_css = (HERE / "assets" / "quote-styles.css").read_text(encoding="utf-8")
             card = document(payload["title"], f'<main class="quote {style}"><div class="body">'

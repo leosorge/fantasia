@@ -95,3 +95,7 @@ La sezione contiene Titolo, le otto svolte numerate (1: … fino a 8: …), Deci
 Per scegliere le svolte, ricostruire il percorso dal tema e dal soggetto al metodo, al risultato e al suo limite. Tenere solo elementi distinti che incidono sulla lettura del titolo, nell’ordine in cui aiutano a interpretarlo. Attribuire al testo ogni risultato riferito e segnalare la verifica che manca. La svolta decisiva è quella che, da sola, spiega il verdetto.
 Il produttore automatico estrae otto passaggi distinti in ordine di apparizione quando sono disponibili, escludendo URL, minutaggi e metadati generici. Se i passaggi sono più di otto, li campiona lungo tutto il testo. In una bozza automatica, Decisivo: - e Verdetto: Da verificare. Se mancano otto passaggi adatti, la sezione è omessa. Le schede editoriali possono comunque pubblicare gli altri formati.
 La griglia 3×3 mostra otto celle quadrate con angoli arrotondati e una casella libera. Il lettore ricompone le svolte, seleziona la prova decisiva e valuta il titolo.
+
+Per Game-PIP, un TITOLO lungo può avere la sezione facoltativa TITOLO-BREVE
+(seguita, su una nuova riga, da un titolo completo di massimo 35 caratteri).
+Un titolo troppo lungo senza una riformulazione disponibile non viene mozzato.

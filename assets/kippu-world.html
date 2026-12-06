@@ -9,7 +9,7 @@ main{padding:10px 12px}.article-title{position:static;padding:0;font-size:clamp(
 .controls{margin-top:8px;gap:4px}.controls button{padding:7px;font-size:13px}
 
 main>p:not(.subtitle){font-size:13px;margin:6px 0}footer a{color:#eaffb8}
-.article-title,.subtitle{font:700 clamp(12px,4vw,25px)/1.2 system-ui,sans-serif;text-align:center;paint-order:stroke fill;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.article-title,.subtitle{font:700 clamp(12px,4vw,25px)/1.2 system-ui,sans-serif;text-align:center;paint-order:stroke fill;white-space:nowrap;overflow:hidden}
 .question-screen{width:100%;margin:0 0 7px;padding:8px 10px;border:1px solid #c9ef9c;border-radius:8px;background:#233c34;color:#fff8db;text-align:center}
 .question-screen[hidden]{display:none}
 #current-question{margin:0;font-weight:750;font-size:clamp(14px,3.8vw,22px);line-height:1.2;overflow-wrap:anywhere}
@@ -19,7 +19,7 @@ main>p:not(.subtitle){font-size:13px;margin:6px 0}footer a{color:#eaffb8}
 @keyframes topic-shake{25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
 @media(prefers-reduced-motion:reduce){.subtitle{animation:none}}
 </style></head>
-<body><main data-pip-layout="2">
+<body><main data-pip-layout="3">
 <h1 class="article-title">Are you Qwat enough to play?</h1><p class="subtitle">__KIPPU_TOPIC__</p>
 <progress id="distance" max="3150" value="0" aria-label="Avanzamento verso il traguardo"></progress>
 <section class="question-screen" id="question-screen" aria-label="Domanda attiva" aria-live="polite" aria-atomic="true" hidden>
@@ -396,6 +396,18 @@ ui.start.onclick=()=>{
  cancelAnimationFrame(raf);clearControls();runner=fresh();last=0;
  document.querySelector('.controls').append(musicButton);ui.overlay.hidden=true;running=true;startMusic();hud();paint();raf=requestAnimationFrame(frame);
 };
+const fitPipTitle = () => {
+ for (const title of document.querySelectorAll('.article-title,.subtitle')) {
+  title.style.fontSize='';
+  const available=title.clientWidth;
+  if (!available || title.scrollWidth<=available) continue;
+  const natural=parseFloat(getComputedStyle(title).fontSize);
+  title.style.fontSize=Math.max(5,Math.min(natural,Math.floor(natural*available/title.scrollWidth)))+'px';
+ }
+};
+if(typeof ResizeObserver==='function')new ResizeObserver(fitPipTitle).observe(document.querySelector('main'));
+else window.addEventListener('resize',fitPipTitle);
+fitPipTitle();
 runner=fresh();hud();paint();
 </script>
 </body></html>

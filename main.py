@@ -56,7 +56,8 @@ def prepare(drive, root):
         try:
             raw = drive.read(item)
             try:
-                payload = choose_and_adapt(raw, card["title"], forced_choice=code)
+                payload = choose_and_adapt(raw, card["title"], forced_choice=code,
+                                           game_topic_override=card["title"] if code == "4" and len(card["title"]) <= 35 else None)
             except ValueError:
                 if not has_video_metadata:
                     raise

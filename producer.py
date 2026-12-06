@@ -24,7 +24,7 @@ def notify(video, translator):
     description = strip_video_metadata(description)
     description = "\n".join(
         f"— {line}" if re.fullmatch(
-            r"TITOLO|FONTE|URL|SOMMARIO|TESTO|CAROUSEL|QUIZ|GIOCO|3D|FRASE[- ]SINTESI|FORMATO|CATEGORIE|QWATDOKU",
+            r"TITOLO|TITOLO[- ]BREVE|FONTE|URL|SOMMARIO|TESTO|CAROUSEL|QUIZ|GIOCO|3D|FRASE[- ]SINTESI|FORMATO|CATEGORIE|QWATDOKU",
             line.strip(), re.I,
         ) else line
         for line in description.strip().splitlines()
