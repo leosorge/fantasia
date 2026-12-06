@@ -1,8 +1,7 @@
 name: Revisione titoli con Qwen 4B
 on:
   push:
-    branches: [editorial-alert-pilot, main]
-    paths: ['.github/workflows/editorial-alert.yml']
+    branches: [editorial-alert-pilot]
   workflow_dispatch:
     inputs:
       send_now:
@@ -18,11 +17,11 @@ concurrency:
   cancel-in-progress: false
 jobs:
   review:
-    if: (github.event_name == 'workflow_dispatch' && !inputs.send_now) || (github.event_name != 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'push' && github.ref == 'refs/heads/editorial-alert-pilot') || (github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Primo invio autorizzato FANTASIA')
+    if: (github.event_name != 'schedule' && !inputs.send_now) || github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 18
     env:
-      SEND_MODE: ${{ (github.event_name == 'schedule' || inputs.send_now == true || (github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Primo invio autorizzato FANTASIA')) && 'send' || 'preview' }}
+      SEND_MODE: ${{ (github.event_name == 'schedule' || inputs.send_now == true) && 'send' || 'preview' }}
     steps:
       - name: Controlla se l'invio è configurato
         id: config
@@ -82,7 +81,6 @@ jobs:
       - name: Proponi un titolo per una News già pubblicata
         if: steps.config.outputs.ready == 'true' && env.SEND_MODE == 'send'
         env:
-          FANTASIA_FIRST_SEND: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Primo invio autorizzato FANTASIA' && 'true' || 'false' }}
           FANTASIA_EDITORIAL_ALERTS: ${{ vars.FANTASIA_EDITORIAL_ALERTS }}
           FANTASIA_ALERT_SENDER: ${{ vars.FANTASIA_ALERT_SENDER }}
           FANTASIA_ALERT_RESEND_API_KEY: ${{ secrets.FANTASIA_ALERT_RESEND_API_KEY }}
