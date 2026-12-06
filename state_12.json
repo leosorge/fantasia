@@ -211,34 +211,6 @@
       "published_on": "2026-12-06"
     },
     {
-      "format_code": "1",
-      "format_label": "News",
-      "title": "Riverlane: e se il problema non fosse il numero di qubit? | Unicorn Files EP78",
-      "html": "<!doctype html><html lang=\"it\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Riverlane: e se il problema non fosse il numero di qubit? | Unicorn Files EP78</title><style>\n:root{color-scheme:dark;font:16px system-ui;color:#eff8fc;background:#142336}\n*{box-sizing:border-box}[hidden]{display:none!important}body,h1,p,blockquote{margin:0}body{min-height:100vh}\nmain{width:100%;max-width:480px;aspect-ratio:4/5;padding:7%;display:flex;flex-direction:column;gap:12px;overflow:hidden;background:linear-gradient(145deg,#1f4751,#152237)}\nh1{font-size:26.67px;line-height:1.12;overflow-wrap:anywhere}p,blockquote{white-space:pre-wrap;overflow-wrap:anywhere}\n.body{flex:1;min-height:0;display:grid;align-content:safe center;overflow:auto;font-size:17.33px;line-height:1.45}\nfooter{font-size:14.67px}a{color:#a4ffe2}button{font:inherit;color:inherit;background:#1d3145;border:1px solid #7995ad;border-radius:8px;padding:8px;cursor:pointer;text-align:left}button:disabled{opacity:.7}\n.quiz-options{display:grid;gap:7px}.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.controls span{margin-right:auto}\n.good{background:#245943}.bad{background:#663535}.question{margin:0 0 10px}.feedback{min-height:1.4em}.game-track{display:block;width:100%;height:70px;margin:0 0 10px}\n.quiz-badge{justify-self:start;margin-top:8px;padding:4px 12px;border-radius:20px;background:#245943;color:#fff;font-weight:800}\n.comics{color:#1d1610;background:radial-gradient(#1115 18%,transparent 22%) 0 0/8px 8px,conic-gradient(from 10deg,#eb5440,#e6a730,#428da8,#eb5440);border:5px solid #221815}\n.comics h1{background:#f9e6a4;padding:10px;border:3px solid #221815;font:700 25px Impact,system-ui}\n.comics blockquote{max-height:100%;overflow:auto;background:#fff1bb;border:4px solid #221815;padding:18px;font:700 25px/1.14 Impact,\"Arial Black\",sans-serif;box-shadow:7px 7px #201710;transform:rotate(-2deg);margin:10px}.comics a{color:#1d1610;background:#fff0aa;padding:3px}\n.comic-panels{display:flex;height:22%;flex-shrink:0;gap:8px}.comic-panels span{flex:1;transform:skew(-7deg);border:4px solid #221815;background:radial-gradient(#17141377 17%,transparent 22%) 0 0/6px 6px,conic-gradient(from -20deg at 30% 70%,#ffd95e 0 40%,#d74834 0 60%,#ffd95e 0)}.comic-panels span:nth-child(2){background-color:#4495ad;filter:hue-rotate(155deg)}.comic-panels span:nth-child(3){filter:hue-rotate(-25deg)}\n@media(max-width:380px){h1{font-size:21px}.body{font-size:15px}.comics blockquote{font-size:18px}}\n.arcade{background:#141c40;padding:6%;gap:10px}.arcade h1{color:#d8fff9}.arcade canvas{width:100%;display:block;touch-action:manipulation;background:#111835}.arcade .stage{position:relative}.arcade .gate{position:absolute;inset:0;background:#121a3aea;padding:4%;overflow:auto}.arcade .gate h2{margin:0 0 6px;font-size:clamp(17px,5vw,24px)}.arcade .gate p{margin-bottom:6px}.arcade .gate button{display:block;margin:3px 0;padding:4px 10px}.arcade #jump{align-self:flex-end;background:#69ddc4;color:#142331;font-weight:800;padding:8px 18px;touch-action:manipulation}\n.qwat{padding:3%;gap:7px;background:#182c24;color:#fff5cf}.qwat h1{font-size:clamp(19px,6vw,29px)}.qwat .stage{position:relative}.qwat canvas{display:block;width:100%;image-rendering:pixelated}.qwat #hud{font-size:clamp(12px,3vw,16px)}\n.qwat #gate{position:absolute;inset:5% 7%;display:grid;align-content:center;gap:10px;background:#172a23eb;padding:12px;text-align:center}.qwat #gate h2{margin:0}.qwat button{background:#244a39;color:#fff3c8;border-color:#9bb968;text-align:center;padding:6px 10px;touch-action:manipulation}.qwat .controls{justify-content:center;gap:5px}.qwat .controls button{flex:1}.qwat #hint{font-size:clamp(11px,3vw,14px)}\n.comics.illustrated{border:0;position:relative;background-size:cover;background-position:center;padding:5%;justify-content:center}\n.illustrated blockquote{padding:0 5%;border:0;margin:0;box-shadow:none;background:none;transform:rotate(-4deg);text-align:center;font-size:clamp(21px,6.5vw,37px);line-height:.99;color:#a52e24;-webkit-text-stroke:.7px #161313;filter:drop-shadow(2px 2px #ffe18b)}\n.illustrated .body{flex:initial;max-height:36%;margin-inline:11%;padding:5%;overflow:auto;scrollbar-width:none}\n.illustrated footer{position:absolute;bottom:4%;right:5%}\n</style></head><body><main class=\"news\"><h1>Riverlane: e se il problema non fosse il numero di qubit? | Unicorn Files EP78</h1><div class=\"body\"><p>A ogni nuovo annuncio sul quantum computing, il numero di qubit finisce in prima pagina.</p></div><footer><a href=\"https://www.youtube.com/watch?v=amDql72-mUQ\" target=\"_blank\" rel=\"noopener\">Materiale originale</a></footer></main></body></html>",
-      "categories": [
-        "Chip e dispositivi"
-      ],
-      "qwatdoku": {
-        "title": "Riverlane: e se il problema non fosse il numero di qubit? | Unicorn Files EP78",
-        "points": [
-          "A ogni nuovo annuncio sul quantum computing, il numero di qubit finisce in prima pagina.",
-          "Ma se gli errori si accumulano prima che il calcolo sia terminato, quanta potenza possiamo davvero usare?",
-          "Riverlane ha raccolto 140 milioni di dollari a una valutazione di circa 1,2 miliardi, con NVIDIA, AMD Ventures e Rigetti tra gli investitori.",
-          "Sviluppa hardware e software per correggere in tempo reale gli errori dei computer quantistici.",
-          "Poi arriviamo alla domanda di business: i grandi produttori compreranno questa tecnologia da uno specialista o preferiranno svilupparla in casa?",
-          "🎧 Ascolta l’episodio completo di Scalable su Spotify.",
-          "📚 Fonti e approfondimenti su scalablepod.it.",
-          "#Riverlane #UnicornFiles #ScalablePod"
-        ],
-        "decisive": null,
-        "verdict": "Da verificare"
-      },
-      "key": "d381546f5e3d6d38651a82448b89bd5d3607b85926190dd868db30dff7492336",
-      "source_archived": true,
-      "position": 10,
-      "published_on": "2026-12-06"
-    },
-    {
       "format_code": "5.4",
       "format_label": "3D",
       "title": "Corpo del tempo: da pensiero pazzo a chip di quantità di 144 Qubit",
@@ -249,7 +221,7 @@
       "qwatdoku": null,
       "key": "e00141e02e63d650c055c6b092eea48f515e0d6bdb52841f647a808f5b546bf8",
       "source_archived": true,
-      "position": 11,
+      "position": 10,
       "published_on": "2026-12-06"
     },
     {
@@ -263,7 +235,7 @@
       "qwatdoku": null,
       "key": "99944301b873c30566a0916a086b8d02f80359c05995942fb0e80aaf868712df",
       "source_archived": true,
-      "position": 12,
+      "position": 11,
       "published_on": "2026-12-06"
     },
     {
@@ -291,7 +263,7 @@
       },
       "key": "48bc542df50bfda5015c84c75b14be217eee18120369a8e6c48951b7df2e43c6",
       "source_archived": true,
-      "position": 13,
+      "position": 12,
       "published_on": "2026-12-06"
     },
     {
@@ -305,7 +277,7 @@
       "qwatdoku": null,
       "key": "696e7119a058034d30b184ce25ea8591b78dced6daadee46e4b8f8795a963895",
       "source_archived": true,
-      "position": 14,
+      "position": 13,
       "published_on": "2026-12-06"
     },
     {
@@ -333,7 +305,7 @@
       },
       "key": "a212ca9eed286d085e5ec7cf36caa0a3c5effe5a9e91db5aae9fc01b59bb8d93",
       "source_archived": true,
-      "position": 15,
+      "position": 14,
       "published_on": "2026-12-06"
     },
     {
@@ -361,7 +333,7 @@
       },
       "key": "d9ba9c585aa477b2edb4fb2c75b04055e6d4fe171dd0532d808c427777a134a6",
       "source_archived": true,
-      "position": 16,
+      "position": 15,
       "published_on": "2026-12-06"
     },
     {
@@ -376,7 +348,7 @@
       "qwatdoku": null,
       "key": "41c7a2073e1c5f1a1922d308a0439a71ae92cb715447ad3b4221634aa2baa37a",
       "source_archived": true,
-      "position": 17,
+      "position": 16,
       "published_on": "2026-12-05"
     },
     {
@@ -390,7 +362,7 @@
       "qwatdoku": null,
       "key": "008d29c6b897336aa2d66ed8bea172417506ad23f597a324ed5da9232e76033f",
       "source_archived": true,
-      "position": 18,
+      "position": 17,
       "published_on": "2026-12-05"
     },
     {
@@ -418,7 +390,7 @@
       },
       "key": "a97424e637fb136fe976d72cd93ebbe1c35f8717eab8066bda26c058eef4e0e8",
       "source_archived": true,
-      "position": 19,
+      "position": 18,
       "published_on": "2026-12-05"
     },
     {
@@ -433,7 +405,7 @@
       "qwatdoku": null,
       "key": "e96af2d297751fe8b4d4238dd7ca16141dbd9d1cb02e8d0340701bffcd1c5e77",
       "source_archived": true,
-      "position": 20,
+      "position": 19,
       "published_on": "2026-12-05"
     },
     {
@@ -447,7 +419,7 @@
       "qwatdoku": null,
       "key": "2c922671c1e938fc538b4b589015fc63961bc594d1488686f2e66956e580c7e1",
       "source_archived": true,
-      "position": 21,
+      "position": 20,
       "published_on": "2026-12-05"
     },
     {
@@ -461,7 +433,7 @@
       "qwatdoku": null,
       "key": "ef7b4c742a5da407cdb75772c6191ffc465713dac13ccf184594b8d4d432799c",
       "source_archived": true,
-      "position": 22,
+      "position": 21,
       "published_on": "2026-12-05"
     },
     {
@@ -489,7 +461,7 @@
       },
       "key": "05e1534bf47a99e3a8fc804c0c9a860adaef575211e53d19210b2de0c6869333",
       "source_archived": true,
-      "position": 23,
+      "position": 22,
       "published_on": "2026-12-04"
     },
     {
@@ -517,7 +489,7 @@
       },
       "key": "46b632c4b4532e54f2903707e807952836f38021e6d0ba5eeea20c903f2c4e42",
       "source_archived": true,
-      "position": 24,
+      "position": 23,
       "published_on": "2026-12-04"
     }
   ],
