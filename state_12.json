@@ -297,34 +297,6 @@
       "published_on": "2026-12-04"
     },
     {
-      "format_code": "6.3",
-      "format_label": "Beatles · Son of Flowers",
-      "title": "Top Noticias Scienza e Tecnologia Novembre 2026",
-      "html": "<!doctype html><html lang=\"it\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Top Noticias Scienza e Tecnologia Novembre 2026</title><style>\n:root{color-scheme:dark;font:16px system-ui;color:#eff8fc;background:#142336}\n*{box-sizing:border-box}[hidden]{display:none!important}body,h1,p,blockquote{margin:0}body{min-height:100vh}\nmain{width:100%;max-width:480px;aspect-ratio:4/5;padding:7%;display:flex;flex-direction:column;gap:12px;overflow:hidden;background:linear-gradient(145deg,#1f4751,#152237)}\nh1{font-size:26.67px;line-height:1.12;overflow-wrap:anywhere}p,blockquote{white-space:pre-wrap;overflow-wrap:anywhere}\n.body{flex:1;min-height:0;display:grid;align-content:safe center;overflow:auto;font-size:17.33px;line-height:1.45}\nfooter{font-size:14.67px}a{color:#a4ffe2}button{font:inherit;color:inherit;background:#1d3145;border:1px solid #7995ad;border-radius:8px;padding:8px;cursor:pointer;text-align:left}button:disabled{opacity:.7}\n.quiz-options{display:grid;gap:7px}.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.controls span{margin-right:auto}\n.good{background:#245943}.bad{background:#663535}.question{margin:0 0 10px}.feedback{min-height:1.4em}.game-track{display:block;width:100%;height:70px;margin:0 0 10px}\n.quiz-badge{justify-self:start;margin-top:8px;padding:4px 12px;border-radius:20px;background:#245943;color:#fff;font-weight:800}\n.comics{color:#1d1610;background:radial-gradient(#1115 18%,transparent 22%) 0 0/8px 8px,conic-gradient(from 10deg,#eb5440,#e6a730,#428da8,#eb5440);border:5px solid #221815}\n.comics h1{background:#f9e6a4;padding:10px;border:3px solid #221815;font:700 25px Impact,system-ui}\n.comics blockquote{max-height:100%;overflow:auto;background:#fff1bb;border:4px solid #221815;padding:18px;font:700 25px/1.14 Impact,\"Arial Black\",sans-serif;box-shadow:7px 7px #201710;transform:rotate(-2deg);margin:10px}.comics a{color:#1d1610;background:#fff0aa;padding:3px}\n.comic-panels{display:flex;height:22%;flex-shrink:0;gap:8px}.comic-panels span{flex:1;transform:skew(-7deg);border:4px solid #221815;background:radial-gradient(#17141377 17%,transparent 22%) 0 0/6px 6px,conic-gradient(from -20deg at 30% 70%,#ffd95e 0 40%,#d74834 0 60%,#ffd95e 0)}.comic-panels span:nth-child(2){background-color:#4495ad;filter:hue-rotate(155deg)}.comic-panels span:nth-child(3){filter:hue-rotate(-25deg)}\n@media(max-width:380px){h1{font-size:21px}.body{font-size:15px}.comics blockquote{font-size:18px}}\n.arcade{background:#141c40;padding:6%;gap:10px}.arcade h1{color:#d8fff9}.arcade canvas{width:100%;display:block;touch-action:manipulation;background:#111835}.arcade .stage{position:relative}.arcade .gate{position:absolute;inset:0;background:#121a3aea;padding:4%;overflow:auto}.arcade .gate h2{margin:0 0 6px;font-size:clamp(17px,5vw,24px)}.arcade .gate p{margin-bottom:6px}.arcade .gate button{display:block;margin:3px 0;padding:4px 10px}.arcade #jump{align-self:flex-end;background:#69ddc4;color:#142331;font-weight:800;padding:8px 18px;touch-action:manipulation}\n.qwat{padding:3%;gap:7px;background:#182c24;color:#fff5cf}.qwat h1{font-size:clamp(19px,6vw,29px)}.qwat .stage{position:relative}.qwat canvas{display:block;width:100%;image-rendering:pixelated}.qwat #hud{font-size:clamp(12px,3vw,16px)}\n.qwat #gate{position:absolute;inset:5% 7%;display:grid;align-content:center;gap:10px;background:#172a23eb;padding:12px;text-align:center}.qwat #gate h2{margin:0}.qwat button{background:#244a39;color:#fff3c8;border-color:#9bb968;text-align:center;padding:6px 10px;touch-action:manipulation}.qwat .controls{justify-content:center;gap:5px}.qwat .controls button{flex:1}.qwat #hint{font-size:clamp(11px,3vw,14px)}\n.comics.illustrated{border:0;position:relative;background-size:cover;background-position:center;padding:5%;justify-content:center}\n.illustrated blockquote{padding:0 5%;border:0;margin:0;box-shadow:none;background:none;transform:rotate(-4deg);text-align:center;font-size:clamp(21px,6.5vw,37px);line-height:.99;color:#a52e24;-webkit-text-stroke:.7px #161313;filter:drop-shadow(2px 2px #ffe18b)}\n.illustrated .body{flex:initial;max-height:36%;margin-inline:11%;padding:5%;overflow:auto;scrollbar-width:none}\n.illustrated footer{position:absolute;bottom:4%;right:5%}\n.quote{position:relative;isolation:isolate;justify-content:center}.quote .body{flex:initial;max-height:77%;padding:1%;scrollbar-width:none}.quote blockquote{font:800 clamp(24px,8vw,43px)/1.1 Arial,sans-serif}.quote footer{position:absolute;bottom:5%;right:6%}.quote a{color:inherit}\n.prism{background:repeating-linear-gradient(90deg,#06091d65 0%,#ffffff38 .38%,transparent .85%,#1213357a 2.4%),radial-gradient(ellipse at 12% 79%,#33c9f2,transparent 40%),radial-gradient(ellipse at 97% 5%,#ffae71,transparent 47%),linear-gradient(135deg,#161744,#211144 51%,#392365);color:#fff6e7}.prism::before{content:\"\";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,#090818d9 0%,#09081840 55%,transparent 75%)}.prism blockquote{font-family:Arial,sans-serif;letter-spacing:-.045em}\n.beatles{color:#ffe6a2;background:#401868}.beatles::before,.beatles::after{content:\"\";position:absolute;width:130%;aspect-ratio:1;z-index:-1;border-radius:50%;background:repeating-conic-gradient(from 10deg,#f1af18 0deg 15deg,#ee5939 15deg 26deg,#f9dea1 26deg 36deg,#442067 36deg 48deg);transform:rotate(-12deg) scaleY(.61)}.beatles::before{left:-24%;top:-33%}.beatles::after{right:-37%;bottom:-38%}.beatles blockquote{font:900 clamp(14px,8cqw,42px)/1.03 Georgia,serif;letter-spacing:-.045em;transform:rotate(-3deg);background:#401868;border-radius:28% 14% 27% 18%;padding:6%}\n</style></head><body><main class=\"quote beatles\"><div class=\"body\"><blockquote>Top Noticias Scienza e Tecnologia Novembre 2026</blockquote></div><footer><a href=\"https://www.youtube.com/watch?v=LgEdAD0XFtY\" target=\"_blank\" rel=\"noopener\">Materiale originale</a></footer></main></body></html>",
-      "categories": [
-        "Quantum computer lanciati o annunciati"
-      ],
-      "qwatdoku": {
-        "title": "Top Noticias Scienza e Tecnologia Novembre 2026",
-        "points": [
-          "================================================================================",
-          "La nuova scoperta della chimica intellettuale indica il cammino verso la \"scienza straniera\" di TechCrunch",
-          "Tencent della Cina fa il breakthrough della scoperta della droga AI con Nature Paper - Industry Events",
-          "Lo studio della Nanotecnologia della Natura raggiunge la Nanofabricazione Fotonica 3D Super-Resoluzione di profondità Robusta - CASRAI",
-          "Gli scienziati di Princeton costruiscono un computer con cellule del cervello viventi che potrebbero trasformare l’AI in ScienceDaily",
-          "Perché i nervi danneggiati lottano per la guarigione possono scendere a una singola proteina",
-          "REFERENCIAS BIBLIOGRÁFICAS ADICIONALES DEL INFORME DE INVESTIGACIÓN",
-          "Gli scienziati scoprono un popolare muso magico non è quello che pensavamo che fosse - SciTechDaily"
-        ],
-        "decisive": null,
-        "verdict": "Da verificare"
-      },
-      "key": "e466a181c3563630d02f80833b8ad6d0f7034a85820a170855b76e708463df84",
-      "source_archived": true,
-      "position": 16,
-      "published_on": "2026-12-04"
-    },
-    {
       "format_code": "1",
       "format_label": "News",
       "title": "I quattro postulati della meccanica quantistica",
@@ -349,7 +321,7 @@
       },
       "key": "b1725eed6b60a8b9d301d91d4cb2bd74d538e38f83c32b1455d1f89c04470ba2",
       "source_archived": true,
-      "position": 17,
+      "position": 16,
       "published_on": "2026-12-04"
     },
     {
@@ -363,7 +335,7 @@
       "qwatdoku": null,
       "key": "c29474b06d01d3ccfd50176c4c98f273b5e42efbc0b4957e4bb7125705850a90",
       "source_archived": true,
-      "position": 18,
+      "position": 17,
       "published_on": "2026-12-04"
     },
     {
@@ -391,7 +363,7 @@
       },
       "key": "273b1dc164f548fa6e9b2544dab7c527d238f6c2e7dcb217792fbc481ff834cd",
       "source_archived": true,
-      "position": 19,
+      "position": 18,
       "published_on": "2026-12-03"
     },
     {
@@ -406,7 +378,7 @@
       "qwatdoku": null,
       "key": "509a0bb338c85e7913a5c7f77808240a9f5aefbed8f6ef4080cdac1e7441cf8d",
       "source_archived": true,
-      "position": 20,
+      "position": 19,
       "published_on": "2026-12-03"
     },
     {
@@ -434,7 +406,7 @@
       },
       "key": "2a85c7d7c3908e42495eafb414d55885c2909465c249520b5781d7b0134359c5",
       "source_archived": true,
-      "position": 21,
+      "position": 20,
       "published_on": "2026-12-03"
     },
     {
@@ -463,7 +435,7 @@
       },
       "key": "6b8f5278ba1b6213b34717d238b750547b967933d213c7768cc0264fff9fbe80",
       "source_archived": true,
-      "position": 22,
+      "position": 21,
       "published_on": "2026-12-03"
     },
     {
@@ -492,7 +464,7 @@
       },
       "key": "be5bc4783e91d779fd3388ba5d85d486c73de78af1af7dbf9ff4e73ee3664dff",
       "source_archived": true,
-      "position": 23,
+      "position": 22,
       "published_on": "2026-12-03"
     },
     {
@@ -506,7 +478,7 @@
       "qwatdoku": null,
       "key": "1b9f5c21ec0620321797a5f120f8a29e0c87c67be38d1d57680a76d78ac5f7c1",
       "source_archived": true,
-      "position": 24,
+      "position": 23,
       "published_on": "2026-12-03"
     }
   ],
