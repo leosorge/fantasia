@@ -1,16 +1,15 @@
 """Generate one unpublished editorial title suggestion and prepare its review email."""
 from collections import Counter
+from email.headerregistry import Address
 from email.message import EmailMessage
 from html import escape
 import json
 import os
 from pathlib import Path
 import re
-import smtplib
-import ssl
 import sys
 from urllib.parse import urlencode
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 from editorial_titles import propose_title, title_identity
 
@@ -37,7 +36,7 @@ def make_alert(card, alternative, sender):
         for action in choices
     }
     message = EmailMessage()
-    message["From"] = sender
+    message["From"] = Address(display_name="FANTASIA", addr_spec=sender)
     message["To"] = RECIPIENT
     message["Subject"] = "FANTASIA | Un titolo da rivedere"
     message.set_content(
@@ -59,6 +58,25 @@ def make_alert(card, alternative, sender):
         '</body></html>', subtype="html",
     )
     return message
+
+
+def deliver(message, card_key, api_key):
+    payload = {
+        "from": str(message["From"]),
+        "to": [RECIPIENT],
+        "subject": str(message["Subject"]),
+        "text": message.get_body(("plain",)).get_content(),
+        "html": message.get_body(("html",)).get_content(),
+    }
+    request = Request("https://api.resend.com/emails", method="POST",
+                      data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
+                      headers={"Authorization": "Bearer " + api_key,
+                               "Content-Type": "application/json",
+                               "Idempotency-Key": "fantasia-editorial/" + card_key})
+    with urlopen(request, timeout=20) as response:
+        result = json.loads(response.read(32000))
+    if not isinstance(result, dict) or not isinstance(result.get("id"), str) or not result["id"]:
+        raise ValueError("Il mailer non ha confermato la consegna al proprio servizio")
 
 
 def generate(card, model):
@@ -86,9 +104,9 @@ def main():
         if (os.getenv("GITHUB_EVENT_NAME") != "schedule" or os.getenv("GITHUB_REF") != "refs/heads/main"
                 or os.getenv("FANTASIA_EDITORIAL_ALERTS") != "true"):
             raise SystemExit("Invio non autorizzato in questa esecuzione")
-        sender, password = os.environ.get("FANTASIA_ALERT_SENDER"), os.environ.get("FANTASIA_ALERT_GMAIL_APP_PASSWORD")
-        if not sender or not password or not re.fullmatch(r"[^\s@<>]+@gmail\.com", sender):
-            raise SystemExit("Configurare il mittente Gmail e il secret dedicato")
+        sender, api_key = os.environ.get("FANTASIA_ALERT_SENDER"), os.environ.get("FANTASIA_ALERT_RESEND_API_KEY")
+        if not sender or not api_key or not re.fullmatch(r"[a-zA-Z0-9._+%-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,63}", sender):
+            raise SystemExit("Configurare il mittente verificato e la chiave Resend")
         with urlopen(ADMIN + "feed.json", timeout=15) as response:
             feed = json.loads(response.read(2_000_000))
     else:
@@ -112,13 +130,11 @@ def main():
         (out / "anteprima-fantasia.eml").write_bytes(message.as_bytes())
         return
     try:
-        with smtplib.SMTP_SSL("smtp.gmail.com", 465, context=ssl.create_default_context(), timeout=20) as smtp:
-            smtp.login(sender, password)
-            smtp.send_message(message, from_addr=sender, to_addrs=[RECIPIENT])
-    except (smtplib.SMTPException, OSError):
-        raise SystemExit("Invio non confermato da Gmail. Controllare il mittente e il registro prima di riprovare.") from None
+        deliver(message, card["key"], api_key)
+    except (OSError, ValueError):
+        raise SystemExit("Invio non confermato da Resend. Controllare il mittente e il registro prima di riprovare.") from None
     receipts_file.write_text(json.dumps((receipts + [card["key"]])[-250:]))
-    print("Gmail ha accettato un avviso editoriale.")
+    print("Resend ha accettato un avviso editoriale.")
 
 
 if __name__ == "__main__":

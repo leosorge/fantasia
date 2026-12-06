@@ -128,7 +128,13 @@ modifiche, né funzionano se la scheda è stata sostituita.
 
 Il push sul ramo `editorial-alert-pilot` e l'avvio manuale provano solo dati
 sintetici e producono un file EML, senza invii. Per attivare gli invii da `main`
-dopo il deploy del pannello, impostare `FANTASIA_ALERT_SENDER` (mittente Gmail),
-il secret `FANTASIA_ALERT_GMAIL_APP_PASSWORD` e infine la variabile
+dopo il deploy del pannello, impostare `FANTASIA_ALERT_SENDER` (indirizzo del dominio verificato su Resend),
+il secret `FANTASIA_ALERT_RESEND_API_KEY` (soli permessi di invio) e infine la variabile
 `FANTASIA_EDITORIAL_ALERTS=true`. La cache riduce, ma non può escludere, duplicati
 se viene eliminata o un'esecuzione si interrompe durante un invio.
+
+Il nome visibile del mittente è **FANTASIA**. Non serve concedere accesso a Gmail.
+Se l'account Resend è registrato proprio con la casella destinataria e si vuole
+solo provare un invio a se stessi, Resend consente `onboarding@resend.dev` come
+mittente di prova. Per l'uso stabile configura un dominio di invio verificato.
+Lascia disattivato il tracciamento dei clic per preservare i link di revisione.

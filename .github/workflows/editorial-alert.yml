@@ -60,7 +60,7 @@ jobs:
         env:
           FANTASIA_EDITORIAL_ALERTS: ${{ vars.FANTASIA_EDITORIAL_ALERTS }}
           FANTASIA_ALERT_SENDER: ${{ vars.FANTASIA_ALERT_SENDER }}
-          FANTASIA_ALERT_GMAIL_APP_PASSWORD: ${{ secrets.FANTASIA_ALERT_GMAIL_APP_PASSWORD }}
+          FANTASIA_ALERT_RESEND_API_KEY: ${{ secrets.FANTASIA_ALERT_RESEND_API_KEY }}
         run: python editorial_alert.py send - .editorial-alert
       - name: Salva il registro degli avvisi
         if: github.event_name == 'schedule'

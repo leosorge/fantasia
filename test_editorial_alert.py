@@ -1,8 +1,10 @@
+import io
+import json
 import os
 from unittest import TestCase
 from unittest.mock import patch, Mock
 
-from editorial_alert import generate, main, make_alert, pick_card
+from editorial_alert import deliver, generate, main, make_alert, pick_card
 
 CARD = {"key": "b" * 64, "title": "Prima & <titolo>", "format_code": "1",
         "source_archived": True, "output_language": "it",
@@ -42,7 +44,20 @@ class AlertTest(TestCase):
 
     def test_no_send_without_scheduled_opt_in(self):
         from tempfile import TemporaryDirectory
-        with TemporaryDirectory() as dest, patch("sys.argv", ["alert", "send", "-", dest]), patch.dict(os.environ, {}, clear=True), patch("editorial_alert.smtplib.SMTP_SSL") as smtp:
+        with TemporaryDirectory() as dest, patch("sys.argv", ["alert", "send", "-", dest]), patch.dict(os.environ, {}, clear=True), patch("editorial_alert.deliver") as sender:
             with self.assertRaises(SystemExit):
                 main()
-            smtp.assert_not_called()
+            sender.assert_not_called()
+
+
+    def test_mailer_envelope_is_branded_and_idempotent(self):
+        message = make_alert(CARD, "Misurato il link quantistico", "avvisi@example.org")
+        with patch("editorial_alert.urlopen", return_value=io.BytesIO(b'{"id":"test"}')) as call:
+            deliver(message, CARD["key"], "test-key-not-real")
+        request = call.call_args.args[0]
+        body = json.loads(request.data)
+        self.assertEqual(request.full_url, "https://api.resend.com/emails")
+        self.assertEqual(body["from"], "FANTASIA <avvisi@example.org>")
+        self.assertEqual(body["to"], ["cloudscene@gmail.com"])
+        self.assertEqual(request.get_header("Idempotency-key"), "fantasia-editorial/" + CARD["key"])
+        self.assertNotIn("test-key-not-real", str(body))
