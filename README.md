@@ -113,3 +113,31 @@ varianti mantengono gli esempi incorporati; solo la seconda aggiunge le
 correzioni del file. Le proposte sui quattro scenari sintetici sono in
 `fixtures/rag_news_examples.json`: solo per calibrazione, non per valutazione. Valuta i risultati su fonti diverse da quelle usate come
 esempi. Nessuna delle due modalità scrive su Drive o pubblica su Pages.
+
+### Alert di revisione titoli (pilota Qwen 4B)
+
+La normale pubblicazione non aspetta la revisione e il modello dell'alert non
+scrive nel repository. L'alert programmato, se attivato, valuta al massimo una
+News italiana già online per ciclo, usando il testo pubblico e il modello sul
+runner, senza Regolo. In assenza di una proposta valida non manda niente.
+L'email mostra titolo attuale e alternativa. I tre link aprono il pannello: **OK
+così** lascia il titolo invariato; **Scegli questo** precompila l'alternativa;
+**Modifica così** apre il campo da compilare. Per cambiare il titolo confermare
+con la normale procedura del pannello (GitHub Actions). I link non autorizzano
+modifiche, né funzionano se la scheda è stata sostituita.
+
+Il ramo pilota e l'avvio manuale senza `send_now` usano solo dati sintetici
+e producono un file EML, senza invii. Su `main`, dopo il deploy del pannello,
+salvare il secret `FANTASIA_ALERT_RESEND_API_KEY` (soli permessi di invio).
+Il mittente predefinito è `onboarding@resend.dev`, riservato ai test in cui
+l'account Resend è registrato con la stessa casella destinataria,
+`cloudscene@gmail.com`. Per l'uso stabile, verificare un dominio in Resend
+e impostare `FANTASIA_ALERT_SENDER` con un indirizzo di quel dominio.
+Il nome visibile del mittente è **FANTASIA**; non serve accesso a Gmail.
+Tenere disattivato il tracciamento dei clic per preservare i link di revisione.
+
+A chiave configurata, il job programmato invia al massimo un alert per ciclo.
+`send_now` esegue un ciclo manuale su `main`. Per sospendere gli invii
+impostare `FANTASIA_EDITORIAL_ALERTS=false` o revocare la chiave.
+Il registro evita i duplicati finché resta in cache; Resend applica inoltre
+la propria finestra di idempotenza.

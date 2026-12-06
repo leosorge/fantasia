@@ -1,0 +1,93 @@
+name: Revisione titoli con Qwen 4B
+on:
+  push:
+    branches: [editorial-alert-pilot]
+  workflow_dispatch:
+    inputs:
+      send_now:
+        description: Invia al massimo un alert per una News già pubblicata
+        type: boolean
+        default: false
+  schedule:
+    - cron: '45 */6 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: fantasia-editorial-alert-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  review:
+    if: (github.event_name != 'schedule' && !inputs.send_now) || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      SEND_MODE: ${{ (github.event_name == 'schedule' || inputs.send_now == true) && 'send' || 'preview' }}
+    steps:
+      - name: Controlla se l'invio è configurato
+        id: config
+        env:
+          RESEND_KEY: ${{ secrets.FANTASIA_ALERT_RESEND_API_KEY }}
+          ALERT_SWITCH: ${{ vars.FANTASIA_EDITORIAL_ALERTS }}
+        run: |
+          if [[ "$SEND_MODE" == preview || ( -n "$RESEND_KEY" && "$ALERT_SWITCH" != false ) ]]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Invio non configurato o sospeso. Nessuna mail inviata."
+          fi
+      - uses: actions/checkout@v5
+        if: steps.config.outputs.ready == 'true'
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        if: steps.config.outputs.ready == 'true'
+        with:
+          python-version: '3.12'
+      - if: steps.config.outputs.ready == 'true'
+        run: python -m unittest test_editorial_alert test_editorial_titles && node --test test_editorial_review.mjs
+      - name: Compila il motore CPU
+        if: steps.config.outputs.ready == 'true'
+        env:
+          CMAKE_BUILD_PARALLEL_LEVEL: '4'
+          CMAKE_ARGS: -DGGML_NATIVE=OFF -DGGML_OPENMP=ON
+        run: python -m pip install --no-cache-dir 'llama-cpp-python==0.3.38'
+      - name: Scarica e verifica i pesi
+        if: steps.config.outputs.ready == 'true'
+        run: |
+          set -euo pipefail
+          model="$RUNNER_TEMP/Qwen3-4B-Instruct-2507-Q4_K_M.gguf"
+          curl --fail --silent --show-error --location --retry 2 --max-time 300 \
+            https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/resolve/a06e946bb6b655725eafa393f4a9745d460374c9/Qwen3-4B-Instruct-2507-Q4_K_M.gguf \
+            --output "$model"
+          printf '%s  %s\n' 3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597 "$model" | sha256sum --check
+          echo "FANTASIA_QWEN_PATH=$model" >> "$GITHUB_ENV"
+      - name: Ripristina il registro degli avvisi
+        if: steps.config.outputs.ready == 'true' && env.SEND_MODE == 'send'
+        uses: actions/cache/restore@v4
+        with:
+          path: .editorial-alert/sent.json
+          key: fantasia-editorial-alert-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: fantasia-editorial-alert-v1-
+      - name: Genera anteprima sintetica, senza invio
+        if: steps.config.outputs.ready == 'true' && env.SEND_MODE == 'preview'
+        run: |
+          python editorial_alert.py preview fixtures/editorial_alert_feed.json preview
+          test -s preview/anteprima-fantasia.eml
+      - uses: actions/upload-artifact@v4
+        if: steps.config.outputs.ready == 'true' && env.SEND_MODE == 'preview'
+        with:
+          name: anteprima-fantasia
+          path: preview/anteprima-fantasia.eml
+          if-no-files-found: error
+      - name: Proponi un titolo per una News già pubblicata
+        if: steps.config.outputs.ready == 'true' && env.SEND_MODE == 'send'
+        env:
+          FANTASIA_EDITORIAL_ALERTS: ${{ vars.FANTASIA_EDITORIAL_ALERTS }}
+          FANTASIA_ALERT_SENDER: ${{ vars.FANTASIA_ALERT_SENDER }}
+          FANTASIA_ALERT_RESEND_API_KEY: ${{ secrets.FANTASIA_ALERT_RESEND_API_KEY }}
+        run: python editorial_alert.py send - .editorial-alert
+      - name: Salva il registro degli avvisi
+        if: steps.config.outputs.ready == 'true' && env.SEND_MODE == 'send'
+        uses: actions/cache/save@v4
+        with:
+          path: .editorial-alert/sent.json
+          key: fantasia-editorial-alert-v1-${{ github.run_id }}-${{ github.run_attempt }}
