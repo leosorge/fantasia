@@ -12,6 +12,7 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 from editorial_titles import propose_title, title_identity
+from editorial_rerank import numbers_ok, select
 
 ADMIN = "https://leosorge.github.io/fantasia/admin/"
 RECIPIENT = "cloudscene@gmail.com"
@@ -79,17 +80,29 @@ def deliver(message, card_key, api_key):
         raise ValueError("Il mailer non ha confermato la consegna al proprio servizio")
 
 
-def generate(card, model):
-    # Reuse the production prompt/validation. In-process callback cannot send editorial data over the network.
-    def local_complete(data):
-        result = model.create_chat_completion(messages=data["messages"], max_tokens=80,
-                                              temperature=0.0, seed=7)
-        return result["choices"][0]["message"]["content"]
-    report = Counter()
-    candidate = propose_title({"title": card["title"], "format_code": "1",
-                               "plain": card["published_news_text"]}, [], report,
-                              complete_in_process=local_complete)
-    return candidate if report["generated"] else None
+def generate(card, model, rerank_key=""):
+    excerpt = card["published_news_text"]
+    candidates = []
+    angles = (
+        "Indica subito chi ha fatto cosa.",
+        "Metti a fuoco il fatto tecnico centrale, senza aggiungere una conseguenza.",
+        "Riformula con parole diverse mantenendo i fatti e i qualificatori della fonte.",
+    )
+    for index, angle in enumerate(angles):
+        def local_complete(data):
+            messages = [dict(message) for message in data["messages"]]
+            messages[0]["content"] += " " + angle
+            result = model.create_chat_completion(messages=messages, max_tokens=80,
+                                                  temperature=0.25, seed=7 + index)
+            return result["choices"][0]["message"]["content"]
+        report = Counter()
+        candidate = propose_title({"title": card["title"], "format_code": "1", "plain": excerpt},
+                                  [], report, complete_in_process=local_complete)
+        if (report["generated"] and candidate and all(c.isprintable() for c in candidate)
+                and "…" not in candidate and "..." not in candidate and numbers_ok(candidate, excerpt)
+                and all(title_identity(candidate) != title_identity(other) for other in candidates)):
+            candidates.append(candidate)
+    return select(excerpt, candidates, rerank_key)
 
 
 def main():
@@ -124,7 +137,8 @@ def main():
     from llama_cpp import Llama
     model = Llama(model_path=os.environ["FANTASIA_QWEN_PATH"], n_ctx=3072,
                   n_threads=min(4, os.cpu_count() or 1), n_batch=256, verbose=False)
-    alternative = generate(card, model)
+    regolo_key = os.getenv("FANTASIA_ALERT_REGOLO_TOKEN", "").strip() if mode == "send" else ""
+    alternative = generate(card, model, regolo_key)
     if not alternative:
         if mode == "send":
             receipts_file.write_text(json.dumps((receipts + [card["key"]])[-250:]))

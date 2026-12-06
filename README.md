@@ -141,3 +141,11 @@ A chiave configurata, il job programmato invia al massimo un alert per ciclo.
 impostare `FANTASIA_EDITORIAL_ALERTS=false` o revocare la chiave.
 Il registro evita i duplicati finché resta in cache; Resend applica inoltre
 la propria finestra di idempotenza.
+
+Il Qwen generativo sul runner prepara fino a tre alternative, rimuove doppioni
+e scarta numeri non sostenuti dall'estratto pubblico. Il Qwen3-Reranker-4B di
+Regolo riceve solo quell'estratto e i titoli candidati. Se manca la chiave o
+Regolo è irraggiungibile, il workflow riordina localmente. La chiave di produzione
+`FANTASIA_ALERT_REGOLO_TOKEN` può sostituire quella già verificata nel pilota.
+Il reranking misura pertinenza: non certifica i fatti. Non influenza il titolo
+pubblicato, che cambia soltanto se approvato nel pannello.

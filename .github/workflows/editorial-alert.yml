@@ -1,7 +1,7 @@
 name: Revisione titoli con Qwen 4B
 on:
   push:
-    branches: [editorial-alert-pilot]
+    branches: [editorial-alert-pilot, editorial-rerank-pilot]
   workflow_dispatch:
     inputs:
       send_now:
@@ -43,7 +43,17 @@ jobs:
         with:
           python-version: '3.12'
       - if: steps.config.outputs.ready == 'true'
-        run: python -m unittest test_editorial_alert test_editorial_titles && node --test test_editorial_review.mjs
+        run: python -m unittest test_editorial_alert test_editorial_rerank test_editorial_titles && node --test test_editorial_review.mjs
+      - name: Verifica Regolo su titoli sintetici
+        if: github.ref == 'refs/heads/editorial-rerank-pilot'
+        env:
+          FANTASIA_ALERT_REGOLO_TOKEN: ${{ secrets.FANTASIA_REGOLO_TEST_TOKEN }}
+        run: |
+          python - <<'PYTHON'
+          import os
+          from editorial_rerank import smoke
+          smoke(os.environ["FANTASIA_ALERT_REGOLO_TOKEN"])
+          PYTHON
       - name: Compila il motore CPU
         if: steps.config.outputs.ready == 'true'
         env:
@@ -83,6 +93,7 @@ jobs:
         env:
           FANTASIA_EDITORIAL_ALERTS: ${{ vars.FANTASIA_EDITORIAL_ALERTS }}
           FANTASIA_ALERT_SENDER: ${{ vars.FANTASIA_ALERT_SENDER }}
+          FANTASIA_ALERT_REGOLO_TOKEN: ${{ secrets.FANTASIA_ALERT_REGOLO_TOKEN || secrets.FANTASIA_REGOLO_TEST_TOKEN }}
           FANTASIA_ALERT_RESEND_API_KEY: ${{ secrets.FANTASIA_ALERT_RESEND_API_KEY }}
         run: python editorial_alert.py send - .editorial-alert
       - name: Salva il registro degli avvisi
