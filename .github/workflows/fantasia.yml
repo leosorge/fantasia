@@ -98,6 +98,7 @@ jobs:
         if: ${{ !inputs.admin_request }}
         env:
           FANTASIA_DRIVE_CREDENTIALS: ${{ secrets.FANTASIA_DRIVE_CREDENTIALS }}
+          FANTASIA_TITLE_MODE: ${{ vars.FANTASIA_TITLE_MODE }}
           FANTASIA_TITLE_MODEL_URL: ${{ vars.FANTASIA_TITLE_MODEL_URL }}
           FANTASIA_TITLE_MODEL: ${{ vars.FANTASIA_TITLE_MODEL }}
           FANTASIA_TITLE_MODEL_TOKEN: ${{ secrets.FANTASIA_TITLE_MODEL_TOKEN }}

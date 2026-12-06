@@ -83,7 +83,24 @@ def title_model_settings():
             os.environ.get("FANTASIA_TITLE_MODEL", "").strip())
 
 
-def write_title_summary(report, records):
+def title_run_mode():
+    """Only explicit production or shadow opt-in may send editorial content."""
+    mode = os.environ.get("FANTASIA_TITLE_MODE", "").strip().casefold()
+    return mode if mode in {"shadow", "publish"} else "off"
+
+
+def apply_editorial_title(payload, records, report, mode):
+    if mode not in {"shadow", "publish"}:
+        report["mode_off"] += 1
+        return
+    original = payload["title"]
+    suggestion = propose_title(payload, records, report)
+    if mode == "publish" and suggestion is not None and suggestion != original:
+        payload["title"] = suggestion
+        report["titles_applied"] += 1
+
+
+def write_title_summary(report, records, *, mode=None):
     path = os.environ.get("GITHUB_STEP_SUMMARY")
     if not path:
         return
@@ -92,6 +109,9 @@ def write_title_summary(report, records):
     lines = [
         "## RAG dei titoli",
         "",
+        *([f"- Modalità: **{mode}**",
+           f"- Schede elaborate con RAG disattivato: {report['mode_off']}",
+           f"- Titoli applicati al feed: {report['titles_applied']}"] if mode is not None else []),
         f"- Modello: **{configured}**",
         f"- Correzioni editoriali lette dalla memoria: {corrections}",
         f"- Schede fuori dai formati supportati: {report['unsupported']}",

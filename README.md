@@ -80,6 +80,17 @@ Per registrare una correzione esplicita concordata in ChatGPT, usa il campo
 in `id`, il codice effettivo in `format` e i titoli completi in `before` e
 `after`. Riusa lo stesso UUID quando ripeti la richiesta.
 
+Per i cicli normali imposta la variabile Actions `FANTASIA_TITLE_MODE`:
+
+- assente oppure `off`: nessuna chiamata al modello;
+- `shadow`: genera proposte e conta gli esiti, senza sostituire i titoli del feed;
+- `publish`: usa nel feed i titoli accettati dai controlli.
+
+La modalità shadow non sospende la pubblicazione normale delle schede. Per una prova
+che non pubblichi affatto, usa il comando locale `title_ab.py` qui sotto.
+Attiva `shadow` solo dopo aver approvato il servizio che riceve gli estratti e
+le correzioni.
+
 La generazione automatica richiede le variabili Actions
 `FANTASIA_TITLE_MODEL_URL` (URL completo dell'endpoint compatibile con Chat
 Completions) e `FANTASIA_TITLE_MODEL`. Se il servizio richiede autenticazione,

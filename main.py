@@ -10,7 +10,7 @@ from pathlib import Path
 from drive_io import DriveManager, supported
 from expert_choice import VIDEO_METADATA, choose_and_adapt, parse_source, run_expert, update_legacy_3d
 from editorial_titles import (
-    collect_archive_edits, propose_title, read_memory, remember, source_title, write_title_summary,
+    apply_editorial_title, collect_archive_edits, read_memory, remember, source_title, title_run_mode, write_title_summary,
 )
 from pager import initialize_feed, load, receipt, rotate_batch, save, save_state, today, write
 
@@ -84,6 +84,7 @@ def prepare(drive, root):
                     remember(drive, origin="baseline", material=card["key"], format=card["format_code"],
                              after=original, version=archived["version"])
     title_report = Counter()
+    title_mode = title_run_mode()
     entries = []
     seen = set(state["processed"])
     for item in drive.list_new():
@@ -98,8 +99,7 @@ def prepare(drive, root):
         except (UnicodeError, ValueError) as exc:
             print(f'{item["name"]}: {exc} — resta in coda.', file=sys.stderr)
             continue
-        if suggestion := propose_title(payload, records, title_report):
-            payload["title"] = suggestion
+        apply_editorial_title(payload, records, title_report, title_mode)
         entry = run_expert(payload) | {"key": key}
         if hasattr(drive, "archive_text"):
             drive.archive_text(key, body)
@@ -113,7 +113,7 @@ def prepare(drive, root):
         seen.add(key)
     rotate_batch(state, entries, drive.archive)
     save(state, root)
-    write_title_summary(title_report, records)
+    write_title_summary(title_report, records, mode=title_mode)
     return len(entries)
 
 
