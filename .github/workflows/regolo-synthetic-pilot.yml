@@ -17,7 +17,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Confronto A/B con soli dati sintetici
+      - name: Reranking Qwen3 4B con soli dati sintetici
+        env:
+          FANTASIA_REGOLO_TEST_TOKEN: ${{ secrets.FANTASIA_REGOLO_TEST_TOKEN }}
+        run: python regolo_rerank_synthetic.py
+      - name: Confronto A/B con soli dati sintetici (Apertus 70B)
         env:
           FANTASIA_REGOLO_TEST_TOKEN: ${{ secrets.FANTASIA_REGOLO_TEST_TOKEN }}
         run: python regolo_synthetic_pilot.py
