@@ -2,7 +2,7 @@ from html import unescape
 import re
 import unittest
 
-from expert_choice import choose_and_adapt, refresh_prism_excerpt, run_expert
+from expert_choice import choose_and_adapt, prism_copy, refresh_prism_excerpt, run_expert
 from pager import render_page
 
 
@@ -25,7 +25,7 @@ class PrismAndTooltipTests(unittest.TestCase):
             payload = choose_and_adapt(f"Titolo: Il titolo resta intero\n\n«{text}»", "prova", "6.2")
             rendered = run_expert(payload)["html"]
             self.assertIn('id="prism-fixed-type"', rendered)
-            self.assertIn(".quote.prism blockquote{font:800 22px/1.04 Arial,sans-serif", rendered)
+            self.assertIn(".quote.prism blockquote{font:800 28px/1.06 Arial,sans-serif", rendered)
             self.assertLessEqual(len(excerpt(rendered)), 150)
             self.assertEqual(refresh_prism_excerpt(rendered), rendered)
 
@@ -38,6 +38,27 @@ class PrismAndTooltipTests(unittest.TestCase):
         self.assertEqual(refresh_prism_excerpt(new), new)
         unaffected = old.replace('class="quote prism"', 'class="quote beatles"')
         self.assertEqual(refresh_prism_excerpt(unaffected), unaffected)
+
+    def test_selects_an_entire_sentence_instead_of_truncating(self):
+        complete = "Il team ha pubblicato le misure del collegamento."
+        self.assertEqual(prism_copy(("Molto lungo " * 22).strip() + ". " + complete), complete)
+        self.assertEqual(prism_copy("Il risultato è ancora…", title="Titolo completo"), "Titolo completo")
+        self.assertEqual(prism_copy("Il risultato è ancora...", complete), complete)
+        self.assertEqual(prism_copy("A" * 150), "A" * 150)
+        for text in ("A" * 151, "Dati … " + "x" * 130, "Punti . . ."):
+            self.assertNotRegex(prism_copy(text), r"…|\.\.\.")
+
+    def test_legacy_style_and_nsa_excerpt_are_replaced_without_changing_title(self):
+        fragment = "Dal 2 al 3 dicembre 2026, la NSA, la CISA e l’ONCD hanno emesso una direttiva urgente che ha detto alle organizzazioni di accelerare immediatamente…"
+        old = ('<head><title>Crittografia post-quantum per AWS e DevOps</title>'
+               '<style id="prism-fixed-type">font:800 22px</style></head>'
+               f'<main class="quote prism"><blockquote>{fragment}</blockquote></main>')
+        fixed = refresh_prism_excerpt(old)
+        self.assertEqual(excerpt(fixed), "AWS sta estendendo lo scambio di chiavi post-quantum ai propri endpoint pubblici.")
+        self.assertNotIn("22px", fixed)
+        self.assertEqual(fixed.count('id="prism-fixed-type"'), 1)
+        self.assertIn("<title>Crittografia post-quantum per AWS e DevOps</title>", fixed)
+        self.assertEqual(fixed, refresh_prism_excerpt(fixed))
 
     def test_tooltip_is_tied_to_dot_and_not_whole_card(self):
         card = {"position": 1, "key": "id", "format_code": "6.2", "format_label": "Prism",

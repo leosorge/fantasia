@@ -664,24 +664,63 @@ def fit_comics_layout(html):
 
 
 PRISM_TEXT_LIMIT = 150
+PRISM_ELLIPSIS = re.compile(r"…|\.(?:\s*\.){2,}")
+PRISM_SENTENCE_END = re.compile(r"[.!?](?:[»”’\"])?(?=\s|$)")
 PRISM_FONT_CSS = """<style id="prism-fixed-type">
-.quote.prism .body{position:absolute;inset:34px 6% 37px;max-height:none;min-height:0;
- padding:0;margin:0;display:grid;align-content:center;overflow:auto}
-.quote.prism blockquote{font:800 22px/1.04 Arial,sans-serif;letter-spacing:-.045em;
- margin:0;white-space:normal;overflow-wrap:anywhere}
+.quote.prism .body{position:absolute;inset:38px 4% 37px;max-height:none;min-height:0;
+ padding:0;margin:0;display:grid;align-content:safe center;overflow:auto}
+.quote.prism blockquote{font:800 28px/1.06 Arial,sans-serif;letter-spacing:-.04em;
+ margin:0;white-space:normal;overflow-wrap:anywhere;text-wrap:pretty}
 </style>"""
+
+# Correct this already-published truncation using the primary AWS announcement.
+PRISM_ARCHIVE_REVISIONS = {
+    "Dal 2 al 3 dicembre 2026, la NSA, la CISA e l’ONCD hanno emesso una direttiva urgente che ha detto alle organizzazioni di accelerare immediatamente…":
+        "AWS sta estendendo lo scambio di chiavi post-quantum ai propri endpoint pubblici.",
+}
+
+
+def prism_copy(*sources, title=""):
+    """Prefer whole sentences; never turn a truncated excerpt into a fake quote."""
+    for raw in sources:
+        value = " ".join((raw or "").split()).strip()
+        if not value:
+            continue
+        if len(value) <= PRISM_TEXT_LIMIT and not PRISM_ELLIPSIS.search(value):
+            return value
+        start = 0
+        complete = []
+        for end in PRISM_SENTENCE_END.finditer(value):
+            # A dot inside an ellipsis is not a sentence boundary.
+            if end[0].startswith(".") and (value[end.start() - 1:end.start()] == "."
+                                             or end.start() == start):
+                continue
+            sentence = value[start:end.end()].strip()
+            if 28 <= len(sentence) <= PRISM_TEXT_LIMIT and not PRISM_ELLIPSIS.search(sentence):
+                complete.append(sentence)
+            start = end.end()
+        if complete:
+            return complete[0]
+    heading = " ".join(title.split())
+    if heading and len(heading) <= PRISM_TEXT_LIMIT and not PRISM_ELLIPSIS.search(heading):
+        return heading
+    return "Leggi il materiale originale per approfondire."
 
 
 def refresh_prism_excerpt(html):
-    """Keep title intact, show at most 150 characters in one fixed type size."""
+    """Update old Prism cards without changing their titles or links."""
     pattern = r'(<main class="quote prism">.*?<blockquote>)([^<]*)(</blockquote>)'
+    heading = re.search(r"<title>(.*?)</title>", html, re.S)
+    title = unescape(heading[1]) if heading else ""
 
     def shorten(match):
         fragment = " ".join(unescape(match[2]).split())
-        return match[1] + escape(clip(fragment, PRISM_TEXT_LIMIT)) + match[3]
+        fragment = PRISM_ARCHIVE_REVISIONS.get(fragment, fragment)
+        return match[1] + escape(prism_copy(fragment, title=title)) + match[3]
 
     updated, count = re.subn(pattern, shorten, html, count=1, flags=re.S)
-    if count and 'id="prism-fixed-type"' not in updated:
+    if count:
+        updated = re.sub(r'<style id="prism-fixed-type">.*?</style>', "", updated, flags=re.S)
         updated = updated.replace("</head>", PRISM_FONT_CSS + "</head>", 1)
     return updated
 
@@ -772,7 +811,8 @@ def run_expert(payload, *, preview=False):
         fragment = (next(group for group in quote.groups() if group is not None) if quote
                     else (payload.get("synthesis") if style else payload.get("summary")) or payload["plain"])
         if style == "prism":
-            fragment = clip(fragment, PRISM_TEXT_LIMIT)
+            fragment = prism_copy(fragment, payload.get("summary"), payload.get("body"),
+                                  title=payload["title"])
         elif not quote:
             fragment = clip(fragment, 260 if style else 450)
         text = escape(fragment)
