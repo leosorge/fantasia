@@ -1,6 +1,87 @@
 {
   "slots": [
     {
+      "format_code": "1",
+      "format_label": "News",
+      "title": "2.6 Come si muove un Qubit?",
+      "html": "<!doctype html><html lang=\"it\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>2.6 Come si muove un Qubit?</title><style>\n:root{color-scheme:dark;font:16px system-ui;color:#eff8fc;background:#142336}\n*{box-sizing:border-box}[hidden]{display:none!important}body,h1,p,blockquote{margin:0}body{min-height:100vh}\nmain{width:100%;max-width:480px;aspect-ratio:4/5;padding:7%;display:flex;flex-direction:column;gap:12px;overflow:hidden;background:linear-gradient(145deg,#1f4751,#152237)}\nh1{font-size:26.67px;line-height:1.12;overflow-wrap:anywhere}p,blockquote{white-space:pre-wrap;overflow-wrap:anywhere}\n.body{flex:1;min-height:0;display:grid;align-content:safe center;overflow:auto;font-size:17.33px;line-height:1.45}\nfooter{font-size:14.67px}a{color:#a4ffe2}button{font:inherit;color:inherit;background:#1d3145;border:1px solid #7995ad;border-radius:8px;padding:8px;cursor:pointer;text-align:left}button:disabled{opacity:.7}\n.quiz-options{display:grid;gap:7px}.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.controls span{margin-right:auto}\n.good{background:#245943}.bad{background:#663535}.question{margin:0 0 10px}.feedback{min-height:1.4em}.game-track{display:block;width:100%;height:70px;margin:0 0 10px}\n.quiz-badge{justify-self:start;margin-top:8px;padding:4px 12px;border-radius:20px;background:#245943;color:#fff;font-weight:800}\n.comics{color:#1d1610;background:radial-gradient(#1115 18%,transparent 22%) 0 0/8px 8px,conic-gradient(from 10deg,#eb5440,#e6a730,#428da8,#eb5440);border:5px solid #221815}\n.comics h1{background:#f9e6a4;padding:10px;border:3px solid #221815;font:700 25px Impact,system-ui}\n.comics blockquote{max-height:100%;overflow:auto;background:#fff1bb;border:4px solid #221815;padding:18px;font:700 25px/1.14 Impact,\"Arial Black\",sans-serif;box-shadow:7px 7px #201710;transform:rotate(-2deg);margin:10px}.comics a{color:#1d1610;background:#fff0aa;padding:3px}\n.comic-panels{display:flex;height:22%;flex-shrink:0;gap:8px}.comic-panels span{flex:1;transform:skew(-7deg);border:4px solid #221815;background:radial-gradient(#17141377 17%,transparent 22%) 0 0/6px 6px,conic-gradient(from -20deg at 30% 70%,#ffd95e 0 40%,#d74834 0 60%,#ffd95e 0)}.comic-panels span:nth-child(2){background-color:#4495ad;filter:hue-rotate(155deg)}.comic-panels span:nth-child(3){filter:hue-rotate(-25deg)}\n@media(max-width:380px){h1{font-size:21px}.body{font-size:15px}.comics blockquote{font-size:18px}}\n.arcade{background:#141c40;padding:6%;gap:10px}.arcade h1{color:#d8fff9}.arcade canvas{width:100%;display:block;touch-action:manipulation;background:#111835}.arcade .stage{position:relative}.arcade .gate{position:absolute;inset:0;background:#121a3aea;padding:4%;overflow:auto}.arcade .gate h2{margin:0 0 6px;font-size:clamp(17px,5vw,24px)}.arcade .gate p{margin-bottom:6px}.arcade .gate button{display:block;margin:3px 0;padding:4px 10px}.arcade #jump{align-self:flex-end;background:#69ddc4;color:#142331;font-weight:800;padding:8px 18px;touch-action:manipulation}\n.qwat{padding:3%;gap:7px;background:#182c24;color:#fff5cf}.qwat h1{font-size:clamp(19px,6vw,29px)}.qwat .stage{position:relative}.qwat canvas{display:block;width:100%;image-rendering:pixelated}.qwat #hud{font-size:clamp(12px,3vw,16px)}\n.qwat #gate{position:absolute;inset:5% 7%;display:grid;align-content:center;gap:10px;background:#172a23eb;padding:12px;text-align:center}.qwat #gate h2{margin:0}.qwat button{background:#244a39;color:#fff3c8;border-color:#9bb968;text-align:center;padding:6px 10px;touch-action:manipulation}.qwat .controls{justify-content:center;gap:5px}.qwat .controls button{flex:1}.qwat #hint{font-size:clamp(11px,3vw,14px)}\n.comics.illustrated{border:0;position:relative;background-size:cover;background-position:center;padding:5%;justify-content:center}\n.illustrated blockquote{padding:0 5%;border:0;margin:0;box-shadow:none;background:none;transform:rotate(-4deg);text-align:center;font-size:clamp(21px,6.5vw,37px);line-height:.99;color:#a52e24;-webkit-text-stroke:.7px #161313;filter:drop-shadow(2px 2px #ffe18b)}\n.illustrated .body{flex:initial;max-height:36%;margin-inline:11%;padding:5%;overflow:auto;scrollbar-width:none}\n.illustrated footer{position:absolute;bottom:4%;right:5%}\n</style></head><body><main class=\"news\"><h1>2.6 Come si muove un Qubit?</h1><div class=\"body\"><p>Come funzionano le porte quantum?Una porta quantum sposta un qubit intorno alla sfera di Bloch in modo preciso.Questo video introduce le famose una porta qubit per nome e l&#x27;unica grande regola dietro tutti.</p></div><footer><a href=\"https://www.youtube.com/watch?v=cjYvjfW-0_8\" target=\"_blank\" rel=\"noopener\">Materiale originale</a></footer></main></body></html>",
+      "categories": [
+        "Chip e dispositivi"
+      ],
+      "qwatdoku": {
+        "title": "2.6 Come si muove un Qubit?",
+        "points": [
+          "Quantum computing, spiegato in modo che in realtà fa senso.",
+          "Il nostro qubit è quasi ancora seduto: abbiamo fatto uno, lo abbiamo messo in superposizione, lo abbiamo misurato e lo abbiamo tirato su una sfera.",
+          "Ora lo cambiamo per scopo.",
+          "Questo video copre le porte quantum, le famose porte qubit per nome, e il grande segreto che si nasconde dietro a tutti.",
+          "Questo è il video 15 di 54 nella serie Qubit Academy, che segue Thomas G.",
+          "Nuovo alla serie? inizia con il video 1, \"Che cosa è un bit?\", nella playlist del capitolo 1. già guardato? il prossimo video è collegato alla schermata finale.",
+          "Iscriviti all'Accademia Qubit per la serie completa, dai bit all'algoritmo di Shor.",
+          "#quantumcomputing #quantumgates #qubit #blochsphere #learnquantumcomputing"
+        ],
+        "decisive": null,
+        "verdict": "Da verificare"
+      },
+      "key": "1cba92b768003467181363d2b73b70c3d784a61fada9dd7f7d94a068bc73ddce",
+      "source_archived": true,
+      "position": 1
+    },
+    {
+      "format_code": "7",
+      "format_label": "Qwatdoku",
+      "title": "2.5 Da cosa è fatto un Qubit?",
+      "html": "<!doctype html>\n<html lang=\"it\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Qwatdoku · 2.5 Da cosa è fatto un Qubit?</title>\n<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Bangers&amp;display=swap\">\n<style>\n*{box-sizing:border-box}body{margin:0;color:#ebf6ff;background:#152337;font:15px/1.35 system-ui}\nmain{width:min(100%,480px);margin:auto;padding:12px}h1{font:400 clamp(1.35rem,5.5vw,1.9rem)/1.07 Bangers,Impact,fantasy;margin:0;letter-spacing:.025em;overflow-wrap:anywhere}\nh1 a{color:#fff;text-shadow:1px 2px #427393;text-underline-offset:.12em}\n.vote-row{display:flex;align-items:center;gap:.4rem;font-size:clamp(.75rem,4vw,.95rem);white-space:nowrap;margin:.5rem 0 .35rem}\nfooter{text-align:right;margin-top:.4rem}\nh2{font-size:1.08rem;margin:.5rem 0}p{margin:.45rem 0}details{margin:.4rem 0}\n.board{width:min(100%,330px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:.6rem auto}\n.tile,.empty{width:100%;aspect-ratio:1;min-width:0;min-height:0;border-radius:10px}\n.tile{display:grid;grid-template-rows:auto minmax(0,1fr);gap:3px;padding:5px;border:1px solid #6c849d;color:inherit;background:#20384e;font:inherit;cursor:pointer}\n.tile span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere;line-height:1.15;font-size:clamp(.65rem,2.7vw,.85rem)}\n.tile.movable,.tile[aria-pressed=true],button[aria-pressed=true]{border:2px solid #8ef3d5;background:#285247}\n.empty{border:1px dashed #6c849d}button{color:inherit;background:#20384e;border:1px solid #7690a1;border-radius:7px;padding:.4rem .6rem;font:inherit;cursor:pointer}\nbutton:focus-visible,summary:focus-visible{outline:2px solid #ffdf9a}a{color:#a8ffe1}\n</style>\n<main>\n<h1><a href=\"https://www.youtube.com/watch?v=SePj8-L8vQ8\" target=\"_blank\" rel=\"noopener\">2.5 Da cosa è fatto un Qubit?</a></h1>\n<details><summary>Come si gioca?</summary>Fai scorrere i tasselli da 1 a 8 verso il vuoto. Quando sono in ordine, tocca la svolta decisiva e rispondi sotto la griglia.</details>\n<div class=\"board\" aria-label=\"Griglia scorrevole 3 per 3\"></div>\n<div class=\"vote-row\" role=\"group\" aria-labelledby=\"vote-question\">\n  <strong id=\"vote-question\">Questo titolo regge?</strong>\n  <button type=\"button\" data-vote=\"Regge\">Sì</button>\n  <button type=\"button\" data-vote=\"Non regge\">No</button>\n</div>\n<button type=\"button\" id=\"reset\">Ricomincia</button>\n<p id=\"vote\" role=\"status\"></p>\n<p id=\"progress\" role=\"status\"></p>\n<p id=\"result\" role=\"status\"></p>\n<footer><a href=\"https://www.youtube.com/watch?v=SePj8-L8vQ8\" target=\"_blank\" rel=\"noopener\">Materiale originale</a></footer>\n</main>\n<script id=\"data\" type=\"application/json\">{\"title\": \"2.5 Da cosa è fatto un Qubit?\", \"points\": [\"Qual è un qubit fatto di un computer quantistico reale?\", \"Qualcosa fisico con due stati distinti: luce, atomi, piccoli circuiti, e altro ancora.\", \"Quantum computing, spiegato in modo che in realtà fa senso.\", \"Fino ad ora un qubit è stato solo un'idea su una pagina: uno stato zero, uno stato, e superposizioni tra.\", \"Un qubit reale deve essere fatto da qualcosa di reale.\", \"Questo è il video 14 di 54 nella serie Qubit Academy, che segue Thomas G.\", \"Nuovo alla serie? inizia con il video 1, \\\"Che cosa è un bit?\\\", nella playlist del capitolo 1. già guardato? il prossimo video è collegato alla schermata finale.\", \"Quantificazione Quantificazione Quantificazione Quantificazione Quantificazione Quantificazione\"], \"decisive\": null, \"verdict\": \"Da verificare\"}</script>\n<script>\nconst data = JSON.parse(document.querySelector(\"#data\").textContent);\nconst board = document.querySelector(\".board\");\nconst progress = document.querySelector(\"#progress\");\nconst result = document.querySelector(\"#result\");\nconst vote = document.querySelector(\"#vote\");\nconst votes = [...document.querySelectorAll(\"[data-vote]\")];\nconst goal = [1,2,3,4,5,6,7,8,0];\nconst shuffle = [7,4,3,6,7,4,1,2,5,4,3,0];\nlet cells, evidence, complete;\nfunction swap(a,b) { [cells[a],cells[b]] = [cells[b],cells[a]]; }\nfunction adjacent(a,b) {\n  return Math.abs(Math.floor(a / 3) - Math.floor(b / 3)) + Math.abs(a % 3 - b % 3) === 1;\n}\nfunction render(focus) {\n  const blank = cells.indexOf(0);\n  complete = cells.every((value,index) => value === goal[index]);\n  board.replaceChildren();\n  cells.forEach((value,index) => {\n    const cell = document.createElement(value ? \"button\" : \"div\");\n    cell.className = value ? \"tile\" : \"empty\";\n    if (value) {\n      cell.type = \"button\";\n      const label = document.createElement(\"span\");\n      const detail = data.points[value - 1];\n      const words = detail.trim().split(/\\s+/);\n      const short = [];\n      for (const word of words) {\n        if (short.length === 4 || (short.length && [...short, word].join(\" \").length > 32)) break;\n        short.push(word);\n      }\n      label.textContent = short.join(\" \") + (short.length < words.length ? \"…\" : \"\");\n      cell.title = detail;\n      cell.setAttribute(\"aria-label\", value + \". \" + detail);\n      cell.append(value,label);\n      cell.classList.toggle(\"movable\",!complete && adjacent(index,blank));\n      if (complete) cell.setAttribute(\"aria-pressed\",String(evidence === value));\n      cell.onclick = () => {\n        if (complete) {\n          evidence = value;\n          result.textContent = \"\";\n          progress.textContent = \"Prova scelta: \" + data.points[value - 1];\n        } else if (adjacent(index,blank)) {\n          swap(index,blank);\n          progress.textContent = \"\";\n        } else {\n          progress.textContent = \"Sposta un tassello accanto alla casella libera.\";\n          return;\n        }\n        render(value);\n      };\n    } else cell.setAttribute(\"aria-label\",\"Casella libera\");\n    board.append(cell);\n  });\n  if (complete && !evidence) progress.textContent = \"Griglia ricomposta. Scegli la svolta decisiva.\";\n  if (focus) board.children[cells.indexOf(focus)].focus({preventScroll:true});\n}\nfunction reset() {\n  cells = goal.slice();\n  for (const index of shuffle) swap(cells.indexOf(0),index);\n  evidence = null;\n  progress.textContent = vote.textContent = result.textContent = \"\";\n  votes.forEach(button => button.setAttribute(\"aria-pressed\",\"false\"));\n  render();\n}\nvotes.forEach(button => button.onclick = () => {\n  const choice = button.dataset.vote;\n  votes.forEach(other => other.setAttribute(\"aria-pressed\",String(other === button)));\n  if (!complete || !evidence) {\n    vote.textContent = \"Prima valutazione: \" + choice + \". Completa la griglia e scegli una svolta.\";\n    return;\n  }\n  if (data.decisive && data.decisive !== evidence) {\n    vote.textContent = \"Riesamina le svolte e scegli quella decisiva per il titolo.\";\n    return;\n  }\n  vote.textContent = \"Il tuo giudizio: \" + choice + \".\";\n  result.textContent = \"Verdetto editoriale: \" + data.verdict + \". \" + data.points[evidence - 1];\n  result.tabIndex = -1;\n  result.focus();\n});\ndocument.querySelector(\"#reset\").onclick = reset;\nreset();\n</script>\n</html>\n",
+      "categories": [
+        "Chip e dispositivi"
+      ],
+      "qwatdoku": {
+        "title": "2.5 Da cosa è fatto un Qubit?",
+        "points": [
+          "Qual è un qubit fatto di un computer quantistico reale?",
+          "Qualcosa fisico con due stati distinti: luce, atomi, piccoli circuiti, e altro ancora.",
+          "Quantum computing, spiegato in modo che in realtà fa senso.",
+          "Fino ad ora un qubit è stato solo un'idea su una pagina: uno stato zero, uno stato, e superposizioni tra.",
+          "Un qubit reale deve essere fatto da qualcosa di reale.",
+          "Questo è il video 14 di 54 nella serie Qubit Academy, che segue Thomas G.",
+          "Nuovo alla serie? inizia con il video 1, \"Che cosa è un bit?\", nella playlist del capitolo 1. già guardato? il prossimo video è collegato alla schermata finale.",
+          "Quantificazione Quantificazione Quantificazione Quantificazione Quantificazione Quantificazione"
+        ],
+        "decisive": null,
+        "verdict": "Da verificare"
+      },
+      "key": "7f9fd8da74a48bc025c8dfad6d2584a99b9dd084188566f0014bb5367c3e7a08",
+      "source_archived": true,
+      "position": 2
+    },
+    {
+      "format_code": "3",
+      "format_label": "Carousel",
+      "title": "Chip di 107-Qubit in Cina, porta logica correttata",
+      "html": "<!doctype html><html lang=\"it\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Chip di 107-Qubit in Cina, porta logica correttata</title><style>\n:root{color-scheme:dark;font:16px system-ui;color:#eff8fc;background:#142336}\n*{box-sizing:border-box}[hidden]{display:none!important}body,h1,p,blockquote{margin:0}body{min-height:100vh}\nmain{width:100%;max-width:480px;aspect-ratio:4/5;padding:7%;display:flex;flex-direction:column;gap:12px;overflow:hidden;background:linear-gradient(145deg,#1f4751,#152237)}\nh1{font-size:26.67px;line-height:1.12;overflow-wrap:anywhere}p,blockquote{white-space:pre-wrap;overflow-wrap:anywhere}\n.body{flex:1;min-height:0;display:grid;align-content:safe center;overflow:auto;font-size:17.33px;line-height:1.45}\nfooter{font-size:14.67px}a{color:#a4ffe2}button{font:inherit;color:inherit;background:#1d3145;border:1px solid #7995ad;border-radius:8px;padding:8px;cursor:pointer;text-align:left}button:disabled{opacity:.7}\n.quiz-options{display:grid;gap:7px}.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.controls span{margin-right:auto}\n.good{background:#245943}.bad{background:#663535}.question{margin:0 0 10px}.feedback{min-height:1.4em}.game-track{display:block;width:100%;height:70px;margin:0 0 10px}\n.quiz-badge{justify-self:start;margin-top:8px;padding:4px 12px;border-radius:20px;background:#245943;color:#fff;font-weight:800}\n.comics{color:#1d1610;background:radial-gradient(#1115 18%,transparent 22%) 0 0/8px 8px,conic-gradient(from 10deg,#eb5440,#e6a730,#428da8,#eb5440);border:5px solid #221815}\n.comics h1{background:#f9e6a4;padding:10px;border:3px solid #221815;font:700 25px Impact,system-ui}\n.comics blockquote{max-height:100%;overflow:auto;background:#fff1bb;border:4px solid #221815;padding:18px;font:700 25px/1.14 Impact,\"Arial Black\",sans-serif;box-shadow:7px 7px #201710;transform:rotate(-2deg);margin:10px}.comics a{color:#1d1610;background:#fff0aa;padding:3px}\n.comic-panels{display:flex;height:22%;flex-shrink:0;gap:8px}.comic-panels span{flex:1;transform:skew(-7deg);border:4px solid #221815;background:radial-gradient(#17141377 17%,transparent 22%) 0 0/6px 6px,conic-gradient(from -20deg at 30% 70%,#ffd95e 0 40%,#d74834 0 60%,#ffd95e 0)}.comic-panels span:nth-child(2){background-color:#4495ad;filter:hue-rotate(155deg)}.comic-panels span:nth-child(3){filter:hue-rotate(-25deg)}\n@media(max-width:380px){h1{font-size:21px}.body{font-size:15px}.comics blockquote{font-size:18px}}\n.arcade{background:#141c40;padding:6%;gap:10px}.arcade h1{color:#d8fff9}.arcade canvas{width:100%;display:block;touch-action:manipulation;background:#111835}.arcade .stage{position:relative}.arcade .gate{position:absolute;inset:0;background:#121a3aea;padding:4%;overflow:auto}.arcade .gate h2{margin:0 0 6px;font-size:clamp(17px,5vw,24px)}.arcade .gate p{margin-bottom:6px}.arcade .gate button{display:block;margin:3px 0;padding:4px 10px}.arcade #jump{align-self:flex-end;background:#69ddc4;color:#142331;font-weight:800;padding:8px 18px;touch-action:manipulation}\n.qwat{padding:3%;gap:7px;background:#182c24;color:#fff5cf}.qwat h1{font-size:clamp(19px,6vw,29px)}.qwat .stage{position:relative}.qwat canvas{display:block;width:100%;image-rendering:pixelated}.qwat #hud{font-size:clamp(12px,3vw,16px)}\n.qwat #gate{position:absolute;inset:5% 7%;display:grid;align-content:center;gap:10px;background:#172a23eb;padding:12px;text-align:center}.qwat #gate h2{margin:0}.qwat button{background:#244a39;color:#fff3c8;border-color:#9bb968;text-align:center;padding:6px 10px;touch-action:manipulation}.qwat .controls{justify-content:center;gap:5px}.qwat .controls button{flex:1}.qwat #hint{font-size:clamp(11px,3vw,14px)}\n.comics.illustrated{border:0;position:relative;background-size:cover;background-position:center;padding:5%;justify-content:center}\n.illustrated blockquote{padding:0 5%;border:0;margin:0;box-shadow:none;background:none;transform:rotate(-4deg);text-align:center;font-size:clamp(21px,6.5vw,37px);line-height:.99;color:#a52e24;-webkit-text-stroke:.7px #161313;filter:drop-shadow(2px 2px #ffe18b)}\n.illustrated .body{flex:initial;max-height:36%;margin-inline:11%;padding:5%;overflow:auto;scrollbar-width:none}\n.illustrated footer{position:absolute;bottom:4%;right:5%}\n\n    #cb{position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;padding:0;gap:0;background:var(--dark);color:var(--light);container-type:inline-size}\n    #cb .slide{position:relative;display:grid;align-content:center;gap:3cqw;padding:10cqw;overflow:auto;min-height:0;isolation:isolate}\n    #cb h1,#cb h2{font-family:var(--display);line-height:1.08;margin:0;overflow-wrap:anywhere}\n    #cb h1{font-size:clamp(20px,9.5cqw,48px)}#cb h2{font-size:clamp(18px,6.4cqw,32px)}\n    #cb p{font:clamp(14px,5.6cqw,28px)/1.16 var(--body);white-space:pre-wrap;overflow-wrap:anywhere}\n    #cb .copy{background:var(--paper);color:var(--ink)}\n    #cb .serif{font-family:var(--serif);font-style:italic}#cb .accent{color:var(--accent)}\n    #cb .cover img{width:100%;max-height:44cqw;object-fit:contain;object-position:center}\n    #cb .photographic{align-content:end}\n    #cb .photographic img{position:absolute;inset:0;height:100%;max-height:none;object-fit:cover;z-index:-2}\n    #cb .photographic::before{content:\"\";position:absolute;inset:0;background:linear-gradient(transparent,#071019e8);z-index:-1}\n    #cb .hand-drawn{background:var(--paper);color:var(--ink)}\n    #cb .illustrated-collage img{object-fit:cover;transform:rotate(-3deg);border:4px solid var(--paper);box-shadow:8px 8px var(--accent)}\n    #cb .editorial-geometric{background:var(--dark)}\n    #cb .editorial-geometric img{position:absolute;inset:0;height:100%;max-height:none;object-fit:cover;z-index:-2}\n    #cb .editorial-geometric{align-content:start}\n    #cb nav{display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:5px 7px}\n    #cb footer{margin-left:auto}#cb nav button{font-size:clamp(11px,3cqw,15px);padding:4px}\n    #cb output{position:absolute;z-index:2;top:6px;right:8px;background:#18242b;color:#fff;padding:3px 5px;border-radius:4px}\n    </style></head><body><main id=\"cb\" style=\"--paper:#f3eee4;--ink:#18242b;--dark:#18242b;--light:#ffffff;--accent:#5fa089;--display:Georgia,serif;--body:system-ui,sans-serif;--serif:Georgia,serif\"><output aria-live=\"polite\"></output><section class=\"slide cover illustrated-collage\"><img src=\"https://leosorge.github.io/fantasia/carousel-covers/illustrated-collage.jpg\" alt=\"\"><h1>Chip di 107-Qubit in Cina, porta logica correttata</h1></section><section class=\"slide copy\" hidden><h2>Un team in Cina ha eseguito un intero set di porta logica…</h2><p>Un team in Cina ha eseguito un intero set di porta logica corretta per errori su un chip di superconduzione da 107 qub, con la correzione di errore che funziona tutto il tempo.</p></section><section class=\"slide copy\" hidden><h2>Si tratta di un primo per il hardware di superconduzione.</h2><p>Si tratta di un primo per il hardware di superconduzione.</p></section><section class=\"slide copy\" hidden><h2>Ma la porta chiave a due qub ha dato il risultato giusto…</h2><p>Ma la porta chiave a due qub ha dato il risultato giusto solo circa il 55-64 per cento del tempo, e alcuni esperti dicono che le macchine neutrali sono in avanti.</p></section><section class=\"slide copy\" hidden><h2>I ricercatori dell&#x27;Università di Scienza e Tecnologia…</h2><p>I ricercatori dell&#x27;Università di Scienza e Tecnologia della Cina (USTC), guidati da Jian-Wei Pan e lavorando con l&#x27;Università di Tsinghua, hanno usato il processore Zuchongzhi 3.2 per dimostrare logiche C-NOT, Hadamard, e S porte (un set di generazione di Clifford) su distanza-3 patch di codice superficiale, utilizzando la chirurgia lattice e la deformazione del codice, la decodifica della rete neurale, e nessun post-selezione.</p></section><section class=\"slide copy\" hidden><h2>Pubblicato in Scienza il 3 dicembre 2026.</h2><p>Pubblicato in Scienza il 3 dicembre 2026.</p></section><nav aria-label=\"Navigazione carosello\"><button id=\"cb-back\">Indietro</button><button id=\"cb-next\">Avanti</button><footer><a href=\"https://www.youtube.com/watch?v=U6X7mVr_JNA\" target=\"_blank\" rel=\"noopener\">Materiale originale</a></footer></nav></main><script>\n    const slides=[...document.querySelectorAll('#cb .slide')];\n    const position=document.querySelector('#cb output');\n    const back=document.querySelector('#cb-back'), next=document.querySelector('#cb-next');\n    let index=0;\n    function show() {\n      slides.forEach((slide,i)=>{slide.hidden=i!==index;});\n      position.value=(index+1)+' / '+slides.length;\n      back.disabled=index===0;\n      next.disabled=index===slides.length-1;\n    }\n    back.onclick=()=>{index--;show();};\n    next.onclick=()=>{index++;show();};\n    show();\n    </script></body></html>",
+      "categories": [
+        "Chip e dispositivi"
+      ],
+      "qwatdoku": {
+        "title": "Chip di 107-Qubit in Cina, porta logica correttata",
+        "points": [
+          "Si tratta di un primo per il hardware di superconduzione.",
+          "Ma la porta chiave a due qub ha dato il risultato giusto solo circa il 55-64 per cento del tempo, e alcuni esperti dicono che le macchine neutrali sono in avanti.",
+          "- Routing logico dello stato: fedeltà decodificata da 0,84 a 0,91",
+          "- Logical S: fidelità media di porta 0.846",
+          "- Logica C-NOT: fidelità di stato di Bell da 0,550 a 0,624 su sei input (tutti al di sopra del limite separabile di 0,5); fidelità media del processo da 0,643",
+          "Lin et al., \"Operazioni logiche di codice di superficie su un processore quantum super conduttivo\", Science 394, 1115-1120 (Dec 3, 2026).",
+          "Preimpressione: arXiv:2607.01473",
+          "#QuantumComputing #Quantum #ErrorCorrection #Qubits #Zuchongzhi #ScienceNews #Fisica #CuriousMinds"
+        ],
+        "decisive": null,
+        "verdict": "Da verificare"
+      },
+      "key": "a3ee9c532dff70bbc9f776d16890ef7bf650304d933d4fd89904e3b5ae9d6e14",
+      "source_archived": true,
+      "position": 3
+    },
+    {
       "format_code": "2",
       "format_label": "Quiz",
       "title": "I tuoi messaggi crittografati sono stati copiati anni fa. AI potrebbe essere ciò che finalmente li apre",
@@ -11,7 +92,7 @@
       "qwatdoku": null,
       "key": "435e940f5d348c5f3ac5e2ac8fd01099d182d6d05a991a75b247a19796568a70",
       "source_archived": true,
-      "position": 1,
+      "position": 4,
       "published_on": "2026-12-08"
     },
     {
@@ -25,7 +106,7 @@
       "qwatdoku": null,
       "key": "11833a978452b30c39298e485c3331e9c61ea1623d2c140398e388a31b149cf0",
       "source_archived": true,
-      "position": 2,
+      "position": 5,
       "published_on": "2026-12-08"
     },
     {
@@ -39,7 +120,7 @@
       "qwatdoku": null,
       "key": "68727db16d9e965698f6abdf9e0e3d14e4e032031271a9739f4221eaa05ea780",
       "source_archived": true,
-      "position": 3,
+      "position": 6,
       "published_on": "2026-12-08"
     },
     {
@@ -53,7 +134,7 @@
       "qwatdoku": null,
       "key": "c0dc1b38542172da316cd6168365921b6ef75791f45268c52dc547f974b23ea0",
       "source_archived": true,
-      "position": 4,
+      "position": 7,
       "published_on": "2026-12-08"
     },
     {
@@ -67,7 +148,7 @@
       "qwatdoku": null,
       "key": "69f7c0d59b13a66a25aaf26a1954d6aca02a31efc63b830b4fc2fe54ad547bad",
       "source_archived": true,
-      "position": 5,
+      "position": 8,
       "published_on": "2026-12-08"
     },
     {
@@ -81,7 +162,7 @@
       "qwatdoku": null,
       "key": "8d0eea8ae5d2655e6f37577dbde856e1b9323fd5c770a8dc4a66a974ff5207bf",
       "source_archived": true,
-      "position": 6,
+      "position": 9,
       "published_on": "2026-12-08"
     },
     {
@@ -95,7 +176,7 @@
       "qwatdoku": null,
       "key": "9adf187a9087aac42c20c30ef8922803e0e8b925a01f64687354a96b8f06b940",
       "source_archived": true,
-      "position": 7,
+      "position": 10,
       "published_on": "2026-12-07"
     },
     {
@@ -109,7 +190,7 @@
       "qwatdoku": null,
       "key": "0d7119522a1a506a5ff13b26efe0bff696880b24926c17716365b0dc69f324b2",
       "source_archived": true,
-      "position": 8,
+      "position": 11,
       "published_on": "2026-12-07"
     },
     {
@@ -123,7 +204,7 @@
       "qwatdoku": null,
       "key": "991b843f2d82e9708e04cbcc87f714782bef8bc357d8e0a852cd47b834cd9c9f",
       "source_archived": true,
-      "position": 9,
+      "position": 12,
       "published_on": "2026-12-07"
     },
     {
@@ -152,7 +233,7 @@
       },
       "key": "780bffa2ab79cd02dc4a0927a23002468b218901fad7137325f907f9a5aea788",
       "source_archived": true,
-      "position": 10,
+      "position": 13,
       "published_on": "2026-12-07"
     },
     {
@@ -180,7 +261,7 @@
       },
       "key": "b285d29b062d2a21fbdd8f2bfce96efc053b9cf10eb935200891f1079faa8948",
       "source_archived": true,
-      "position": 11,
+      "position": 14,
       "published_on": "2026-12-07"
     },
     {
@@ -194,7 +275,7 @@
       "qwatdoku": null,
       "key": "16da33689bb2347c9784347f185ef2ce8bd755fac938b56632c9fab08482b656",
       "source_archived": true,
-      "position": 12,
+      "position": 15,
       "published_on": "2026-12-07"
     },
     {
@@ -208,7 +289,7 @@
       "qwatdoku": null,
       "key": "a94396c6fa482121e4f71b9d399ee4539ef350eddd24a013d407adecd3759699",
       "source_archived": true,
-      "position": 13,
+      "position": 16,
       "published_on": "2026-12-07"
     },
     {
@@ -223,7 +304,7 @@
       "qwatdoku": null,
       "key": "a19b8bf456f3b4dee48d8e0e1a14ce883a961081df465398c15016c0742f90af",
       "source_archived": true,
-      "position": 14,
+      "position": 17,
       "published_on": "2026-12-06"
     },
     {
@@ -237,7 +318,7 @@
       "qwatdoku": null,
       "key": "91c513160db57cd5e189ab28e9a7201b0cfb81093542fccaf7c766bd888834f5",
       "source_archived": true,
-      "position": 15,
+      "position": 18,
       "published_on": "2026-12-06"
     },
     {
@@ -251,7 +332,7 @@
       "qwatdoku": null,
       "key": "e044d98ca5cd76dea83e1a2f4a47e971a5c85826bc7d00b64c8f96e2b0bdd183",
       "source_archived": true,
-      "position": 16,
+      "position": 19,
       "published_on": "2026-12-06"
     },
     {
@@ -280,7 +361,7 @@
       },
       "key": "7ba091e0e5e82a45fa9df7c0e5b26b012fa0fac2d9ab32c508d94bf14aea207f",
       "source_archived": true,
-      "position": 17,
+      "position": 20,
       "published_on": "2026-12-06"
     },
     {
@@ -309,7 +390,7 @@
       },
       "key": "cc3d9ff6bc60bf1f945c374b6176932530a9c00f6ba29c03e9193390061ab2ce",
       "source_archived": true,
-      "position": 18,
+      "position": 21,
       "published_on": "2026-12-06"
     },
     {
@@ -337,7 +418,7 @@
       },
       "key": "3b49fa4c75858e253f3300bed53b34b8b2516dd047fbbb9c06fbb82753fe8c25",
       "source_archived": true,
-      "position": 19,
+      "position": 22,
       "published_on": "2026-12-06"
     },
     {
@@ -365,7 +446,7 @@
       },
       "key": "6a3396a6bcd5bdbc248c1978a8d4a42f4604b0541c9f3e5052fe9752ea0fc06e",
       "source_archived": true,
-      "position": 20,
+      "position": 23,
       "published_on": "2026-12-06"
     },
     {
@@ -378,76 +459,6 @@
       ],
       "qwatdoku": null,
       "key": "50c3c77af32a4c50ce3673f4de1a4f569711057e7e926db9ad165be47aaba903",
-      "source_archived": true,
-      "position": 21,
-      "published_on": "2026-12-06"
-    },
-    {
-      "format_code": "3",
-      "format_label": "Carousel",
-      "title": "In soli 36 mesi l'India ha fatto questo, l'arma segreta di Amog è pronta, lo spionaggio cinese fallirà!",
-      "html": "<!doctype html><html lang=\"it\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>In soli 36 mesi l&#x27;India ha fatto questo, l&#x27;arma segreta di Amog è pronta, lo spionaggio cinese fallirà!</title><style>\n:root{color-scheme:dark;font:16px system-ui;color:#eff8fc;background:#142336}\n*{box-sizing:border-box}[hidden]{display:none!important}body,h1,p,blockquote{margin:0}body{min-height:100vh}\nmain{width:100%;max-width:480px;aspect-ratio:4/5;padding:7%;display:flex;flex-direction:column;gap:12px;overflow:hidden;background:linear-gradient(145deg,#1f4751,#152237)}\nh1{font-size:26.67px;line-height:1.12;overflow-wrap:anywhere}p,blockquote{white-space:pre-wrap;overflow-wrap:anywhere}\n.body{flex:1;min-height:0;display:grid;align-content:safe center;overflow:auto;font-size:17.33px;line-height:1.45}\nfooter{font-size:14.67px}a{color:#a4ffe2}button{font:inherit;color:inherit;background:#1d3145;border:1px solid #7995ad;border-radius:8px;padding:8px;cursor:pointer;text-align:left}button:disabled{opacity:.7}\n.quiz-options{display:grid;gap:7px}.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.controls span{margin-right:auto}\n.good{background:#245943}.bad{background:#663535}.question{margin:0 0 10px}.feedback{min-height:1.4em}.game-track{display:block;width:100%;height:70px;margin:0 0 10px}\n.quiz-badge{justify-self:start;margin-top:8px;padding:4px 12px;border-radius:20px;background:#245943;color:#fff;font-weight:800}\n.comics{color:#1d1610;background:radial-gradient(#1115 18%,transparent 22%) 0 0/8px 8px,conic-gradient(from 10deg,#eb5440,#e6a730,#428da8,#eb5440);border:5px solid #221815}\n.comics h1{background:#f9e6a4;padding:10px;border:3px solid #221815;font:700 25px Impact,system-ui}\n.comics blockquote{max-height:100%;overflow:auto;background:#fff1bb;border:4px solid #221815;padding:18px;font:700 25px/1.14 Impact,\"Arial Black\",sans-serif;box-shadow:7px 7px #201710;transform:rotate(-2deg);margin:10px}.comics a{color:#1d1610;background:#fff0aa;padding:3px}\n.comic-panels{display:flex;height:22%;flex-shrink:0;gap:8px}.comic-panels span{flex:1;transform:skew(-7deg);border:4px solid #221815;background:radial-gradient(#17141377 17%,transparent 22%) 0 0/6px 6px,conic-gradient(from -20deg at 30% 70%,#ffd95e 0 40%,#d74834 0 60%,#ffd95e 0)}.comic-panels span:nth-child(2){background-color:#4495ad;filter:hue-rotate(155deg)}.comic-panels span:nth-child(3){filter:hue-rotate(-25deg)}\n@media(max-width:380px){h1{font-size:21px}.body{font-size:15px}.comics blockquote{font-size:18px}}\n.arcade{background:#141c40;padding:6%;gap:10px}.arcade h1{color:#d8fff9}.arcade canvas{width:100%;display:block;touch-action:manipulation;background:#111835}.arcade .stage{position:relative}.arcade .gate{position:absolute;inset:0;background:#121a3aea;padding:4%;overflow:auto}.arcade .gate h2{margin:0 0 6px;font-size:clamp(17px,5vw,24px)}.arcade .gate p{margin-bottom:6px}.arcade .gate button{display:block;margin:3px 0;padding:4px 10px}.arcade #jump{align-self:flex-end;background:#69ddc4;color:#142331;font-weight:800;padding:8px 18px;touch-action:manipulation}\n.qwat{padding:3%;gap:7px;background:#182c24;color:#fff5cf}.qwat h1{font-size:clamp(19px,6vw,29px)}.qwat .stage{position:relative}.qwat canvas{display:block;width:100%;image-rendering:pixelated}.qwat #hud{font-size:clamp(12px,3vw,16px)}\n.qwat #gate{position:absolute;inset:5% 7%;display:grid;align-content:center;gap:10px;background:#172a23eb;padding:12px;text-align:center}.qwat #gate h2{margin:0}.qwat button{background:#244a39;color:#fff3c8;border-color:#9bb968;text-align:center;padding:6px 10px;touch-action:manipulation}.qwat .controls{justify-content:center;gap:5px}.qwat .controls button{flex:1}.qwat #hint{font-size:clamp(11px,3vw,14px)}\n.comics.illustrated{border:0;position:relative;background-size:cover;background-position:center;padding:5%;justify-content:center}\n.illustrated blockquote{padding:0 5%;border:0;margin:0;box-shadow:none;background:none;transform:rotate(-4deg);text-align:center;font-size:clamp(21px,6.5vw,37px);line-height:.99;color:#a52e24;-webkit-text-stroke:.7px #161313;filter:drop-shadow(2px 2px #ffe18b)}\n.illustrated .body{flex:initial;max-height:36%;margin-inline:11%;padding:5%;overflow:auto;scrollbar-width:none}\n.illustrated footer{position:absolute;bottom:4%;right:5%}\n\n    #cb{position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;padding:0;gap:0;background:var(--dark);color:var(--light);container-type:inline-size}\n    #cb .slide{position:relative;display:grid;align-content:center;gap:3cqw;padding:10cqw;overflow:auto;min-height:0;isolation:isolate}\n    #cb h1,#cb h2{font-family:var(--display);line-height:1.08;margin:0;overflow-wrap:anywhere}\n    #cb h1{font-size:clamp(20px,9.5cqw,48px)}#cb h2{font-size:clamp(18px,6.4cqw,32px)}\n    #cb p{font:clamp(14px,5.6cqw,28px)/1.16 var(--body);white-space:pre-wrap;overflow-wrap:anywhere}\n    #cb .copy{background:var(--paper);color:var(--ink)}\n    #cb .serif{font-family:var(--serif);font-style:italic}#cb .accent{color:var(--accent)}\n    #cb .cover img{width:100%;max-height:44cqw;object-fit:contain;object-position:center}\n    #cb .photographic{align-content:end}\n    #cb .photographic img{position:absolute;inset:0;height:100%;max-height:none;object-fit:cover;z-index:-2}\n    #cb .photographic::before{content:\"\";position:absolute;inset:0;background:linear-gradient(transparent,#071019e8);z-index:-1}\n    #cb .hand-drawn{background:var(--paper);color:var(--ink)}\n    #cb .illustrated-collage img{object-fit:cover;transform:rotate(-3deg);border:4px solid var(--paper);box-shadow:8px 8px var(--accent)}\n    #cb .editorial-geometric{background:var(--dark)}\n    #cb .editorial-geometric img{position:absolute;inset:0;height:100%;max-height:none;object-fit:cover;z-index:-2}\n    #cb .editorial-geometric{align-content:start}\n    #cb nav{display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:5px 7px}\n    #cb footer{margin-left:auto}#cb nav button{font-size:clamp(11px,3cqw,15px);padding:4px}\n    #cb output{position:absolute;z-index:2;top:6px;right:8px;background:#18242b;color:#fff;padding:3px 5px;border-radius:4px}\n    </style></head><body><main id=\"cb\" style=\"--paper:#f3eee4;--ink:#18242b;--dark:#18242b;--light:#ffffff;--accent:#5fa089;--display:Georgia,serif;--body:system-ui,sans-serif;--serif:Georgia,serif\"><output aria-live=\"polite\"></output><section class=\"slide cover editorial-geometric\"><img src=\"https://leosorge.github.io/fantasia/carousel-covers/editorial-geometric.jpg\" alt=\"\"><h1>In soli 36 mesi l&#x27;India ha fatto questo, l&#x27;arma segreta di Amog è pronta, lo spionaggio cinese fallirà!</h1></section><section class=\"slide copy\" hidden><h2>L&#x27;India raggiunge 1.000 km di comunicazione Quantum-Secure…</h2><p>L&#x27;India raggiunge 1.000 km di comunicazione Quantum-Secure in 3 anni!</p></section><section class=\"slide copy\" hidden><h2>64-Qubit Chip, Labs &amp; Defence Edge</h2><p>64-Qubit Chip, Labs &amp; Defence Edge</p></section><section class=\"slide copy\" hidden><h2>Il 5 dicembre 2026, il Ministro della Scienza e della…</h2><p>Il 5 dicembre 2026, il Ministro della Scienza e della Tecnologia dell&#x27;Unione, Dr.</p></section><section class=\"slide copy\" hidden><h2>Jitendra Singh, ha annunciato che l&#x27;India ha raggiunto…</h2><p>Jitendra Singh, ha annunciato che l&#x27;India ha raggiunto 1.000 km di comunicazione quantificata indigena in soli tre anni nell&#x27;ambito della ₹6,003 crore Missione Quantificata Nazionale - superando il calendario iniziale di quattro a cinque anni - insieme al lancio di 23 nuovi laboratori di insegnamento quantificato, espandendo la rete nazionale a 46 laboratori in 17 stati e due territori dell&#x27;Unione.</p></section><section class=\"slide copy\" hidden><h2>#QuantumTechnology #NationalQuantumMission #IndianScience…</h2><p>#QuantumTechnology #NationalQuantumMission #IndianScience #MakeInIndia #QuantumComputing #DRDO #ISRO #CyberSecurity #AtmanirbharBharat #TechNews</p></section><nav aria-label=\"Navigazione carosello\"><button id=\"cb-back\">Indietro</button><button id=\"cb-next\">Avanti</button><footer><a href=\"https://www.youtube.com/watch?v=iQzv1gK6I68\" target=\"_blank\" rel=\"noopener\">Materiale originale</a></footer></nav></main><script>\n    const slides=[...document.querySelectorAll('#cb .slide')];\n    const position=document.querySelector('#cb output');\n    const back=document.querySelector('#cb-back'), next=document.querySelector('#cb-next');\n    let index=0;\n    function show() {\n      slides.forEach((slide,i)=>{slide.hidden=i!==index;});\n      position.value=(index+1)+' / '+slides.length;\n      back.disabled=index===0;\n      next.disabled=index===slides.length-1;\n    }\n    back.onclick=()=>{index--;show();};\n    next.onclick=()=>{index++;show();};\n    show();\n    </script></body></html>",
-      "categories": [
-        "Chip e dispositivi"
-      ],
-      "qwatdoku": {
-        "title": "In soli 36 mesi l'India ha fatto questo, l'arma segreta di Amog è pronta, lo spionaggio cinese fallirà!",
-        "points": [
-          "L'India raggiunge 1.000 km di comunicazione Quantum-Secure in 3 anni! 64-Qubit Chip, Labs & Defence Edge",
-          "Il ministro dell’Unione, Dr.",
-          "* Comprendere la distribuzione chiave quantistica (QKD) e come la crittografia basata su fotoni rileva la caduta immediata.",
-          "Waghmare sottolinea 28 start-up supportate, un chip superconducente da 64qubit e il computer quantistico fotonico da 6qubit dell'IISc.",
-          "Combattere le minacce informatiche più recenti e posizionare l'India come un hub globale di hardware quantum e cybersecurity.",
-          "Per domande di business, sponsorizzazioni o opportunità pubblicitarie sui nostri canali, si prega di contattare:",
-          "Tutti i marchi, loghi, visuali e materiale copyright utilizzati sono proprietà dei loro rispettivi proprietari.",
-          "Nessuna violazione del copyright è intesa, e tutti i diritti al materiale originale appartengono ai rispettivi creatori, società o titolari del copyright."
-        ],
-        "decisive": null,
-        "verdict": "Da verificare"
-      },
-      "key": "e573389ef5b8d8d1b0286749d33e67ae1cd35896ded97bf9775f22656e67ff43",
-      "source_archived": true,
-      "position": 22,
-      "published_on": "2026-12-06"
-    },
-    {
-      "format_code": "6.3",
-      "format_label": "Beatles · Son of Flowers",
-      "title": "Questo computer è più freddo dell'esterno! ✌️ Capitan e computer quantistici",
-      "html": "<!doctype html><html lang=\"it\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Questo computer è più freddo dell&#x27;esterno! ✌️ Capitan e computer quantistici</title><style>\n:root{color-scheme:dark;font:16px system-ui;color:#eff8fc;background:#142336}\n*{box-sizing:border-box}[hidden]{display:none!important}body,h1,p,blockquote{margin:0}body{min-height:100vh}\nmain{width:100%;max-width:480px;aspect-ratio:4/5;padding:7%;display:flex;flex-direction:column;gap:12px;overflow:hidden;background:linear-gradient(145deg,#1f4751,#152237)}\nh1{font-size:26.67px;line-height:1.12;overflow-wrap:anywhere}p,blockquote{white-space:pre-wrap;overflow-wrap:anywhere}\n.body{flex:1;min-height:0;display:grid;align-content:safe center;overflow:auto;font-size:17.33px;line-height:1.45}\nfooter{font-size:14.67px}a{color:#a4ffe2}button{font:inherit;color:inherit;background:#1d3145;border:1px solid #7995ad;border-radius:8px;padding:8px;cursor:pointer;text-align:left}button:disabled{opacity:.7}\n.quiz-options{display:grid;gap:7px}.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.controls span{margin-right:auto}\n.good{background:#245943}.bad{background:#663535}.question{margin:0 0 10px}.feedback{min-height:1.4em}.game-track{display:block;width:100%;height:70px;margin:0 0 10px}\n.quiz-badge{justify-self:start;margin-top:8px;padding:4px 12px;border-radius:20px;background:#245943;color:#fff;font-weight:800}\n.comics{color:#1d1610;background:radial-gradient(#1115 18%,transparent 22%) 0 0/8px 8px,conic-gradient(from 10deg,#eb5440,#e6a730,#428da8,#eb5440);border:5px solid #221815}\n.comics h1{background:#f9e6a4;padding:10px;border:3px solid #221815;font:700 25px Impact,system-ui}\n.comics blockquote{max-height:100%;overflow:auto;background:#fff1bb;border:4px solid #221815;padding:18px;font:700 25px/1.14 Impact,\"Arial Black\",sans-serif;box-shadow:7px 7px #201710;transform:rotate(-2deg);margin:10px}.comics a{color:#1d1610;background:#fff0aa;padding:3px}\n.comic-panels{display:flex;height:22%;flex-shrink:0;gap:8px}.comic-panels span{flex:1;transform:skew(-7deg);border:4px solid #221815;background:radial-gradient(#17141377 17%,transparent 22%) 0 0/6px 6px,conic-gradient(from -20deg at 30% 70%,#ffd95e 0 40%,#d74834 0 60%,#ffd95e 0)}.comic-panels span:nth-child(2){background-color:#4495ad;filter:hue-rotate(155deg)}.comic-panels span:nth-child(3){filter:hue-rotate(-25deg)}\n@media(max-width:380px){h1{font-size:21px}.body{font-size:15px}.comics blockquote{font-size:18px}}\n.arcade{background:#141c40;padding:6%;gap:10px}.arcade h1{color:#d8fff9}.arcade canvas{width:100%;display:block;touch-action:manipulation;background:#111835}.arcade .stage{position:relative}.arcade .gate{position:absolute;inset:0;background:#121a3aea;padding:4%;overflow:auto}.arcade .gate h2{margin:0 0 6px;font-size:clamp(17px,5vw,24px)}.arcade .gate p{margin-bottom:6px}.arcade .gate button{display:block;margin:3px 0;padding:4px 10px}.arcade #jump{align-self:flex-end;background:#69ddc4;color:#142331;font-weight:800;padding:8px 18px;touch-action:manipulation}\n.qwat{padding:3%;gap:7px;background:#182c24;color:#fff5cf}.qwat h1{font-size:clamp(19px,6vw,29px)}.qwat .stage{position:relative}.qwat canvas{display:block;width:100%;image-rendering:pixelated}.qwat #hud{font-size:clamp(12px,3vw,16px)}\n.qwat #gate{position:absolute;inset:5% 7%;display:grid;align-content:center;gap:10px;background:#172a23eb;padding:12px;text-align:center}.qwat #gate h2{margin:0}.qwat button{background:#244a39;color:#fff3c8;border-color:#9bb968;text-align:center;padding:6px 10px;touch-action:manipulation}.qwat .controls{justify-content:center;gap:5px}.qwat .controls button{flex:1}.qwat #hint{font-size:clamp(11px,3vw,14px)}\n.comics.illustrated{border:0;position:relative;background-size:cover;background-position:center;padding:5%;justify-content:center}\n.illustrated blockquote{padding:0 5%;border:0;margin:0;box-shadow:none;background:none;transform:rotate(-4deg);text-align:center;font-size:clamp(21px,6.5vw,37px);line-height:.99;color:#a52e24;-webkit-text-stroke:.7px #161313;filter:drop-shadow(2px 2px #ffe18b)}\n.illustrated .body{flex:initial;max-height:36%;margin-inline:11%;padding:5%;overflow:auto;scrollbar-width:none}\n.illustrated footer{position:absolute;bottom:4%;right:5%}\n.quote{position:relative;isolation:isolate;justify-content:center}.quote .body{flex:initial;max-height:77%;padding:1%;scrollbar-width:none}.quote blockquote{font:800 clamp(24px,8vw,43px)/1.1 Arial,sans-serif}.quote footer{position:absolute;bottom:5%;right:6%}.quote a{color:inherit}\n.prism{background:repeating-linear-gradient(90deg,#06091d65 0%,#ffffff38 .38%,transparent .85%,#1213357a 2.4%),radial-gradient(ellipse at 12% 79%,#33c9f2,transparent 40%),radial-gradient(ellipse at 97% 5%,#ffae71,transparent 47%),linear-gradient(135deg,#161744,#211144 51%,#392365);color:#fff6e7}.prism::before{content:\"\";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,#090818d9 0%,#09081840 55%,transparent 75%)}.prism blockquote{font-family:Arial,sans-serif;letter-spacing:-.045em}\n.beatles{color:#ffe6a2;background:#401868}.beatles::before,.beatles::after{content:\"\";position:absolute;width:130%;aspect-ratio:1;z-index:-1;border-radius:50%;background:repeating-conic-gradient(from 10deg,#f1af18 0deg 15deg,#ee5939 15deg 26deg,#f9dea1 26deg 36deg,#442067 36deg 48deg);transform:rotate(-12deg) scaleY(.61)}.beatles::before{left:-24%;top:-33%}.beatles::after{right:-37%;bottom:-38%}.beatles blockquote{font:900 clamp(14px,8cqw,42px)/1.03 Georgia,serif;letter-spacing:-.045em;transform:rotate(-3deg);background:#401868;border-radius:28% 14% 27% 18%;padding:6%}\n</style></head><body><main class=\"quote beatles\"><div class=\"body\"><blockquote>Questo computer è più freddo dell&#x27;esterno! ✌️ Capitan e computer quantistici</blockquote></div><footer><a href=\"https://www.youtube.com/watch?v=JpsDQqiNFHQ\" target=\"_blank\" rel=\"noopener\">Materiale originale</a></footer></main></body></html>",
-      "categories": [
-        "Chip e dispositivi"
-      ],
-      "qwatdoku": null,
-      "key": "d2e652494035bbeba9bc027bf14111938e9ef1ae5e5793bd0426496fa4bb9f0c",
-      "source_archived": true,
-      "position": 23,
-      "published_on": "2026-12-06"
-    },
-    {
-      "format_code": "2",
-      "format_label": "Quiz",
-      "title": "Come è diverso un bit quantico da un bit normale?",
-      "html": "<!doctype html><html lang=\"it\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Come è diverso un bit quantico da un bit normale?</title><style>\n:root{color-scheme:dark;font:16px system-ui;color:#eff8fc;background:#142336}\n*{box-sizing:border-box}[hidden]{display:none!important}body,h1,p,blockquote{margin:0}body{min-height:100vh}\nmain{width:100%;max-width:480px;aspect-ratio:4/5;padding:7%;display:flex;flex-direction:column;gap:12px;overflow:hidden;background:linear-gradient(145deg,#1f4751,#152237)}\nh1{font-size:26.67px;line-height:1.12;overflow-wrap:anywhere}p,blockquote{white-space:pre-wrap;overflow-wrap:anywhere}\n.body{flex:1;min-height:0;display:grid;align-content:safe center;overflow:auto;font-size:17.33px;line-height:1.45}\nfooter{font-size:14.67px}a{color:#a4ffe2}button{font:inherit;color:inherit;background:#1d3145;border:1px solid #7995ad;border-radius:8px;padding:8px;cursor:pointer;text-align:left}button:disabled{opacity:.7}\n.quiz-options{display:grid;gap:7px}.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.controls span{margin-right:auto}\n.good{background:#245943}.bad{background:#663535}.question{margin:0 0 10px}.feedback{min-height:1.4em}.game-track{display:block;width:100%;height:70px;margin:0 0 10px}\n.quiz-badge{justify-self:start;margin-top:8px;padding:4px 12px;border-radius:20px;background:#245943;color:#fff;font-weight:800}\n.comics{color:#1d1610;background:radial-gradient(#1115 18%,transparent 22%) 0 0/8px 8px,conic-gradient(from 10deg,#eb5440,#e6a730,#428da8,#eb5440);border:5px solid #221815}\n.comics h1{background:#f9e6a4;padding:10px;border:3px solid #221815;font:700 25px Impact,system-ui}\n.comics blockquote{max-height:100%;overflow:auto;background:#fff1bb;border:4px solid #221815;padding:18px;font:700 25px/1.14 Impact,\"Arial Black\",sans-serif;box-shadow:7px 7px #201710;transform:rotate(-2deg);margin:10px}.comics a{color:#1d1610;background:#fff0aa;padding:3px}\n.comic-panels{display:flex;height:22%;flex-shrink:0;gap:8px}.comic-panels span{flex:1;transform:skew(-7deg);border:4px solid #221815;background:radial-gradient(#17141377 17%,transparent 22%) 0 0/6px 6px,conic-gradient(from -20deg at 30% 70%,#ffd95e 0 40%,#d74834 0 60%,#ffd95e 0)}.comic-panels span:nth-child(2){background-color:#4495ad;filter:hue-rotate(155deg)}.comic-panels span:nth-child(3){filter:hue-rotate(-25deg)}\n@media(max-width:380px){h1{font-size:21px}.body{font-size:15px}.comics blockquote{font-size:18px}}\n.arcade{background:#141c40;padding:6%;gap:10px}.arcade h1{color:#d8fff9}.arcade canvas{width:100%;display:block;touch-action:manipulation;background:#111835}.arcade .stage{position:relative}.arcade .gate{position:absolute;inset:0;background:#121a3aea;padding:4%;overflow:auto}.arcade .gate h2{margin:0 0 6px;font-size:clamp(17px,5vw,24px)}.arcade .gate p{margin-bottom:6px}.arcade .gate button{display:block;margin:3px 0;padding:4px 10px}.arcade #jump{align-self:flex-end;background:#69ddc4;color:#142331;font-weight:800;padding:8px 18px;touch-action:manipulation}\n.qwat{padding:3%;gap:7px;background:#182c24;color:#fff5cf}.qwat h1{font-size:clamp(19px,6vw,29px)}.qwat .stage{position:relative}.qwat canvas{display:block;width:100%;image-rendering:pixelated}.qwat #hud{font-size:clamp(12px,3vw,16px)}\n.qwat #gate{position:absolute;inset:5% 7%;display:grid;align-content:center;gap:10px;background:#172a23eb;padding:12px;text-align:center}.qwat #gate h2{margin:0}.qwat button{background:#244a39;color:#fff3c8;border-color:#9bb968;text-align:center;padding:6px 10px;touch-action:manipulation}.qwat .controls{justify-content:center;gap:5px}.qwat .controls button{flex:1}.qwat #hint{font-size:clamp(11px,3vw,14px)}\n.comics.illustrated{border:0;position:relative;background-size:cover;background-position:center;padding:5%;justify-content:center}\n.illustrated blockquote{padding:0 5%;border:0;margin:0;box-shadow:none;background:none;transform:rotate(-4deg);text-align:center;font-size:clamp(21px,6.5vw,37px);line-height:.99;color:#a52e24;-webkit-text-stroke:.7px #161313;filter:drop-shadow(2px 2px #ffe18b)}\n.illustrated .body{flex:initial;max-height:36%;margin-inline:11%;padding:5%;overflow:auto;scrollbar-width:none}\n.illustrated footer{position:absolute;bottom:4%;right:5%}\n</style></head><body><main class=\"quiz\"><h1>Come è diverso un bit quantico da un bit normale?</h1><div class=\"body\" id=\"play\"></div><div class=\"controls\" id=\"quiz-navigation\"></div><footer><a href=\"https://www.youtube.com/watch?v=c_NSGxq7P4U\" target=\"_blank\" rel=\"noopener\">Materiale originale</a></footer></main><script id=\"data\" type=\"application/json\">{\"questions\": [{\"t\": \"Quale affermazione compare nel testo al punto 1?\", \"o\": [\"Come è un bit quantum diverso da un bit normale?\", \"Il testo indica che il tema è già stato abbandonato.\", \"Il testo annuncia che tutti i risultati sono definitivi.\"], \"answer\": 0, \"explanation\": \"Come è un bit quantum diverso da un bit normale?\"}, {\"t\": \"Quale affermazione compare nel testo al punto 2?\", \"o\": [\"Il testo indica che il tema è già stato abbandonato.\", \"ha due amplitudini che possono essere cancellate: due porte hanno dato 0 in 10.000 di 10.000 corse.\", \"Il testo annuncia che tutti i risultati sono definitivi.\"], \"answer\": 1, \"explanation\": \"ha due amplitudini che possono essere cancellate: due porte hanno dato 0 in 10.000 di 10.000 corse.\"}, {\"t\": \"Quale affermazione compare nel testo al punto 3?\", \"o\": [\"Il testo annuncia che tutti i risultati sono definitivi.\", \"Il testo indica che il tema è già stato abbandonato.\", \"Abbiamo costruito un qubit ideale in codice dalle equazioni del libro di testo e lo abbiamo guardato 10.000 volte in ogni impostazione, poi lo abbiamo scalato da 3 a 300 qubit.\"], \"answer\": 2, \"explanation\": \"Abbiamo costruito un qubit ideale in codice dalle equazioni del libro di testo e lo abbiamo guardato 10.000 volte in ogni impostazione, poi lo abbiamo scalato da 3 a 300 qubit.\"}, {\"t\": \"Quale affermazione compare nel testo al punto 4?\", \"o\": [\"Le domande risposte:\", \"Il testo indica che il tema è già stato abbandonato.\", \"Il testo annuncia che tutti i risultati sono definitivi.\"], \"answer\": 0, \"explanation\": \"Le domande risposte:\"}, {\"t\": \"Quale affermazione compare nel testo al punto 5?\", \"o\": [\"Il testo indica che il tema è già stato abbandonato.\", \"Un qubit è una moneta spinante?\", \"Il testo annuncia che tutti i risultati sono definitivi.\"], \"answer\": 1, \"explanation\": \"Un qubit è una moneta spinante?\"}]}</script><script>const {questions}=JSON.parse(document.getElementById(\"data\").textContent);\nconst area=document.getElementById(\"play\");\nconst navigation=document.getElementById(\"quiz-navigation\");\nlet i=0,score=0;\nfunction add(tag,text,host=area){\n  const element=document.createElement(tag);\n  if(text!==null)element.textContent=text;\n  host.append(element);\n  return element;\n}\nfunction button(label,action,host=area){\n  const element=add(\"button\",label,host);\n  element.type=\"button\";\n  element.onclick=action;\n  return element;\n}\nfunction render(){\n  area.replaceChildren();\n  navigation.replaceChildren();\n  area.scrollTop=0;\n  if(i===questions.length){\n    add(\"h2\",\"Quiz completato\");\n    add(\"p\",score+\" / \"+questions.length+\" risposte corrette\");\n    if(score>=4){\n      add(\"p\",\"OK!\").className=\"quiz-badge\";\n    }else{\n      const source=document.querySelector(\"footer a[href]\");\n      if(source){\n        const link=add(\"a\",\"Vuoi approfondire?\");\n        link.href=source.href;\n        link.target=\"_blank\";\n        link.rel=\"noopener noreferrer\";\n      }\n    }\n    button(\"Ricomincia\",()=>{i=0;score=0;render();},navigation).focus();\n    return;\n  }\n  const q=questions[i];\n  add(\"p\",(i+1)+\"/\"+questions.length);\n  add(\"p\",q.t).className=\"question\";\n  const options=add(\"div\",null);options.className=\"quiz-options\";\n  const controls=q.o.map((word,j)=>button(word,()=>answer(j),options));\n  const feedback=add(\"p\",\"\");feedback.className=\"feedback\";feedback.setAttribute(\"role\",\"status\");\n  const next=button(i+1===questions.length?\"Vedi risultato\":\"Domanda successiva\",()=>{\n    i++;\n    render();\n    area.querySelector(\"button\")?.focus({preventScroll:true});\n  },navigation);\n  next.disabled=true;\n  function answer(j){\n    if(!next.disabled)return;\n    const correct=j===q.answer;\n    if(correct)score++;\n    controls.forEach((control,k)=>{\n      control.disabled=true;\n      if(k===q.answer)control.classList.add(\"good\");\n      else if(k===j)control.classList.add(\"bad\");\n    });\n    feedback.textContent=correct?\"Risposta corretta.\":\"Risposta corretta: \"+q.o[q.answer]+\".\";\n    if(q.explanation) feedback.textContent+=\" \"+q.explanation;\n    next.disabled=false;\n    next.focus({preventScroll:true});\n  }\n}\nrender();\n</script></body></html>",
-      "categories": [
-        "Chip e dispositivi"
-      ],
-      "qwatdoku": {
-        "title": "Come è diverso un bit quantico da un bit normale?",
-        "points": [
-          "Come è un bit quantum diverso da un bit normale? ha due amplitudini che possono essere cancellate: due porte hanno dato 0 in 10.000 di 10.000 corse.",
-          "Un qubit è una moneta spinante?",
-          "Una moneta fluttuata due volte rimane 50/50 (5,010 a 4,990); due porte di Hadamard su un qubit ha dato 0 in 10.000 di 10.000 runs.",
-          "Due amplitudini, uno per 0 e uno per 1; quadrato, 0.866 e 0.5 danno una probabilità del 75% e del 25% di vedere 0 o 1.",
-          "A più di 300 bit (Holevo, 1973), anche se descrivere il loro stato richiede circa 2 x 10^90 numeri.",
-          "Google Willow 105, IBM Nighthawk 120 e Quantinuum Helios 98 qubits fisici; IBM Condor aveva 1.121 nel 2023.",
-          "Scritture e simulazioni realizzate per questo canale.",
-          "#Qubit #QuantumComputing #NumbersOnScreen"
-        ],
-        "decisive": null,
-        "verdict": "Da verificare"
-      },
-      "key": "56dab0608b5d45cce348f294f3b4b249b1973ceded029ae68739fad598df028b",
       "source_archived": true,
       "position": 24,
       "published_on": "2026-12-06"
@@ -612,7 +623,10 @@
     "c0dc1b38542172da316cd6168365921b6ef75791f45268c52dc547f974b23ea0": true,
     "68727db16d9e965698f6abdf9e0e3d14e4e032031271a9739f4221eaa05ea780": true,
     "11833a978452b30c39298e485c3331e9c61ea1623d2c140398e388a31b149cf0": true,
-    "435e940f5d348c5f3ac5e2ac8fd01099d182d6d05a991a75b247a19796568a70": true
+    "435e940f5d348c5f3ac5e2ac8fd01099d182d6d05a991a75b247a19796568a70": true,
+    "a3ee9c532dff70bbc9f776d16890ef7bf650304d933d4fd89904e3b5ae9d6e14": true,
+    "7f9fd8da74a48bc025c8dfad6d2584a99b9dd084188566f0014bb5367c3e7a08": true,
+    "1cba92b768003467181363d2b73b70c3d784a61fada9dd7f7d94a068bc73ddce": true
   },
   "seeded": true
 }
