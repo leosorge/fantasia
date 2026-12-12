@@ -1,6 +1,73 @@
 {
   "slots": [
     {
+      "format_code": "3",
+      "format_label": "Carousel",
+      "title": "Bell State Demo sul Real IBM Quantum Hardware, Stellora.AI Quantum Flow, WebUI",
+      "html": "<!doctype html><html lang=\"it\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Bell State Demo sul Real IBM Quantum Hardware, Stellora.AI Quantum Flow, WebUI</title><style>\n:root{color-scheme:dark;font:16px system-ui;color:#eff8fc;background:#142336}\n*{box-sizing:border-box}[hidden]{display:none!important}body,h1,p,blockquote{margin:0}body{min-height:100vh}\nmain{width:100%;max-width:480px;aspect-ratio:4/5;padding:7%;display:flex;flex-direction:column;gap:12px;overflow:hidden;background:linear-gradient(145deg,#1f4751,#152237)}\nh1{font-size:26.67px;line-height:1.12;overflow-wrap:anywhere}p,blockquote{white-space:pre-wrap;overflow-wrap:anywhere}\n.body{flex:1;min-height:0;display:grid;align-content:safe center;overflow:auto;font-size:17.33px;line-height:1.45}\nfooter{font-size:14.67px}a{color:#a4ffe2}button{font:inherit;color:inherit;background:#1d3145;border:1px solid #7995ad;border-radius:8px;padding:8px;cursor:pointer;text-align:left}button:disabled{opacity:.7}\n.quiz-options{display:grid;gap:7px}.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.controls span{margin-right:auto}\n.good{background:#245943}.bad{background:#663535}.question{margin:0 0 10px}.feedback{min-height:1.4em}.game-track{display:block;width:100%;height:70px;margin:0 0 10px}\n.quiz-badge{justify-self:start;margin-top:8px;padding:4px 12px;border-radius:20px;background:#245943;color:#fff;font-weight:800}\n.comics{color:#1d1610;background:radial-gradient(#1115 18%,transparent 22%) 0 0/8px 8px,conic-gradient(from 10deg,#eb5440,#e6a730,#428da8,#eb5440);border:5px solid #221815}\n.comics h1{background:#f9e6a4;padding:10px;border:3px solid #221815;font:700 25px Impact,system-ui}\n.comics blockquote{max-height:100%;overflow:auto;background:#fff1bb;border:4px solid #221815;padding:18px;font:700 25px/1.14 Impact,\"Arial Black\",sans-serif;box-shadow:7px 7px #201710;transform:rotate(-2deg);margin:10px}.comics a{color:#1d1610;background:#fff0aa;padding:3px}\n.comic-panels{display:flex;height:22%;flex-shrink:0;gap:8px}.comic-panels span{flex:1;transform:skew(-7deg);border:4px solid #221815;background:radial-gradient(#17141377 17%,transparent 22%) 0 0/6px 6px,conic-gradient(from -20deg at 30% 70%,#ffd95e 0 40%,#d74834 0 60%,#ffd95e 0)}.comic-panels span:nth-child(2){background-color:#4495ad;filter:hue-rotate(155deg)}.comic-panels span:nth-child(3){filter:hue-rotate(-25deg)}\n@media(max-width:380px){h1{font-size:21px}.body{font-size:15px}.comics blockquote{font-size:18px}}\n.arcade{background:#141c40;padding:6%;gap:10px}.arcade h1{color:#d8fff9}.arcade canvas{width:100%;display:block;touch-action:manipulation;background:#111835}.arcade .stage{position:relative}.arcade .gate{position:absolute;inset:0;background:#121a3aea;padding:4%;overflow:auto}.arcade .gate h2{margin:0 0 6px;font-size:clamp(17px,5vw,24px)}.arcade .gate p{margin-bottom:6px}.arcade .gate button{display:block;margin:3px 0;padding:4px 10px}.arcade #jump{align-self:flex-end;background:#69ddc4;color:#142331;font-weight:800;padding:8px 18px;touch-action:manipulation}\n.qwat{padding:3%;gap:7px;background:#182c24;color:#fff5cf}.qwat h1{font-size:clamp(19px,6vw,29px)}.qwat .stage{position:relative}.qwat canvas{display:block;width:100%;image-rendering:pixelated}.qwat #hud{font-size:clamp(12px,3vw,16px)}\n.qwat #gate{position:absolute;inset:5% 7%;display:grid;align-content:center;gap:10px;background:#172a23eb;padding:12px;text-align:center}.qwat #gate h2{margin:0}.qwat button{background:#244a39;color:#fff3c8;border-color:#9bb968;text-align:center;padding:6px 10px;touch-action:manipulation}.qwat .controls{justify-content:center;gap:5px}.qwat .controls button{flex:1}.qwat #hint{font-size:clamp(11px,3vw,14px)}\n.comics.illustrated{border:0;position:relative;background-size:cover;background-position:center;padding:5%;justify-content:center}\n.illustrated blockquote{padding:0 5%;border:0;margin:0;box-shadow:none;background:none;transform:rotate(-4deg);text-align:center;font-size:clamp(21px,6.5vw,37px);line-height:.99;color:#a52e24;-webkit-text-stroke:.7px #161313;filter:drop-shadow(2px 2px #ffe18b)}\n.illustrated .body{flex:initial;max-height:36%;margin-inline:11%;padding:5%;overflow:auto;scrollbar-width:none}\n.illustrated footer{position:absolute;bottom:4%;right:5%}\n\n    #cb{position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;padding:0;gap:0;background:var(--dark);color:var(--light);container-type:inline-size}\n    #cb .slide{position:relative;display:grid;align-content:center;gap:3cqw;padding:10cqw;overflow:auto;min-height:0;isolation:isolate}\n    #cb h1,#cb h2{font-family:var(--display);line-height:1.08;margin:0;overflow-wrap:anywhere}\n    #cb h1{font-size:clamp(20px,9.5cqw,48px)}#cb h2{font-size:clamp(18px,6.4cqw,32px)}\n    #cb p{font:clamp(14px,5.6cqw,28px)/1.16 var(--body);white-space:pre-wrap;overflow-wrap:anywhere}\n    #cb .copy{background:var(--paper);color:var(--ink)}\n    #cb .serif{font-family:var(--serif);font-style:italic}#cb .accent{color:var(--accent)}\n    #cb .cover img{width:100%;max-height:44cqw;object-fit:contain;object-position:center}\n    #cb .photographic{align-content:end}\n    #cb .photographic img{position:absolute;inset:0;height:100%;max-height:none;object-fit:cover;z-index:-2}\n    #cb .photographic::before{content:\"\";position:absolute;inset:0;background:linear-gradient(transparent,#071019e8);z-index:-1}\n    #cb .hand-drawn{background:var(--paper);color:var(--ink)}\n    #cb .illustrated-collage img{object-fit:cover;transform:rotate(-3deg);border:4px solid var(--paper);box-shadow:8px 8px var(--accent)}\n    #cb .editorial-geometric{background:var(--dark)}\n    #cb .editorial-geometric img{position:absolute;inset:0;height:100%;max-height:none;object-fit:cover;z-index:-2}\n    #cb .editorial-geometric{align-content:start}\n    #cb nav{display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:5px 7px}\n    #cb footer{margin-left:auto}#cb nav button{font-size:clamp(11px,3cqw,15px);padding:4px}\n    #cb output{position:absolute;z-index:2;top:6px;right:8px;background:#18242b;color:#fff;padding:3px 5px;border-radius:4px}\n    </style></head><body><main id=\"cb\" style=\"--paper:#f3eee4;--ink:#18242b;--dark:#18242b;--light:#ffffff;--accent:#5fa089;--display:Georgia,serif;--body:system-ui,sans-serif;--serif:Georgia,serif\"><output aria-live=\"polite\"></output><section class=\"slide cover editorial-geometric\"><img src=\"https://leosorge.github.io/fantasia/carousel-covers/editorial-geometric.jpg\" alt=\"\"><h1>Bell State Demo sul Real IBM Quantum Hardware, Stellora.AI Quantum Flow, WebUI</h1></section><section class=\"slide copy\" hidden><h2>Dal contesto scientifico al codice che funziona su un vero…</h2><p>Dal contesto scientifico al codice che funziona su un vero processore quantum.</p></section><section class=\"slide copy\" hidden><h2>Watch Stellora.AI Quantum Flow genera codice per un…</h2><p>Watch Stellora.AI Quantum Flow genera codice per un esperimento di stato di Bell, seguito da esecuzione su hardware IBM Quantum.</p></section><section class=\"slide copy\" hidden><h2>Spedito dal nostro proprietario Stellora.AI Core, Quantum…</h2><p>Spedito dal nostro proprietario Stellora.AI Core, Quantum Flow utilizza il materiale scientifico fornito, la teoria quantistica e la documentazione SDK mirata per supportare la generazione di codice quantistico, la risoluzione dei problemi e il raffinamento.</p></section><section class=\"slide copy\" hidden><h2>Questo passaggio segue il processo dal compito e dal…</h2><p>Questo passaggio segue il processo dal compito e dal codice generato all&#x27;esecuzione hardware e alla revisione dei risultati.</p></section><section class=\"slide copy\" hidden><h2>In questo demo</h2><p>In questo demo</p></section><nav aria-label=\"Navigazione carosello\"><button id=\"cb-back\">Indietro</button><button id=\"cb-next\">Avanti</button><footer><a href=\"https://www.youtube.com/watch?v=AZceOcC5740\" target=\"_blank\" rel=\"noopener\">Materiale originale</a></footer></nav></main><script>\n    const slides=[...document.querySelectorAll('#cb .slide')];\n    const position=document.querySelector('#cb output');\n    const back=document.querySelector('#cb-back'), next=document.querySelector('#cb-next');\n    let index=0;\n    function show() {\n      slides.forEach((slide,i)=>{slide.hidden=i!==index;});\n      position.value=(index+1)+' / '+slides.length;\n      back.disabled=index===0;\n      next.disabled=index===slides.length-1;\n    }\n    back.onclick=()=>{index--;show();};\n    next.onclick=()=>{index++;show();};\n    show();\n    </script></body></html>",
+      "categories": [
+        "Quantum computer lanciati o annunciati"
+      ],
+      "qwatdoku": {
+        "title": "Bell State Demo sul Real IBM Quantum Hardware, Stellora.AI Quantum Flow, WebUI",
+        "points": [
+          "Dal contesto scientifico al codice che funziona su un vero processore quantum.",
+          "Watch Stellora.AI Quantum Flow genera codice per un esperimento di stato di Bell, seguito da esecuzione su hardware IBM Quantum.",
+          "Questo passaggio segue il processo dal compito e dal codice generato all'esecuzione hardware e alla revisione dei risultati.",
+          "- Revisione del codice generato e del circuito.",
+          "- Preparare il circuito per l'esecuzione sul hardware IBM Quantum.",
+          "- Verificare i risultati delle misurazioni e confrontarli con il comportamento inteso.",
+          "La nostra missione a lungo termine comprende la ricerca avanzata sulla salute e altri campi scientifici che beneficiano l'umanità.",
+          "#QuantumComputing #IBMQuantum #StelloraAI #QuantumFlow #QuantumEntanglement #Agenti"
+        ],
+        "decisive": null,
+        "verdict": "Da verificare"
+      },
+      "key": "bc12d9b0aa46b69dca803906713f80c5547f9f7bab5268fa66b6e128e14152d1",
+      "source_archived": true,
+      "position": 1
+    },
+    {
+      "format_code": "2",
+      "format_label": "Quiz",
+      "title": "Circuiti quantici, valutazione di fase e codici di superficie topologici: Willow Λ = 2.14 CSC5-03",
+      "html": "<!doctype html><html lang=\"it\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Circuiti quantici, valutazione di fase e codici di superficie topologici: Willow Λ = 2.14 CSC5-03</title><style>\n:root{color-scheme:dark;font:16px system-ui;color:#eff8fc;background:#142336}\n*{box-sizing:border-box}[hidden]{display:none!important}body,h1,p,blockquote{margin:0}body{min-height:100vh}\nmain{width:100%;max-width:480px;aspect-ratio:4/5;padding:7%;display:flex;flex-direction:column;gap:12px;overflow:hidden;background:linear-gradient(145deg,#1f4751,#152237)}\nh1{font-size:26.67px;line-height:1.12;overflow-wrap:anywhere}p,blockquote{white-space:pre-wrap;overflow-wrap:anywhere}\n.body{flex:1;min-height:0;display:grid;align-content:safe center;overflow:auto;font-size:17.33px;line-height:1.45}\nfooter{font-size:14.67px}a{color:#a4ffe2}button{font:inherit;color:inherit;background:#1d3145;border:1px solid #7995ad;border-radius:8px;padding:8px;cursor:pointer;text-align:left}button:disabled{opacity:.7}\n.quiz-options{display:grid;gap:7px}.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.controls span{margin-right:auto}\n.good{background:#245943}.bad{background:#663535}.question{margin:0 0 10px}.feedback{min-height:1.4em}.game-track{display:block;width:100%;height:70px;margin:0 0 10px}\n.quiz-badge{justify-self:start;margin-top:8px;padding:4px 12px;border-radius:20px;background:#245943;color:#fff;font-weight:800}\n.comics{color:#1d1610;background:radial-gradient(#1115 18%,transparent 22%) 0 0/8px 8px,conic-gradient(from 10deg,#eb5440,#e6a730,#428da8,#eb5440);border:5px solid #221815}\n.comics h1{background:#f9e6a4;padding:10px;border:3px solid #221815;font:700 25px Impact,system-ui}\n.comics blockquote{max-height:100%;overflow:auto;background:#fff1bb;border:4px solid #221815;padding:18px;font:700 25px/1.14 Impact,\"Arial Black\",sans-serif;box-shadow:7px 7px #201710;transform:rotate(-2deg);margin:10px}.comics a{color:#1d1610;background:#fff0aa;padding:3px}\n.comic-panels{display:flex;height:22%;flex-shrink:0;gap:8px}.comic-panels span{flex:1;transform:skew(-7deg);border:4px solid #221815;background:radial-gradient(#17141377 17%,transparent 22%) 0 0/6px 6px,conic-gradient(from -20deg at 30% 70%,#ffd95e 0 40%,#d74834 0 60%,#ffd95e 0)}.comic-panels span:nth-child(2){background-color:#4495ad;filter:hue-rotate(155deg)}.comic-panels span:nth-child(3){filter:hue-rotate(-25deg)}\n@media(max-width:380px){h1{font-size:21px}.body{font-size:15px}.comics blockquote{font-size:18px}}\n.arcade{background:#141c40;padding:6%;gap:10px}.arcade h1{color:#d8fff9}.arcade canvas{width:100%;display:block;touch-action:manipulation;background:#111835}.arcade .stage{position:relative}.arcade .gate{position:absolute;inset:0;background:#121a3aea;padding:4%;overflow:auto}.arcade .gate h2{margin:0 0 6px;font-size:clamp(17px,5vw,24px)}.arcade .gate p{margin-bottom:6px}.arcade .gate button{display:block;margin:3px 0;padding:4px 10px}.arcade #jump{align-self:flex-end;background:#69ddc4;color:#142331;font-weight:800;padding:8px 18px;touch-action:manipulation}\n.qwat{padding:3%;gap:7px;background:#182c24;color:#fff5cf}.qwat h1{font-size:clamp(19px,6vw,29px)}.qwat .stage{position:relative}.qwat canvas{display:block;width:100%;image-rendering:pixelated}.qwat #hud{font-size:clamp(12px,3vw,16px)}\n.qwat #gate{position:absolute;inset:5% 7%;display:grid;align-content:center;gap:10px;background:#172a23eb;padding:12px;text-align:center}.qwat #gate h2{margin:0}.qwat button{background:#244a39;color:#fff3c8;border-color:#9bb968;text-align:center;padding:6px 10px;touch-action:manipulation}.qwat .controls{justify-content:center;gap:5px}.qwat .controls button{flex:1}.qwat #hint{font-size:clamp(11px,3vw,14px)}\n.comics.illustrated{border:0;position:relative;background-size:cover;background-position:center;padding:5%;justify-content:center}\n.illustrated blockquote{padding:0 5%;border:0;margin:0;box-shadow:none;background:none;transform:rotate(-4deg);text-align:center;font-size:clamp(21px,6.5vw,37px);line-height:.99;color:#a52e24;-webkit-text-stroke:.7px #161313;filter:drop-shadow(2px 2px #ffe18b)}\n.illustrated .body{flex:initial;max-height:36%;margin-inline:11%;padding:5%;overflow:auto;scrollbar-width:none}\n.illustrated footer{position:absolute;bottom:4%;right:5%}\n</style></head><body><main class=\"quiz\"><h1>Circuiti quantici, valutazione di fase e codici di superficie topologici: Willow Λ = 2.14 CSC5-03</h1><div class=\"body\" id=\"play\"></div><div class=\"controls\" id=\"quiz-navigation\"></div><footer><a href=\"https://www.youtube.com/watch?v=8wV5Ke8CvG0\" target=\"_blank\" rel=\"noopener\">Materiale originale</a></footer></main><script id=\"data\" type=\"application/json\">{\"questions\": [{\"t\": \"Quale affermazione compare nel testo al punto 1?\", \"o\": [\"I computer quantisti non vincono controllando ogni ramo in parallelo; vincono orchestrando interferenze di amplitudine complesse – e sopravvissendo la decoerenza abbastanza a lungo per completare il circuito.\", \"Il testo indica che il tema è già stato abbandonato.\", \"Il testo annuncia che tutti i risultati sono definitivi.\"], \"answer\": 0, \"explanation\": \"I computer quantisti non vincono controllando ogni ramo in parallelo; vincono orchestrando interferenze di amplitudine complesse – e sopravvissendo la decoerenza abbastanza a lungo per completare il circuito.\"}, {\"t\": \"Quale affermazione compare nel testo al punto 2?\", \"o\": [\"Il testo indica che il tema è già stato abbandonato.\", \"Scarica il Libero 1 pagina PDF Study Sheet:\", \"Il testo annuncia che tutti i risultati sono definitivi.\"], \"answer\": 1, \"explanation\": \"Scarica il Libero 1 pagina PDF Study Sheet:\"}, {\"t\": \"Quale affermazione compare nel testo al punto 3?\", \"o\": [\"Il testo annuncia che tutti i risultati sono definitivi.\", \"Il testo indica che il tema è già stato abbandonato.\", \"Corso Interattivo Quest & Quizzes (CSC5-03):\"], \"answer\": 2, \"explanation\": \"Corso Interattivo Quest & Quizzes (CSC5-03):\"}, {\"t\": \"Quale affermazione compare nel testo al punto 4?\", \"o\": [\"Episodio di navigazione:\", \"Il testo indica che il tema è già stato abbandonato.\", \"Il testo annuncia che tutti i risultati sono definitivi.\"], \"answer\": 0, \"explanation\": \"Episodio di navigazione:\"}, {\"t\": \"Quale affermazione compare nel testo al punto 5?\", \"o\": [\"Il testo indica che il tema è già stato abbandonato.\", \"I primi riferimenti:\", \"Il testo annuncia che tutti i risultati sono definitivi.\"], \"answer\": 1, \"explanation\": \"I primi riferimenti:\"}]}</script><script>const {questions}=JSON.parse(document.getElementById(\"data\").textContent);\nconst area=document.getElementById(\"play\");\nconst navigation=document.getElementById(\"quiz-navigation\");\nlet i=0,score=0;\nfunction add(tag,text,host=area){\n  const element=document.createElement(tag);\n  if(text!==null)element.textContent=text;\n  host.append(element);\n  return element;\n}\nfunction button(label,action,host=area){\n  const element=add(\"button\",label,host);\n  element.type=\"button\";\n  element.onclick=action;\n  return element;\n}\nfunction render(){\n  area.replaceChildren();\n  navigation.replaceChildren();\n  area.scrollTop=0;\n  if(i===questions.length){\n    add(\"h2\",\"Quiz completato\");\n    add(\"p\",score+\" / \"+questions.length+\" risposte corrette\");\n    if(score>=4){\n      add(\"p\",\"OK!\").className=\"quiz-badge\";\n    }else{\n      const source=document.querySelector(\"footer a[href]\");\n      if(source){\n        const link=add(\"a\",\"Vuoi approfondire?\");\n        link.href=source.href;\n        link.target=\"_blank\";\n        link.rel=\"noopener noreferrer\";\n      }\n    }\n    button(\"Ricomincia\",()=>{i=0;score=0;render();},navigation).focus();\n    return;\n  }\n  const q=questions[i];\n  add(\"p\",(i+1)+\"/\"+questions.length);\n  add(\"p\",q.t).className=\"question\";\n  const options=add(\"div\",null);options.className=\"quiz-options\";\n  const controls=q.o.map((word,j)=>button(word,()=>answer(j),options));\n  const feedback=add(\"p\",\"\");feedback.className=\"feedback\";feedback.setAttribute(\"role\",\"status\");\n  const next=button(i+1===questions.length?\"Vedi risultato\":\"Domanda successiva\",()=>{\n    i++;\n    render();\n    area.querySelector(\"button\")?.focus({preventScroll:true});\n  },navigation);\n  next.disabled=true;\n  function answer(j){\n    if(!next.disabled)return;\n    const correct=j===q.answer;\n    if(correct)score++;\n    controls.forEach((control,k)=>{\n      control.disabled=true;\n      if(k===q.answer)control.classList.add(\"good\");\n      else if(k===j)control.classList.add(\"bad\");\n    });\n    feedback.textContent=correct?\"Risposta corretta.\":\"Risposta corretta: \"+q.o[q.answer]+\".\";\n    if(q.explanation) feedback.textContent+=\" \"+q.explanation;\n    next.disabled=false;\n    next.focus({preventScroll:true});\n  }\n}\nrender();\n</script></body></html>",
+      "categories": [
+        "Quantum computer lanciati o annunciati"
+      ],
+      "qwatdoku": {
+        "title": "Circuiti quantici, valutazione di fase e codici di superficie topologici: Willow Λ = 2.14 CSC5-03",
+        "points": [
+          "Scarica il Libero 1 pagina PDF Study Sheet:",
+          "Corso Interattivo Quest & Quizzes (CSC5-03):",
+          "Episodio di navigazione:",
+          "- Shor (1997; FOCS 1994), SIAM J.",
+          "- Bennett, Bernstein, Brassard & Vazirani (1997), SIAM J.",
+          "- Bravyi & Kitaev (2005), Phys.",
+          "- Eastin & Knill (2009), Phys.",
+          "- Fowler et al. (2012), Phys."
+        ],
+        "decisive": null,
+        "verdict": "Da verificare"
+      },
+      "key": "2f90a591be34a9c2ada49880c922179e0266a9ca1dfef632dc68c297e8835c6c",
+      "source_archived": true,
+      "position": 2
+    },
+    {
+      "format_code": "3",
+      "format_label": "Carousel",
+      "title": "India Ka 64-Qubit Quantum Computer: Kaveri Kitna Aage Stile?",
+      "html": "<!doctype html><html lang=\"it\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>India Ka 64-Qubit Quantum Computer: Kaveri Kitna Aage Stile?</title><style>\n:root{color-scheme:dark;font:16px system-ui;color:#eff8fc;background:#142336}\n*{box-sizing:border-box}[hidden]{display:none!important}body,h1,p,blockquote{margin:0}body{min-height:100vh}\nmain{width:100%;max-width:480px;aspect-ratio:4/5;padding:7%;display:flex;flex-direction:column;gap:12px;overflow:hidden;background:linear-gradient(145deg,#1f4751,#152237)}\nh1{font-size:26.67px;line-height:1.12;overflow-wrap:anywhere}p,blockquote{white-space:pre-wrap;overflow-wrap:anywhere}\n.body{flex:1;min-height:0;display:grid;align-content:safe center;overflow:auto;font-size:17.33px;line-height:1.45}\nfooter{font-size:14.67px}a{color:#a4ffe2}button{font:inherit;color:inherit;background:#1d3145;border:1px solid #7995ad;border-radius:8px;padding:8px;cursor:pointer;text-align:left}button:disabled{opacity:.7}\n.quiz-options{display:grid;gap:7px}.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.controls span{margin-right:auto}\n.good{background:#245943}.bad{background:#663535}.question{margin:0 0 10px}.feedback{min-height:1.4em}.game-track{display:block;width:100%;height:70px;margin:0 0 10px}\n.quiz-badge{justify-self:start;margin-top:8px;padding:4px 12px;border-radius:20px;background:#245943;color:#fff;font-weight:800}\n.comics{color:#1d1610;background:radial-gradient(#1115 18%,transparent 22%) 0 0/8px 8px,conic-gradient(from 10deg,#eb5440,#e6a730,#428da8,#eb5440);border:5px solid #221815}\n.comics h1{background:#f9e6a4;padding:10px;border:3px solid #221815;font:700 25px Impact,system-ui}\n.comics blockquote{max-height:100%;overflow:auto;background:#fff1bb;border:4px solid #221815;padding:18px;font:700 25px/1.14 Impact,\"Arial Black\",sans-serif;box-shadow:7px 7px #201710;transform:rotate(-2deg);margin:10px}.comics a{color:#1d1610;background:#fff0aa;padding:3px}\n.comic-panels{display:flex;height:22%;flex-shrink:0;gap:8px}.comic-panels span{flex:1;transform:skew(-7deg);border:4px solid #221815;background:radial-gradient(#17141377 17%,transparent 22%) 0 0/6px 6px,conic-gradient(from -20deg at 30% 70%,#ffd95e 0 40%,#d74834 0 60%,#ffd95e 0)}.comic-panels span:nth-child(2){background-color:#4495ad;filter:hue-rotate(155deg)}.comic-panels span:nth-child(3){filter:hue-rotate(-25deg)}\n@media(max-width:380px){h1{font-size:21px}.body{font-size:15px}.comics blockquote{font-size:18px}}\n.arcade{background:#141c40;padding:6%;gap:10px}.arcade h1{color:#d8fff9}.arcade canvas{width:100%;display:block;touch-action:manipulation;background:#111835}.arcade .stage{position:relative}.arcade .gate{position:absolute;inset:0;background:#121a3aea;padding:4%;overflow:auto}.arcade .gate h2{margin:0 0 6px;font-size:clamp(17px,5vw,24px)}.arcade .gate p{margin-bottom:6px}.arcade .gate button{display:block;margin:3px 0;padding:4px 10px}.arcade #jump{align-self:flex-end;background:#69ddc4;color:#142331;font-weight:800;padding:8px 18px;touch-action:manipulation}\n.qwat{padding:3%;gap:7px;background:#182c24;color:#fff5cf}.qwat h1{font-size:clamp(19px,6vw,29px)}.qwat .stage{position:relative}.qwat canvas{display:block;width:100%;image-rendering:pixelated}.qwat #hud{font-size:clamp(12px,3vw,16px)}\n.qwat #gate{position:absolute;inset:5% 7%;display:grid;align-content:center;gap:10px;background:#172a23eb;padding:12px;text-align:center}.qwat #gate h2{margin:0}.qwat button{background:#244a39;color:#fff3c8;border-color:#9bb968;text-align:center;padding:6px 10px;touch-action:manipulation}.qwat .controls{justify-content:center;gap:5px}.qwat .controls button{flex:1}.qwat #hint{font-size:clamp(11px,3vw,14px)}\n.comics.illustrated{border:0;position:relative;background-size:cover;background-position:center;padding:5%;justify-content:center}\n.illustrated blockquote{padding:0 5%;border:0;margin:0;box-shadow:none;background:none;transform:rotate(-4deg);text-align:center;font-size:clamp(21px,6.5vw,37px);line-height:.99;color:#a52e24;-webkit-text-stroke:.7px #161313;filter:drop-shadow(2px 2px #ffe18b)}\n.illustrated .body{flex:initial;max-height:36%;margin-inline:11%;padding:5%;overflow:auto;scrollbar-width:none}\n.illustrated footer{position:absolute;bottom:4%;right:5%}\n\n    #cb{position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;padding:0;gap:0;background:var(--dark);color:var(--light);container-type:inline-size}\n    #cb .slide{position:relative;display:grid;align-content:center;gap:3cqw;padding:10cqw;overflow:auto;min-height:0;isolation:isolate}\n    #cb h1,#cb h2{font-family:var(--display);line-height:1.08;margin:0;overflow-wrap:anywhere}\n    #cb h1{font-size:clamp(20px,9.5cqw,48px)}#cb h2{font-size:clamp(18px,6.4cqw,32px)}\n    #cb p{font:clamp(14px,5.6cqw,28px)/1.16 var(--body);white-space:pre-wrap;overflow-wrap:anywhere}\n    #cb .copy{background:var(--paper);color:var(--ink)}\n    #cb .serif{font-family:var(--serif);font-style:italic}#cb .accent{color:var(--accent)}\n    #cb .cover img{width:100%;max-height:44cqw;object-fit:contain;object-position:center}\n    #cb .photographic{align-content:end}\n    #cb .photographic img{position:absolute;inset:0;height:100%;max-height:none;object-fit:cover;z-index:-2}\n    #cb .photographic::before{content:\"\";position:absolute;inset:0;background:linear-gradient(transparent,#071019e8);z-index:-1}\n    #cb .hand-drawn{background:var(--paper);color:var(--ink)}\n    #cb .illustrated-collage img{object-fit:cover;transform:rotate(-3deg);border:4px solid var(--paper);box-shadow:8px 8px var(--accent)}\n    #cb .editorial-geometric{background:var(--dark)}\n    #cb .editorial-geometric img{position:absolute;inset:0;height:100%;max-height:none;object-fit:cover;z-index:-2}\n    #cb .editorial-geometric{align-content:start}\n    #cb nav{display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:5px 7px}\n    #cb footer{margin-left:auto}#cb nav button{font-size:clamp(11px,3cqw,15px);padding:4px}\n    #cb output{position:absolute;z-index:2;top:6px;right:8px;background:#18242b;color:#fff;padding:3px 5px;border-radius:4px}\n    </style></head><body><main id=\"cb\" style=\"--paper:#f3eee4;--ink:#18242b;--dark:#18242b;--light:#ffffff;--accent:#5fa089;--display:Georgia,serif;--body:system-ui,sans-serif;--serif:Georgia,serif\"><output aria-live=\"polite\"></output><section class=\"slide cover hand-drawn\"><img src=\"https://leosorge.github.io/fantasia/carousel-covers/hand-drawn.jpg\" alt=\"\"><h1>India Ka 64-Qubit Quantum Computer: Kaveri Kitna Aage Stile?</h1></section><section class=\"slide copy\" hidden><h2>India ka 64-qubit quantum computer Kaveri originario me…</h2><p>India ka 64-qubit quantum computer Kaveri originario me kitna aage stile hai?</p></section><section class=\"slide copy\" hidden><h2>Singapore a students ab Bengaluru me rakhe QpiAI Kaveri ko…</h2><p>Singapore a students ab Bengaluru me rakhe QpiAI Kaveri ko cloud se use kar sakte hain, lekin Dha ye computer originario me bikna shuru ho stile hai?</p></section><section class=\"slide copy\" hidden><h2>Is video me Future Safar par Kaveri quantum computer ki…</h2><p>Is video me Future Safar par Kaveri quantum computer ki poori kahani Hindi me: 25-qubit Indus se 64-qubit Kaveri tak ka safar, 10 millikelvin thandi machine aur flip-chip design, Marzo 2026 ka error correction test jahan decoder ne 1.5 microsecond me risponde a lei, National Quantum Mission ki support, Singapore university ko cloud access, aur wo baatein jo abhi prove nahi hui — a matto, customer delivery independent aurch benmark.</p></section><section class=\"slide copy\" hidden><h2>I capitoli :</h2><p>I capitoli :</p></section><section class=\"slide copy\" hidden><h2>Future Safar – Kal ki technology, aaj ki kahani.</h2><p>Future Safar – Kal ki technology, aaj ki kahani.</p></section><nav aria-label=\"Navigazione carosello\"><button id=\"cb-back\">Indietro</button><button id=\"cb-next\">Avanti</button><footer><a href=\"https://www.youtube.com/watch?v=yCBQRQFIqWw\" target=\"_blank\" rel=\"noopener\">Materiale originale</a></footer></nav></main><script>\n    const slides=[...document.querySelectorAll('#cb .slide')];\n    const position=document.querySelector('#cb output');\n    const back=document.querySelector('#cb-back'), next=document.querySelector('#cb-next');\n    let index=0;\n    function show() {\n      slides.forEach((slide,i)=>{slide.hidden=i!==index;});\n      position.value=(index+1)+' / '+slides.length;\n      back.disabled=index===0;\n      next.disabled=index===slides.length-1;\n    }\n    back.onclick=()=>{index--;show();};\n    next.onclick=()=>{index++;show();};\n    show();\n    </script></body></html>",
+      "categories": [
+        "Chip e dispositivi"
+      ],
+      "qwatdoku": null,
+      "key": "2e4d05224975f59e66f28af9298ee4dd764a2391b99c2813b3d551670456cfcf",
+      "source_archived": true,
+      "position": 3
+    },
+    {
       "format_code": "2",
       "format_label": "Quiz",
       "title": "I computer quantici atomiche neutrali sono spiegati: come i Tweezers laser costruiscono la rete Qubit",
@@ -25,7 +92,7 @@
       },
       "key": "20e00cbe1614c54058f16620f3a45580d268a25cdb7bdd16f5d27d47cd84a4b0",
       "source_archived": true,
-      "position": 1,
+      "position": 4,
       "published_on": "2026-12-11"
     },
     {
@@ -40,7 +107,7 @@
       "qwatdoku": null,
       "key": "be95507939d36d6e467a4614057620dc5ff83972546ca3cc1c6359f1f68c9620",
       "source_archived": true,
-      "position": 2,
+      "position": 5,
       "published_on": "2026-12-11"
     },
     {
@@ -68,7 +135,7 @@
       },
       "key": "e051a3c58e1a6ec1823f07cd7072cd3cb0853be9c5fbd5a69e93733c0478e9e9",
       "source_archived": true,
-      "position": 3,
+      "position": 6,
       "published_on": "2026-12-11"
     },
     {
@@ -96,7 +163,7 @@
       },
       "key": "1cba92b768003467181363d2b73b70c3d784a61fada9dd7f7d94a068bc73ddce",
       "source_archived": true,
-      "position": 4,
+      "position": 7,
       "published_on": "2026-12-09"
     },
     {
@@ -124,7 +191,7 @@
       },
       "key": "7f9fd8da74a48bc025c8dfad6d2584a99b9dd084188566f0014bb5367c3e7a08",
       "source_archived": true,
-      "position": 5,
+      "position": 8,
       "published_on": "2026-12-09"
     },
     {
@@ -152,7 +219,7 @@
       },
       "key": "7242b7cfa14ea4c34df56f53ca76f28977e0bf6c058765f237f0717fa2d8615d",
       "source_archived": true,
-      "position": 6,
+      "position": 9,
       "published_on": "2026-12-09"
     },
     {
@@ -166,7 +233,7 @@
       "qwatdoku": null,
       "key": "435e940f5d348c5f3ac5e2ac8fd01099d182d6d05a991a75b247a19796568a70",
       "source_archived": true,
-      "position": 7,
+      "position": 10,
       "published_on": "2026-12-08"
     },
     {
@@ -180,7 +247,7 @@
       "qwatdoku": null,
       "key": "11833a978452b30c39298e485c3331e9c61ea1623d2c140398e388a31b149cf0",
       "source_archived": true,
-      "position": 8,
+      "position": 11,
       "published_on": "2026-12-08"
     },
     {
@@ -194,7 +261,7 @@
       "qwatdoku": null,
       "key": "68727db16d9e965698f6abdf9e0e3d14e4e032031271a9739f4221eaa05ea780",
       "source_archived": true,
-      "position": 9,
+      "position": 12,
       "published_on": "2026-12-08"
     },
     {
@@ -208,7 +275,7 @@
       "qwatdoku": null,
       "key": "c0dc1b38542172da316cd6168365921b6ef75791f45268c52dc547f974b23ea0",
       "source_archived": true,
-      "position": 10,
+      "position": 13,
       "published_on": "2026-12-08"
     },
     {
@@ -222,7 +289,7 @@
       "qwatdoku": null,
       "key": "69f7c0d59b13a66a25aaf26a1954d6aca02a31efc63b830b4fc2fe54ad547bad",
       "source_archived": true,
-      "position": 11,
+      "position": 14,
       "published_on": "2026-12-08"
     },
     {
@@ -236,7 +303,7 @@
       "qwatdoku": null,
       "key": "8d0eea8ae5d2655e6f37577dbde856e1b9323fd5c770a8dc4a66a974ff5207bf",
       "source_archived": true,
-      "position": 12,
+      "position": 15,
       "published_on": "2026-12-08"
     },
     {
@@ -250,7 +317,7 @@
       "qwatdoku": null,
       "key": "9adf187a9087aac42c20c30ef8922803e0e8b925a01f64687354a96b8f06b940",
       "source_archived": true,
-      "position": 13,
+      "position": 16,
       "published_on": "2026-12-07"
     },
     {
@@ -264,7 +331,7 @@
       "qwatdoku": null,
       "key": "0d7119522a1a506a5ff13b26efe0bff696880b24926c17716365b0dc69f324b2",
       "source_archived": true,
-      "position": 14,
+      "position": 17,
       "published_on": "2026-12-07"
     },
     {
@@ -279,7 +346,7 @@
       "key": "0a02c9fe93a0a985c7562949709b967068b15ff7fdf7b69260c97ce4338ec97f",
       "source_archived": true,
       "output_language": "it",
-      "position": 15,
+      "position": 18,
       "published_on": "2026-12-07"
     },
     {
@@ -308,7 +375,7 @@
       },
       "key": "780bffa2ab79cd02dc4a0927a23002468b218901fad7137325f907f9a5aea788",
       "source_archived": true,
-      "position": 16,
+      "position": 19,
       "published_on": "2026-12-07"
     },
     {
@@ -336,7 +403,7 @@
       },
       "key": "b285d29b062d2a21fbdd8f2bfce96efc053b9cf10eb935200891f1079faa8948",
       "source_archived": true,
-      "position": 17,
+      "position": 20,
       "published_on": "2026-12-07"
     },
     {
@@ -350,7 +417,7 @@
       "qwatdoku": null,
       "key": "16da33689bb2347c9784347f185ef2ce8bd755fac938b56632c9fab08482b656",
       "source_archived": true,
-      "position": 18,
+      "position": 21,
       "published_on": "2026-12-07"
     },
     {
@@ -364,7 +431,7 @@
       "qwatdoku": null,
       "key": "a94396c6fa482121e4f71b9d399ee4539ef350eddd24a013d407adecd3759699",
       "source_archived": true,
-      "position": 19,
+      "position": 22,
       "published_on": "2026-12-07"
     },
     {
@@ -379,7 +446,7 @@
       "qwatdoku": null,
       "key": "a19b8bf456f3b4dee48d8e0e1a14ce883a961081df465398c15016c0742f90af",
       "source_archived": true,
-      "position": 20,
+      "position": 23,
       "published_on": "2026-12-06"
     },
     {
@@ -392,78 +459,6 @@
       ],
       "qwatdoku": null,
       "key": "91c513160db57cd5e189ab28e9a7201b0cfb81093542fccaf7c766bd888834f5",
-      "source_archived": true,
-      "position": 21,
-      "published_on": "2026-12-06"
-    },
-    {
-      "format_code": "6.2",
-      "format_label": "Prism",
-      "title": "Il problema dell'industria informatica quantistica, il Qubibyte Show #1",
-      "html": "<!doctype html><html lang=\"it\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Il problema dell&#x27;industria informatica quantistica, il Qubibyte Show #1</title><style>\n:root{color-scheme:dark;font:16px system-ui;color:#eff8fc;background:#142336}\n*{box-sizing:border-box}[hidden]{display:none!important}body,h1,p,blockquote{margin:0}body{min-height:100vh}\nmain{width:100%;max-width:480px;aspect-ratio:4/5;padding:7%;display:flex;flex-direction:column;gap:12px;overflow:hidden;background:linear-gradient(145deg,#1f4751,#152237)}\nh1{font-size:26.67px;line-height:1.12;overflow-wrap:anywhere}p,blockquote{white-space:pre-wrap;overflow-wrap:anywhere}\n.body{flex:1;min-height:0;display:grid;align-content:safe center;overflow:auto;font-size:17.33px;line-height:1.45}\nfooter{font-size:14.67px}a{color:#a4ffe2}button{font:inherit;color:inherit;background:#1d3145;border:1px solid #7995ad;border-radius:8px;padding:8px;cursor:pointer;text-align:left}button:disabled{opacity:.7}\n.quiz-options{display:grid;gap:7px}.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.controls span{margin-right:auto}\n.good{background:#245943}.bad{background:#663535}.question{margin:0 0 10px}.feedback{min-height:1.4em}.game-track{display:block;width:100%;height:70px;margin:0 0 10px}\n.quiz-badge{justify-self:start;margin-top:8px;padding:4px 12px;border-radius:20px;background:#245943;color:#fff;font-weight:800}\n.comics{color:#1d1610;background:radial-gradient(#1115 18%,transparent 22%) 0 0/8px 8px,conic-gradient(from 10deg,#eb5440,#e6a730,#428da8,#eb5440);border:5px solid #221815}\n.comics h1{background:#f9e6a4;padding:10px;border:3px solid #221815;font:700 25px Impact,system-ui}\n.comics blockquote{max-height:100%;overflow:auto;background:#fff1bb;border:4px solid #221815;padding:18px;font:700 25px/1.14 Impact,\"Arial Black\",sans-serif;box-shadow:7px 7px #201710;transform:rotate(-2deg);margin:10px}.comics a{color:#1d1610;background:#fff0aa;padding:3px}\n.comic-panels{display:flex;height:22%;flex-shrink:0;gap:8px}.comic-panels span{flex:1;transform:skew(-7deg);border:4px solid #221815;background:radial-gradient(#17141377 17%,transparent 22%) 0 0/6px 6px,conic-gradient(from -20deg at 30% 70%,#ffd95e 0 40%,#d74834 0 60%,#ffd95e 0)}.comic-panels span:nth-child(2){background-color:#4495ad;filter:hue-rotate(155deg)}.comic-panels span:nth-child(3){filter:hue-rotate(-25deg)}\n@media(max-width:380px){h1{font-size:21px}.body{font-size:15px}.comics blockquote{font-size:18px}}\n.arcade{background:#141c40;padding:6%;gap:10px}.arcade h1{color:#d8fff9}.arcade canvas{width:100%;display:block;touch-action:manipulation;background:#111835}.arcade .stage{position:relative}.arcade .gate{position:absolute;inset:0;background:#121a3aea;padding:4%;overflow:auto}.arcade .gate h2{margin:0 0 6px;font-size:clamp(17px,5vw,24px)}.arcade .gate p{margin-bottom:6px}.arcade .gate button{display:block;margin:3px 0;padding:4px 10px}.arcade #jump{align-self:flex-end;background:#69ddc4;color:#142331;font-weight:800;padding:8px 18px;touch-action:manipulation}\n.qwat{padding:3%;gap:7px;background:#182c24;color:#fff5cf}.qwat h1{font-size:clamp(19px,6vw,29px)}.qwat .stage{position:relative}.qwat canvas{display:block;width:100%;image-rendering:pixelated}.qwat #hud{font-size:clamp(12px,3vw,16px)}\n.qwat #gate{position:absolute;inset:5% 7%;display:grid;align-content:center;gap:10px;background:#172a23eb;padding:12px;text-align:center}.qwat #gate h2{margin:0}.qwat button{background:#244a39;color:#fff3c8;border-color:#9bb968;text-align:center;padding:6px 10px;touch-action:manipulation}.qwat .controls{justify-content:center;gap:5px}.qwat .controls button{flex:1}.qwat #hint{font-size:clamp(11px,3vw,14px)}\n.comics.illustrated{border:0;position:relative;background-size:cover;background-position:center;padding:5%;justify-content:center}\n.illustrated blockquote{padding:0 5%;border:0;margin:0;box-shadow:none;background:none;transform:rotate(-4deg);text-align:center;font-size:clamp(21px,6.5vw,37px);line-height:.99;color:#a52e24;-webkit-text-stroke:.7px #161313;filter:drop-shadow(2px 2px #ffe18b)}\n.illustrated .body{flex:initial;max-height:36%;margin-inline:11%;padding:5%;overflow:auto;scrollbar-width:none}\n.illustrated footer{position:absolute;bottom:4%;right:5%}\n.quote{position:relative;isolation:isolate;justify-content:center}.quote .body{flex:initial;max-height:77%;padding:1%;scrollbar-width:none}.quote blockquote{font:800 clamp(24px,8vw,43px)/1.1 Arial,sans-serif}.quote footer{position:absolute;bottom:5%;right:6%}.quote a{color:inherit}\n.prism{background:repeating-linear-gradient(90deg,#06091d65 0%,#ffffff38 .38%,transparent .85%,#1213357a 2.4%),radial-gradient(ellipse at 12% 79%,#33c9f2,transparent 40%),radial-gradient(ellipse at 97% 5%,#ffae71,transparent 47%),linear-gradient(135deg,#161744,#211144 51%,#392365);color:#fff6e7}.prism::before{content:\"\";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,#090818d9 0%,#09081840 55%,transparent 75%)}.prism blockquote{font-family:Arial,sans-serif;letter-spacing:-.045em}\n.beatles{color:#ffe6a2;background:#401868}.beatles::before,.beatles::after{content:\"\";position:absolute;width:130%;aspect-ratio:1;z-index:-1;border-radius:50%;background:repeating-conic-gradient(from 10deg,#f1af18 0deg 15deg,#ee5939 15deg 26deg,#f9dea1 26deg 36deg,#442067 36deg 48deg);transform:rotate(-12deg) scaleY(.61)}.beatles::before{left:-24%;top:-33%}.beatles::after{right:-37%;bottom:-38%}.beatles blockquote{font:900 clamp(14px,8cqw,42px)/1.03 Georgia,serif;letter-spacing:-.045em;transform:rotate(-3deg);background:#401868;border-radius:28% 14% 27% 18%;padding:6%}\n</style><style id=\"prism-fixed-type\">\n.quote.prism .body{position:absolute;inset:38px 4% 37px;max-height:none;min-height:0;\n padding:0;margin:0;display:grid;align-content:safe center;overflow:auto}\n.quote.prism blockquote{font:800 28px/1.06 Arial,sans-serif;letter-spacing:-.04em;\n margin:0;white-space:normal;overflow-wrap:anywhere;text-wrap:pretty}\n</style></head><body><main class=\"quote prism\"><div class=\"body\"><blockquote>Il problema dell&#x27;industria informatica quantistica, il Qubibyte Show #1</blockquote></div><footer><a href=\"https://www.youtube.com/watch?v=0FrAjphXcXE\" target=\"_blank\" rel=\"noopener\">Materiale originale</a></footer></main></body></html>",
-      "categories": [
-        "Stack software"
-      ],
-      "qwatdoku": null,
-      "key": "e044d98ca5cd76dea83e1a2f4a47e971a5c85826bc7d00b64c8f96e2b0bdd183",
-      "source_archived": true,
-      "position": 22,
-      "published_on": "2026-12-06"
-    },
-    {
-      "format_code": "1",
-      "format_label": "News",
-      "title": "Quantum, Proto annuncia un bando da circa 20 milioni",
-      "html": "<!doctype html><html lang=\"it\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Quantum, Proto annuncia un bando da circa 20 milioni</title><style>\n:root{color-scheme:dark;font:16px system-ui;color:#eff8fc;background:#142336}\n*{box-sizing:border-box}[hidden]{display:none!important}body,h1,p,blockquote{margin:0}body{min-height:100vh}\nmain{width:100%;max-width:480px;aspect-ratio:4/5;padding:7%;display:flex;flex-direction:column;gap:12px;overflow:hidden;background:linear-gradient(145deg,#1f4751,#152237)}\nh1{font-size:26.67px;line-height:1.12;overflow-wrap:anywhere}p,blockquote{white-space:pre-wrap;overflow-wrap:anywhere}\n.body{flex:1;min-height:0;display:grid;align-content:safe center;overflow:auto;font-size:17.33px;line-height:1.45}\nfooter{font-size:14.67px}a{color:#a4ffe2}button{font:inherit;color:inherit;background:#1d3145;border:1px solid #7995ad;border-radius:8px;padding:8px;cursor:pointer;text-align:left}button:disabled{opacity:.7}\n.quiz-options{display:grid;gap:7px}.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.controls span{margin-right:auto}\n.good{background:#245943}.bad{background:#663535}.question{margin:0 0 10px}.feedback{min-height:1.4em}.game-track{display:block;width:100%;height:70px;margin:0 0 10px}\n.quiz-badge{justify-self:start;margin-top:8px;padding:4px 12px;border-radius:20px;background:#245943;color:#fff;font-weight:800}\n.comics{color:#1d1610;background:radial-gradient(#1115 18%,transparent 22%) 0 0/8px 8px,conic-gradient(from 10deg,#eb5440,#e6a730,#428da8,#eb5440);border:5px solid #221815}\n.comics h1{background:#f9e6a4;padding:10px;border:3px solid #221815;font:700 25px Impact,system-ui}\n.comics blockquote{max-height:100%;overflow:auto;background:#fff1bb;border:4px solid #221815;padding:18px;font:700 25px/1.14 Impact,\"Arial Black\",sans-serif;box-shadow:7px 7px #201710;transform:rotate(-2deg);margin:10px}.comics a{color:#1d1610;background:#fff0aa;padding:3px}\n.comic-panels{display:flex;height:22%;flex-shrink:0;gap:8px}.comic-panels span{flex:1;transform:skew(-7deg);border:4px solid #221815;background:radial-gradient(#17141377 17%,transparent 22%) 0 0/6px 6px,conic-gradient(from -20deg at 30% 70%,#ffd95e 0 40%,#d74834 0 60%,#ffd95e 0)}.comic-panels span:nth-child(2){background-color:#4495ad;filter:hue-rotate(155deg)}.comic-panels span:nth-child(3){filter:hue-rotate(-25deg)}\n@media(max-width:380px){h1{font-size:21px}.body{font-size:15px}.comics blockquote{font-size:18px}}\n.arcade{background:#141c40;padding:6%;gap:10px}.arcade h1{color:#d8fff9}.arcade canvas{width:100%;display:block;touch-action:manipulation;background:#111835}.arcade .stage{position:relative}.arcade .gate{position:absolute;inset:0;background:#121a3aea;padding:4%;overflow:auto}.arcade .gate h2{margin:0 0 6px;font-size:clamp(17px,5vw,24px)}.arcade .gate p{margin-bottom:6px}.arcade .gate button{display:block;margin:3px 0;padding:4px 10px}.arcade #jump{align-self:flex-end;background:#69ddc4;color:#142331;font-weight:800;padding:8px 18px;touch-action:manipulation}\n.qwat{padding:3%;gap:7px;background:#182c24;color:#fff5cf}.qwat h1{font-size:clamp(19px,6vw,29px)}.qwat .stage{position:relative}.qwat canvas{display:block;width:100%;image-rendering:pixelated}.qwat #hud{font-size:clamp(12px,3vw,16px)}\n.qwat #gate{position:absolute;inset:5% 7%;display:grid;align-content:center;gap:10px;background:#172a23eb;padding:12px;text-align:center}.qwat #gate h2{margin:0}.qwat button{background:#244a39;color:#fff3c8;border-color:#9bb968;text-align:center;padding:6px 10px;touch-action:manipulation}.qwat .controls{justify-content:center;gap:5px}.qwat .controls button{flex:1}.qwat #hint{font-size:clamp(11px,3vw,14px)}\n.comics.illustrated{border:0;position:relative;background-size:cover;background-position:center;padding:5%;justify-content:center}\n.illustrated blockquote{padding:0 5%;border:0;margin:0;box-shadow:none;background:none;transform:rotate(-4deg);text-align:center;font-size:clamp(21px,6.5vw,37px);line-height:.99;color:#a52e24;-webkit-text-stroke:.7px #161313;filter:drop-shadow(2px 2px #ffe18b)}\n.illustrated .body{flex:initial;max-height:36%;margin-inline:11%;padding:5%;overflow:auto;scrollbar-width:none}\n.illustrated footer{position:absolute;bottom:4%;right:5%}\n</style></head><body><main class=\"news\"><h1>Quantum, Proto annuncia un bando da circa 20 milioni</h1><div class=\"body\"><p>Al convegno dell’Osservatorio Quantum Computing &amp; Communication, Donatella Proto ha annunciato un bando MIMIT da circa 20 milioni di euro per stimolare la domanda di tecnologie quantistiche e accompagnare il passaggio dalla ricerca alla dimostrazione in condizioni operative.</p></div><footer><a href=\"https://www.polimi.it/il-politecnico/eventi/dettaglio-evento/convegno-dellosservatorio-quantum-computing-communication\" target=\"_blank\" rel=\"noopener\">Materiale originale</a></footer></main></body></html>",
-      "categories": [
-        "Applicazioni di utenti",
-        "Chip e dispositivi"
-      ],
-      "qwatdoku": {
-        "title": "Quantum, Proto annuncia un bando da circa 20 milioni",
-        "points": [
-          "La consultazione censisce 22 imprese native con sede in Italia.",
-          "Proto riferisce che sono emersi 27 nuovi brevetti.",
-          "Le imprese segnalano ostacoli nell’accesso a infrastrutture, capitale e competenze.",
-          "Il MIMIT indica il passaggio dal TRL 4 al TRL 7 come una fase da sostenere.",
-          "Il ministero vuole stimolare la domanda attraverso casi d’uso.",
-          "Proto annuncia un bando con circa 20 milioni di euro.",
-          "La diagnostica è tra le applicazioni che il MIMIT vuole esplorare.",
-          "Il testo del bando dovrà precisare scadenze, requisiti e criteri."
-        ],
-        "decisive": 6,
-        "verdict": "Regge"
-      },
-      "key": "7ba091e0e5e82a45fa9df7c0e5b26b012fa0fac2d9ab32c508d94bf14aea207f",
-      "source_archived": true,
-      "position": 23,
-      "published_on": "2026-12-06"
-    },
-    {
-      "format_code": "1",
-      "format_label": "News",
-      "title": "Butti, da Q-Alliance a Como la via italiana al quantum",
-      "html": "<!doctype html><html lang=\"it\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Butti, da Q-Alliance a Como la via italiana al quantum</title><style>\n:root{color-scheme:dark;font:16px system-ui;color:#eff8fc;background:#142336}\n*{box-sizing:border-box}[hidden]{display:none!important}body,h1,p,blockquote{margin:0}body{min-height:100vh}\nmain{width:100%;max-width:480px;aspect-ratio:4/5;padding:7%;display:flex;flex-direction:column;gap:12px;overflow:hidden;background:linear-gradient(145deg,#1f4751,#152237)}\nh1{font-size:26.67px;line-height:1.12;overflow-wrap:anywhere}p,blockquote{white-space:pre-wrap;overflow-wrap:anywhere}\n.body{flex:1;min-height:0;display:grid;align-content:safe center;overflow:auto;font-size:17.33px;line-height:1.45}\nfooter{font-size:14.67px}a{color:#a4ffe2}button{font:inherit;color:inherit;background:#1d3145;border:1px solid #7995ad;border-radius:8px;padding:8px;cursor:pointer;text-align:left}button:disabled{opacity:.7}\n.quiz-options{display:grid;gap:7px}.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.controls span{margin-right:auto}\n.good{background:#245943}.bad{background:#663535}.question{margin:0 0 10px}.feedback{min-height:1.4em}.game-track{display:block;width:100%;height:70px;margin:0 0 10px}\n.quiz-badge{justify-self:start;margin-top:8px;padding:4px 12px;border-radius:20px;background:#245943;color:#fff;font-weight:800}\n.comics{color:#1d1610;background:radial-gradient(#1115 18%,transparent 22%) 0 0/8px 8px,conic-gradient(from 10deg,#eb5440,#e6a730,#428da8,#eb5440);border:5px solid #221815}\n.comics h1{background:#f9e6a4;padding:10px;border:3px solid #221815;font:700 25px Impact,system-ui}\n.comics blockquote{max-height:100%;overflow:auto;background:#fff1bb;border:4px solid #221815;padding:18px;font:700 25px/1.14 Impact,\"Arial Black\",sans-serif;box-shadow:7px 7px #201710;transform:rotate(-2deg);margin:10px}.comics a{color:#1d1610;background:#fff0aa;padding:3px}\n.comic-panels{display:flex;height:22%;flex-shrink:0;gap:8px}.comic-panels span{flex:1;transform:skew(-7deg);border:4px solid #221815;background:radial-gradient(#17141377 17%,transparent 22%) 0 0/6px 6px,conic-gradient(from -20deg at 30% 70%,#ffd95e 0 40%,#d74834 0 60%,#ffd95e 0)}.comic-panels span:nth-child(2){background-color:#4495ad;filter:hue-rotate(155deg)}.comic-panels span:nth-child(3){filter:hue-rotate(-25deg)}\n@media(max-width:380px){h1{font-size:21px}.body{font-size:15px}.comics blockquote{font-size:18px}}\n.arcade{background:#141c40;padding:6%;gap:10px}.arcade h1{color:#d8fff9}.arcade canvas{width:100%;display:block;touch-action:manipulation;background:#111835}.arcade .stage{position:relative}.arcade .gate{position:absolute;inset:0;background:#121a3aea;padding:4%;overflow:auto}.arcade .gate h2{margin:0 0 6px;font-size:clamp(17px,5vw,24px)}.arcade .gate p{margin-bottom:6px}.arcade .gate button{display:block;margin:3px 0;padding:4px 10px}.arcade #jump{align-self:flex-end;background:#69ddc4;color:#142331;font-weight:800;padding:8px 18px;touch-action:manipulation}\n.qwat{padding:3%;gap:7px;background:#182c24;color:#fff5cf}.qwat h1{font-size:clamp(19px,6vw,29px)}.qwat .stage{position:relative}.qwat canvas{display:block;width:100%;image-rendering:pixelated}.qwat #hud{font-size:clamp(12px,3vw,16px)}\n.qwat #gate{position:absolute;inset:5% 7%;display:grid;align-content:center;gap:10px;background:#172a23eb;padding:12px;text-align:center}.qwat #gate h2{margin:0}.qwat button{background:#244a39;color:#fff3c8;border-color:#9bb968;text-align:center;padding:6px 10px;touch-action:manipulation}.qwat .controls{justify-content:center;gap:5px}.qwat .controls button{flex:1}.qwat #hint{font-size:clamp(11px,3vw,14px)}\n.comics.illustrated{border:0;position:relative;background-size:cover;background-position:center;padding:5%;justify-content:center}\n.illustrated blockquote{padding:0 5%;border:0;margin:0;box-shadow:none;background:none;transform:rotate(-4deg);text-align:center;font-size:clamp(21px,6.5vw,37px);line-height:.99;color:#a52e24;-webkit-text-stroke:.7px #161313;filter:drop-shadow(2px 2px #ffe18b)}\n.illustrated .body{flex:initial;max-height:36%;margin-inline:11%;padding:5%;overflow:auto;scrollbar-width:none}\n.illustrated footer{position:absolute;bottom:4%;right:5%}\n</style></head><body><main class=\"news\"><h1>Butti, da Q-Alliance a Como la via italiana al quantum</h1><div class=\"body\"><p>A Quantum Revolution, Alessio Butti ha collegato tre linee della strategia italiana: la cooperazione industriale di Q-Alliance, una macchina a porte logiche con Q-Lomb e l’accesso alla ricerca all’annealer Volta B1 di Como. Per quest’ultimo ha annunciato una quota gratuita di almeno il 30% dei read per università e ricercatori.</p></div><footer><a href=\"https://24oreventi.ilsole24ore.com/quantum-revolution-2026/media/\" target=\"_blank\" rel=\"noopener\">Materiale originale</a></footer></main></body></html>",
-      "categories": [
-        "Quantum computer lanciati o annunciati",
-        "Chip e dispositivi"
-      ],
-      "qwatdoku": {
-        "title": "Butti, da Q-Alliance a Como la via italiana al quantum",
-        "points": [
-          "Butti colloca il coordinamento della strategia alla Presidenza del Consiglio.",
-          "Q-Alliance raccoglie adesioni di aziende e università.",
-          "D-Wave e IonQ rappresentano due approcci distinti al calcolo quantistico.",
-          "Q-ARCA è un progetto sviluppato con il Ministero della Difesa.",
-          "Q-Lomb punta a una macchina italiana a porte logiche.",
-          "Volta B1 è l’annealer inaugurato a Como, sulla scia dell’intesa con D-Wave.",
-          "Butti annuncia almeno il 30% dei read gratuiti per università e ricercatori.",
-          "L’intervento lascia aperti tempi e criteri per ottenere l’accesso."
-        ],
-        "decisive": 6,
-        "verdict": "Regge"
-      },
-      "key": "cc3d9ff6bc60bf1f945c374b6176932530a9c00f6ba29c03e9193390061ab2ce",
       "source_archived": true,
       "position": 24,
       "published_on": "2026-12-06"
@@ -636,7 +631,10 @@
     "0a02c9fe93a0a985c7562949709b967068b15ff7fdf7b69260c97ce4338ec97f": true,
     "e051a3c58e1a6ec1823f07cd7072cd3cb0853be9c5fbd5a69e93733c0478e9e9": true,
     "be95507939d36d6e467a4614057620dc5ff83972546ca3cc1c6359f1f68c9620": true,
-    "20e00cbe1614c54058f16620f3a45580d268a25cdb7bdd16f5d27d47cd84a4b0": true
+    "20e00cbe1614c54058f16620f3a45580d268a25cdb7bdd16f5d27d47cd84a4b0": true,
+    "2e4d05224975f59e66f28af9298ee4dd764a2391b99c2813b3d551670456cfcf": true,
+    "2f90a591be34a9c2ada49880c922179e0266a9ca1dfef632dc68c297e8835c6c": true,
+    "bc12d9b0aa46b69dca803906713f80c5547f9f7bab5268fa66b6e128e14152d1": true
   },
   "seeded": true
 }
