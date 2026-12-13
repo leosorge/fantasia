@@ -25,7 +25,8 @@
       },
       "key": "5a77e0e74af81e92ce909c886de7807ee9a15db91fa3f08d8dae855b3d060482",
       "source_archived": true,
-      "position": 1
+      "position": 1,
+      "published_on": "2026-12-13"
     },
     {
       "format_code": "6.1",
@@ -52,7 +53,8 @@
       },
       "key": "589aa1833f526585070b90d7cd0425d02317794e2683e02323466b69cd14aeb2",
       "source_archived": true,
-      "position": 2
+      "position": 2,
+      "published_on": "2026-12-13"
     },
     {
       "format_code": "5.4",
@@ -65,7 +67,8 @@
       "qwatdoku": null,
       "key": "3e228544ea1e218f8366cfa5c11c404f5ffdc22f3a04aa325a0e6775213868f8",
       "source_archived": true,
-      "position": 3
+      "position": 3,
+      "published_on": "2026-12-13"
     },
     {
       "format_code": "6.3",
