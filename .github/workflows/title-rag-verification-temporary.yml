@@ -17,4 +17,22 @@ jobs:
           FANTASIA_TITLE_MODEL_URL: ${{ vars.FANTASIA_TITLE_MODEL_URL }}
           FANTASIA_TITLE_MODEL: gemma4-31b
           FANTASIA_TITLE_MODEL_TOKEN: ${{ secrets.FANTASIA_TITLE_MODEL_TOKEN }}
-        run: python3 title_ab.py fixtures/rag_news_examples.json --generate
+        run: |
+          python3 - <<'PY'
+          import json
+          from title_ab import compare
+          payload = {
+              "format_code": "1",
+              "title": "CNR inaugura una piattaforma quantistica ad atomi neutri",
+              "plain": "Il CNR ha inaugurato a Sesto Fiorentino una piattaforma di calcolo quantistico digitale ad atomi neutri, con trappole laser.",
+          }
+          records = [{
+              "format": "1", "origin": "test",
+              "before": "Piattaforma quantistica ad atomi neutri del CNR",
+              "after": "Calcolo quantistico, il CNR punta sugli atomi",
+          }]
+          result = compare(payload, records, generate=True)
+          print(json.dumps(result, ensure_ascii=False))
+          assert result["con_correzioni"]["correzioni"] >= 1
+          assert result["con_correzioni"]["esito"] in {"generated", "unchanged"}
+          PY
