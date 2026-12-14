@@ -8,7 +8,9 @@ from tempfile import TemporaryDirectory
 
 from qwatdoku import extract_qwatdoku, section_text
 from drive_io import DriveManager
-from expert_choice import clip, complete_quiz, editorial_sentences, numeric_trail, strip_video_metadata
+from expert_choice import (
+    clip, complete_quiz, editorial_sentences, numeric_trail, short_pip_topic, strip_video_metadata,
+)
 from translate_it import ItalianTranslator, TranslationError
 
 HERE = Path(__file__).resolve().parent
@@ -65,6 +67,9 @@ def notify(video, translator):
     if len(facts) >= 3:
         sections.append(("CAROUSEL", carousel))
     if len(trail) == 3:
+        game_title = (short_pip_topic(title) or short_pip_topic(" ".join([title, *facts]))
+                      or "La sfida dei tre numeri")
+        sections.insert(1, ("TITOLO-BREVE", game_title))
         sections.append(("GIOCO", game))
     if qwatdoku := extract_qwatdoku(title, description):
         sections.append(("QWATDOKU", section_text(qwatdoku).split("\n", 1)[1]))
