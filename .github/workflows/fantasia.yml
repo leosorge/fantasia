@@ -99,7 +99,7 @@ jobs:
         env:
           FANTASIA_DRIVE_CREDENTIALS: ${{ secrets.FANTASIA_DRIVE_CREDENTIALS }}
           FANTASIA_TITLE_MODEL_URL: ${{ vars.FANTASIA_TITLE_MODEL_URL }}
-          FANTASIA_TITLE_MODEL: ${{ vars.FANTASIA_TITLE_MODEL }}
+          FANTASIA_TITLE_MODEL: gemma4-31b
           FANTASIA_TITLE_MODEL_TOKEN: ${{ secrets.FANTASIA_TITLE_MODEL_TOKEN }}
         run: python main.py prepare
       - name: Registra insieme lo stato e le pagine
