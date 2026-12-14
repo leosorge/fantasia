@@ -20,12 +20,16 @@ def receipt(item, body=None):
     return hashlib.sha256(f'{item["id"]}:{version}'.encode()).hexdigest()
 
 
-def today():
+def now_in_rome():
     try:
         zone = ZoneInfo("Europe/Rome")
     except ZoneInfoNotFoundError:
         zone = None
-    return datetime.now(zone).date().isoformat()
+    return datetime.now(zone)
+
+
+def today():
+    return now_in_rome().date().isoformat()
 
 
 def load(path):
@@ -206,6 +210,7 @@ h1,h2{margin:0}h1{font-size:22px}h2{font-size:14px;margin-bottom:6px}
 main{display:grid;grid-template-columns:repeat(3,minmax(0,480px));gap:18px 12px}
 iframe{display:block;width:100%;aspect-ratio:4/5;border:0;border-radius:10px;background:#162a3a}
 .feed-filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:12px 0}
+.feed-updated{margin-inline-start:auto;white-space:nowrap;font-size:.875em}
 .feed-filters input,.feed-filters select{font:inherit;color:inherit;background:#162a3a;border:1px solid #597787;border-radius:6px;padding:6px;max-width:100%}
 .qwat-toggle{margin-top:5px;font:400 clamp(18px,2.1vw,24px)/1.1 Bangers,Impact,fantasy;letter-spacing:.035em;text-transform:uppercase;color:#fff;text-shadow:1px 2px #427393;background:#133343;border:1px solid #688496;border-radius:6px;padding:6px 9px;cursor:pointer}
 .feed-card{position:relative}
@@ -288,10 +293,13 @@ def render_page(slots, heading="FANTASIA", groups=None):
                      'loading="lazy" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" '
                      f'srcdoc="{escape(card_html, quote=True)}"></iframe>{game_button}</section>')
     options = "".join(f'<option value="{escape(name, quote=True)}">{escape(name)}</option>' for name in available)
+    updated_at = now_in_rome()
     filters = ('<div class="feed-filters"><label>Cerca <input id="feed-search" type="search" '
                'placeholder="Solo titolo"></label><label>Categoria <select id="feed-category">'
                f'<option value="">Tutte</option>{options}</select></label>'
-               f'<span id="search-status" role="status">{len(cards)} schede</span></div>')
+               f'<span id="search-status" role="status">{len(cards)} schede</span>'
+               f'<time class="feed-updated" datetime="{updated_at.isoformat(timespec="minutes")}">'
+               f'Ultimo aggiornamento {updated_at:%d/%m/%Y · %H:%M}</time></div>')
     body = "".join(cards) or "<p>Nessun contenuto nel feed.</p>"
     banner = Path(__file__).resolve().parent / "assets" / "qwat-masthead.jpg"
     masthead = ""
