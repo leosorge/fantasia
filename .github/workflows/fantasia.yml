@@ -1,5 +1,8 @@
 name: FANTASIA
 on:
+  push:
+    branches: [main]
+    paths: [editorial_titles.py]
   workflow_dispatch:
     inputs:
       verify_only:
@@ -39,7 +42,7 @@ jobs:
           FANTASIA_SHARED_DRIVE_ID: ${{ vars.FANTASIA_SHARED_DRIVE_ID }}
         run: python main.py check-drive
   publish:
-    if: ${{ github.event_name == 'schedule' || !inputs.verify_only || inputs.admin_request }}
+    if: ${{ github.event_name == 'schedule' || github.event_name == 'push' || !inputs.verify_only || inputs.admin_request }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
