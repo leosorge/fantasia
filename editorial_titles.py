@@ -217,6 +217,7 @@ def propose_title(payload, records, report=None, *, complete_in_process=None):
           "fonte": payload["plain"][:6000], "esempi": examples}, ensure_ascii=False)}
     ]}
     if complete_in_process is None and model == "gemma4-31b":
+        # Generate the title directly so reasoning cannot consume its output budget.
         data.update(reasoning_effort="none", max_completion_tokens=64)
     headers = {"Content-Type": "application/json"}
     if token := os.environ.get("FANTASIA_TITLE_MODEL_TOKEN"):
