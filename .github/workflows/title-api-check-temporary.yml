@@ -1,0 +1,40 @@
+name: Verifica API titoli FANTASIA
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/title-api-check-temporary.yml]
+permissions: {}
+jobs:
+  check:
+    if: github.event.head_commit.message == 'Verifica temporanea della chiamata Gemma'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Confronta i parametri con un prompt sintetico
+        env:
+          URL: ${{ vars.FANTASIA_TITLE_MODEL_URL }}
+          TOKEN: ${{ secrets.FANTASIA_TITLE_MODEL_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, time, urllib.request, urllib.error
+          messages = [{"role": "user", "content": "Scrivi solo un titolo breve: il CNR inaugura una piattaforma quantistica ad atomi neutri."}]
+          variants = {
+              "effort e cap": {"reasoning_effort": "none", "max_completion_tokens": 64},
+              "solo cap": {"max_completion_tokens": 64},
+              "max_tokens": {"max_tokens": 64},
+          }
+          for label, params in variants.items():
+              body = {"model": "gemma4-31b", "messages": messages, **params}
+              request = urllib.request.Request(os.environ["URL"], json.dumps(body).encode(), {"Content-Type": "application/json", "Authorization": "Bearer " + os.environ["TOKEN"]})
+              start = time.monotonic()
+              try:
+                  with urllib.request.urlopen(request, timeout=20) as response:
+                      result = json.load(response)
+                      choice = result["choices"][0]
+                      print(label, "HTTP", response.status, "titolo presente:", bool(choice["message"].get("content")), "completa:", choice.get("finish_reason") == "stop", "secondi:", round(time.monotonic()-start, 1))
+              except urllib.error.HTTPError as error:
+                  payload = error.read(8192).decode(errors="replace").lower()
+                  known = [key for key in ("reasoning_effort", "max_completion_tokens", "max_tokens", "model_not_found", "not allowed", "permission", "insufficient", "invalid api key") if key in payload]
+                  print(label, "HTTP", error.code, "indizi:", ", ".join(known) or "nessuno")
+              except (OSError, ValueError, KeyError) as error:
+                  print(label, type(error).__name__)
+          PY
