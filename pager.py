@@ -10,7 +10,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-from expert_choice import fit_comics_layout, refresh_kippu_card, refresh_prism_excerpt, update_legacy_3d
+from expert_choice import fit_comics_layout, refresh_kippu_card, refresh_prism_excerpt, safe_url, update_legacy_3d
 
 LIMIT = 24
 
@@ -229,7 +229,14 @@ iframe{display:block;width:100%;aspect-ratio:4/5;border:0;border-radius:10px;bac
 @media(hover:hover){.category-dot:hover + .category-tip{display:block}}
 .category-dot:focus-visible + .category-tip,.category-dot[data-open] + .category-tip{display:block}
 @media(max-width:1050px){main{grid-template-columns:repeat(2,minmax(0,480px))}}
-@media(max-width:660px){main{grid-template-columns:minmax(0,480px)}}
+.mobile-card{display:none}
+@media(max-width:660px){
+  main{grid-template-columns:minmax(0,1fr);gap:8px}
+  .feed-card > :is(iframe,.category-marker,.qwat-toggle){display:none}
+  .mobile-card{display:block;padding:11px 12px;border:2px solid var(--card-border,#93a9bc);border-radius:8px;
+    color:inherit;font:600 16px/1.35 "DM Sans",system-ui,sans-serif;overflow-wrap:anywhere}
+  .mobile-card:focus-visible{outline:2px solid white;outline-offset:2px}
+}
 """
 
 
@@ -276,6 +283,13 @@ def with_feed_typography(card_html):
     return card_html[:offset] + FEED_FONT + CARD_TYPOGRAPHY + card_html[offset:]
 
 
+FORMAT_BORDER = {
+    "1": "#60a5fa", "2": "#facc15", "3": "#2dd4bf", "4": "#fb923c",
+    "5": "#a78bfa", "6.1": "#f87171", "6.2": "#22d3ee", "6.3": "#f472b6",
+    "7": "#a3e635",
+}
+
+
 def render_page(slots, heading="FANTASIA", groups=None):
     cards = []
     groups = topic_groups() if groups is None else groups
@@ -289,8 +303,8 @@ def render_page(slots, heading="FANTASIA", groups=None):
         search_text = item["title"]
         game_button = ""
         card_html = item["html"]
+        source = re.search(r'<a\s+href="([^"]+)"[^>]*>Materiale originale</a>', card_html)
         if item.get("qwatdoku"):
-            source = re.search(r'<a\s+href="([^"]+)"[^>]*>Materiale originale</a>', card_html)
             game = render_qwatdoku(item["qwatdoku"], unescape(source[1]) if source else "")
             if item["format_code"] == "7":
                 card_html = game
@@ -304,6 +318,12 @@ def render_page(slots, heading="FANTASIA", groups=None):
         if item["format_code"] == "6.1" or item["format_label"] == "American Comics":
             card_html = fit_comics_layout(card_html)
         card_html = with_feed_typography(card_html)
+        link = safe_url(unescape(source[1])) if source else ""
+        short_title = escape(item.get("short_title") or item["title"])
+        border = FORMAT_BORDER.get("5" if is_animation else item["format_code"], "#93a9bc")
+        mobile_card = (f'<a class="mobile-card" style="--card-border:{border}" '
+                       f'href="{escape(link)}">{short_title}</a>' if link else
+                       f'<span class="mobile-card" style="--card-border:{border}">{short_title}</span>')
         cards.append(f'<section class="feed-card" tabindex="0" '
                      f'data-categories="{escape(json.dumps(categories, ensure_ascii=False), quote=True)}" '
                      f'data-search="{escape(search_text, quote=True)}">'
@@ -313,7 +333,7 @@ def render_page(slots, heading="FANTASIA", groups=None):
                      f'<p class="category-tip" role="tooltip" id="category-{item["position"]}">{escape(tooltip)}</p></div>'
                      f'<iframe title="{escape(item["title"])}" data-format="{escape(format_label)}" '
                      'loading="lazy" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" '
-                     f'srcdoc="{escape(card_html, quote=True)}"></iframe>{game_button}</section>')
+                     f'srcdoc="{escape(card_html, quote=True)}"></iframe>{game_button}{mobile_card}</section>')
     options = "".join(f'<option value="{escape(name, quote=True)}">{escape(name)}</option>' for name in available)
     updated_at = now_in_rome()
     filters = ('<div class="feed-filters"><label>Cerca <input id="feed-search" type="search" '

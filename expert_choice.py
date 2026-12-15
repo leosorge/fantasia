@@ -388,6 +388,7 @@ def choose_and_adapt(raw_text, source_name, forced_choice=None, *, game_topic_ov
     if code == "3" and theme not in themes:
         raise ValueError("Carousel: usa Narrativo, A sezioni o Verbatim")
     return {"format_code": code, "format_label": LABELS[code], "title": game_topic if code == "4" else title,
+            "short_title": " ".join(fields.get("titolo-breve", "").split()),
             "game_topic": game_topic if code == "4" else "",
             "source_name": source_name, "source": source, "plain": plain,
             "qwatdoku": qwatdoku, "summary": fields.get("sommario", ""), "synthesis": synthesis,
@@ -835,4 +836,4 @@ def run_expert(payload, *, preview=False):
             panels = '<div class="comic-panels" aria-hidden="true"><span></span><span></span><span></span></div>' if comics else ""
             card = document(payload["title"], f'<main class="{"comics" if comics else "news"}"><h1>{title}</h1>{panels}'
                             f'<div class="body"><{tag}>{text}</{tag}></div>{source}</main>')
-    return {key: payload[key] for key in ("format_code", "format_label", "title")} | {"html": card, "categories": payload.get("categories", []), "qwatdoku": payload.get("qwatdoku")}
+    return {key: payload[key] for key in ("format_code", "format_label", "title")} | {"html": card, "short_title": payload.get("short_title", ""), "categories": payload.get("categories", []), "qwatdoku": payload.get("qwatdoku")}

@@ -48,13 +48,19 @@ def prepare(drive, root):
             or (code == "4" and ('Are you Qwat enough to play?' not in card["html"]
                                 or 'id="rewards"' in card["html"]))
         )
-        if not needs_refresh or not card.get("source_archived") or not hasattr(drive, "archived_text_item"):
+        needs_short_title = "short_title" not in card
+        if not (needs_refresh or needs_short_title) or not card.get("source_archived") or not hasattr(drive, "archived_text_item"):
             continue
         item = drive.archived_text_item(card["key"])
         if not item:
             continue
         try:
             raw = drive.read(item)
+            if needs_short_title:
+                fields, _ = parse_source(raw)
+                card["short_title"] = " ".join(fields.get("titolo-breve", "").split())
+            if not needs_refresh:
+                continue
             try:
                 payload = choose_and_adapt(raw, card["title"], forced_choice=code,
                                            game_topic_override=card["title"] if code == "4" and len(card["title"]) <= 35 else None)
