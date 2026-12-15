@@ -1,6 +1,48 @@
 {
   "slots": [
     {
+      "format_code": "5.4",
+      "format_label": "3D",
+      "title": "Il codice nona-qubit di Shor e la computazione quantistica 168",
+      "html": "<!doctype html>\n<html lang=\"it\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Il codice nona-qubit di Shor e la computazione quantistica 168</title>\n<style>\n:root{color-scheme:dark;font:16px system-ui;color:#ebf4fd;background:#081423}\n*{box-sizing:border-box}body,p{margin:0}\n.preview{display:grid;grid-template-rows:auto minmax(0,2fr) minmax(0,3fr) auto auto;width:100%;max-width:480px;aspect-ratio:4/5;margin:auto;overflow:hidden}\n.preview:not(:has(.scene-title)){grid-template-rows:minmax(0,2fr) minmax(0,3fr) auto auto}\n.scene-title{font:700 26.67px/1.12 system-ui;margin:0;padding:16px 46px 8px 16px;overflow-wrap:anywhere}\n@media(max-width:380px){.scene-title{font-size:21px}}\n.description{min-height:0;overflow:auto;padding:10px 16px;line-height:1.43;font-size:clamp(13px,4vw,17px);white-space:pre-wrap;overflow-wrap:anywhere;overscroll-behavior:contain;scrollbar-gutter:stable}\n.preview footer{padding:4px 16px 9px;font-size:13px}.preview footer a{color:#adffe5}\n.canvas-wrap{display:grid;place-items:center;min-height:0;overflow:hidden;background:#081423}\ncanvas{display:block;width:100%;height:100%;min-height:0;object-fit:contain;touch-action:pan-y;cursor:grab}canvas:active{cursor:grabbing}\n.controls{display:flex;gap:7px;flex-wrap:wrap;padding:9px 16px 12px}\nbutton{font:inherit;color:inherit;background:#192630;border:1px solid #597083;border-radius:7px;padding:5px 9px;cursor:pointer}\nbutton:hover{background:#243d4d}\n</style></head>\n<body>\n<main>\n  \n  <section class=\"preview\" aria-label=\"Anteprima 3D\">\n    <h1 class=\"scene-title\">Il codice nona-qubit di Shor e la computazione quantistica 168</h1>\n    <div class=\"description\" tabindex=\"0\" aria-label=\"Riassunto della notizia\"><p>Il codice nona-qubit di Shor e la computazione quantistica 168\nLe lezioni da un corso di laurea/di laurea in Quantum Information and Computation, utilizzando il libro di testo Nielsen e Chuang (10a edizione), e assumendo un background in algebra lineare.\n\nLe lezioni da un corso di laurea/di laurea in Quantum Information and Computation, utilizzando il libro di testo Nielsen e Chuang (10a edizione), e assumendo un background in algebra lineare.\n\nQuesto video copre\n\nCapitolo 10.2: Il codice nino-qubit di Shor\n\nLa computazione quantistica e l’informazione quantistica di Nielsen e Chuang (10a edizione).\n\nQuesto video è disponibile sotto la licenza Creative Commons BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/deed.en).\n\nElenco completo di playlist: https://youtube.com/playlist?list=PLot8ylSe5dJa_O8PB9ryuVg2eBXu1TnfK&amp;si=4lsgc66VX9boOPmd</p></div>\n    <div class=\"canvas-wrap\"><canvas id=\"view\" width=\"1080\" height=\"760\" aria-label=\"Scena tridimensionale ruotabile\"></canvas></div>\n    <div class=\"controls\">\n      <button id=\"play\" type=\"button\"></button>\n      <button id=\"left\" type=\"button\" aria-label=\"Ruota a sinistra\">&#8592;</button>\n      <button id=\"right\" type=\"button\" aria-label=\"Ruota a destra\">&#8594;</button>\n      <button id=\"reset\" type=\"button\">Ripristina vista</button>\n    </div>\n    <footer><a href=\"https://www.youtube.com/watch?v=OP3geLCn480\" target=\"_blank\" rel=\"noopener\">Materiale originale</a></footer>\n  </section>\n</main>\n<script id=\"settings\" type=\"application/json\">{\"scene\": \"described\", \"description\": \"Il codice nona-qubit di Shor e la computazione quantistica 168. Le lezioni da un corso di laurea/di laurea in Quantum Information and Computation, utilizzando il libro di testo Nielsen e Chuang (10a edizione), e assumendo un background in algebra lineare.\", \"color\": \"#24b8ad\", \"speed\": 1}</script>\n<script>\n\"use strict\";\nconst get = id => document.getElementById(id);\nconst settings = JSON.parse(get(\"settings\").textContent);\nconst canvas = get(\"view\");\nconst ctx = canvas.getContext(\"2d\");\nconst reducedMotion = matchMedia(\"(prefers-reduced-motion: reduce)\");\nconst {width,height} = canvas;\nlet yaw = -0.6;\nlet pitch = 0.52;\nlet playing = !reducedMotion.matches;\nlet frame = null;\nlet previous = null;\nlet drag = null;\nlet mesh;\n\nfunction box(faces, x, y, z, w, h, d, color) {\n  const vertices = [[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]]\n    .map(([a,b,c])=>[x+a*w/2,y+b*h/2,z+c*d/2]);\n  const sides = [[0,3,2,1],[4,5,6,7],[0,1,5,4],[3,7,6,2],[0,4,7,3],[1,2,6,5]];\n  sides.forEach(side=>faces.push({points:side.map(index=>vertices[index]),color}));\n}\n\nfunction describedGeometry(description) {\n  const faces = [];\n  const add = (...args) => box(faces, ...args);\n  const text = description.toLowerCase();\n  let seed = 2166136261;\n  for (const letter of text) seed = Math.imul(seed ^ letter.codePointAt(0), 16777619) >>> 0;\n  const random = () => {\n    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;\n    return seed / 4294967296;\n  };\n  const palette = [\"#24b8ad\",\"#62a0ef\",\"#be8cfa\",\"#f6bb78\"];\n  const accent = palette[Math.floor(random()*palette.length)];\n  const optical = /foton|ottic|optical|fibra|fibre|waveguide|laser|niobat/.test(text);\n  const circuit = /chip|process[oa]|processore|circuit|wafer|semicondutt|cpu|gpu|npu/.test(text);\n  const orbit = /satellit|orbit|spazio|space|solari|solar/.test(text);\n  const lattice = /reticol|lattice|qubit|quantum|quantistic|griglia|grid/.test(text);\n  const rack = /rack|server|datacenter|data center|armadio/.test(text);\n  const lab = /banco|laborator|laboratory|bench/.test(text);\n  add(0,-.72,0,4.5,.16,3.2,\"#253849\");\n\n  if (lab) {\n    for (const x of [-1.8,1.8]) for (const z of [-1.2,1.2])\n      add(x,-.92,z,.14,.34,.14,\"#6e889a\");\n    for (let i=0;i<9;i++) add(-1.95+i*.48,-.62,1.27,.15,.035,.04,\"#7599ae\");\n  }\n  if (circuit || optical) {\n    add(0,-.51,0,2.7,.22,1.76,\"#315779\");\n    add(0,-.31,0,1.66,.2,1.15,\"#576999\");\n    for (const side of [-1,1]) for (let i=0;i<7;i++)\n      add(side*1.43,-.47,-.65+i*.215,.28,.09,.075,\"#d8ad64\");\n  }\n  if (optical) {\n    for (let lane=0;lane<5;lane++) {\n      const z=-.56+lane*.28;\n      const length=1.6+random()*.38;\n      add(0,-.18,z,length,.048,.065,lane%2 ? accent : \"#8de6fd\");\n      for (const side of [-1,1])\n        add(side*1.57,-.23,z,1.05,.065,.065,lane%2 ? \"#65c7e7\" : accent);\n    }\n    add(-2.11,-.27,0,.23,.31,1.43,\"#bdcde0\");\n    add(2.11,-.27,0,.23,.31,1.43,\"#bdcde0\");\n  }\n  if (orbit) {\n    add(0,.75,0,.77,.89,.61,\"#c9d9e9\");\n    add(0,1.32,0,.095,.4,.095,\"#ecc77a\");\n    for (const side of [-1,1]) for (let i=0;i<4;i++)\n      add(side*(.56+i*.39),.72,0,.36,.08,.6,\"#447ca6\");\n  }\n  if (lattice) {\n    for (let row=0;row<3;row++) for (let col=0;col<4;col++)\n      add(-.75+col*.5,.05+row*.36,-.9,.22,.22,.22,(row+col)%2 ? accent : \"#6686ba\");\n  }\n  if (rack) {\n    add(1.45,.12,-.85,.8,1.48,.66,\"#364961\");\n    for (let level=0;level<5;level++) {\n      add(1.45,-.4+level*.27,-.48,.66,.14,.08,\"#627d94\");\n      add(1.68,-.4+level*.27,-.43,.07,.07,.04,accent);\n    }\n  }\n  if (!(optical || circuit || orbit || lattice || rack)) {\n    for (let i=0;i<8;i++) {\n      const height = .24+random()*1.16;\n      add(-1.62+(i%4)*1.06,-.63+height/2,-.62+Math.floor(i/4)*1.24,\n          .42+random()*.32,height,.49,i%2 ? accent : \"#4e729b\");\n    }\n  }\n  return faces;\n}\n\nfunction geometry() {\n  if (settings.scene === \"described\") return describedGeometry(settings.description || \"\");\n  const faces = [];\n  if (settings.scene === \"chip\") {\n    box(faces,0,0,0,3.8,.24,3.8,\"#264f65\");\n    box(faces,0,.18,0,2.55,.16,2.55,settings.color);\n    box(faces,0,.32,0,1.65,.15,1.65,\"#344e87\");\n    for (let i=-3;i<=3;i++) {\n      for (const side of [-1,1]) {\n        box(faces,i*.42,.03,side*2.03,.19,.12,.49,\"#e5bc72\");\n        box(faces,side*2.03,.03,i*.42,.49,.12,.19,\"#e5bc72\");\n      }\n    }\n  } else if (settings.scene === \"lattice\") {\n    for (const x of [-1,0,1]) for (const y of [-1,0,1]) for (const z of [-1,0,1]) {\n      box(faces,x*1.34,y*1.34,z*1.34,.68,.68,.68,(x+y+z)%2 ? \"#4779ad\" : settings.color);\n    }\n  } else {\n    box(faces,0,0,0,1.15,1.45,1.12,\"#cfd7e5\");\n    box(faces,0,.79,0,.64,.16,.64,\"#e5bc72\");\n    box(faces,0,1.1,0,.09,.53,.09,\"#aebdcd\");\n    for (const side of [-1,1]) {\n      box(faces,side*.88,0,0,.63,.09,.12,\"#aebdcd\");\n      for (let i=0;i<3;i++) for (const row of [-1,1]) {\n        box(faces,side*(1.48+i*.45),0,row*.26,.41,.11,.48,settings.color);\n      }\n    }\n  }\n  return faces;\n}\n\nfunction rotate([x,y,z]) {\n  const a = x*Math.cos(yaw)+z*Math.sin(yaw);\n  const b = z*Math.cos(yaw)-x*Math.sin(yaw);\n  return [a,y*Math.cos(pitch)-b*Math.sin(pitch),b*Math.cos(pitch)+y*Math.sin(pitch)];\n}\n\nfunction project([x,y,z]) {\n  const scale = 1290/(8.5-z);\n  return [width/2+x*scale,height*.54-y*scale];\n}\n\nfunction paint() {\n  const background = ctx.createRadialGradient(width*.5,height*.50,30,width*.5,height*.50,720);\n  background.addColorStop(0,\"#1a3653\");\n  background.addColorStop(1,\"#080f1d\");\n  ctx.fillStyle = background;\n  ctx.fillRect(0,0,width,height);\n  ctx.strokeStyle = \"#719abd26\";\n  ctx.lineWidth = 2;\n  for (const radius of [150,260,380,495]) {\n    ctx.beginPath();\n    ctx.ellipse(width/2,height*.74,radius,radius*.19,0,0,Math.PI*2);\n    ctx.stroke();\n  }\n  const visible = [];\n  for (const {points,color} of mesh) {\n    const vertices = points.map(rotate);\n    const [a,b,c] = vertices;\n    const u = b.map((value,i)=>value-a[i]);\n    const v = c.map((value,i)=>value-a[i]);\n    const normal = [u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];\n    const center = vertices.reduce((sum,point)=>sum.map((value,i)=>value+point[i]/4),[0,0,0]);\n    if (-normal[0]*center[0]-normal[1]*center[1]+normal[2]*(8.5-center[2])<=0) continue;\n    const light = Math.max(0,(normal[0]*-.35+normal[1]*.80+normal[2]*.48)/Math.hypot(...normal));\n    visible.push({path:vertices.map(project),color,light,depth:center[2]});\n  }\n  visible.sort((a,b)=>a.depth-b.depth);\n  for (const {path,color,light} of visible) {\n    ctx.beginPath();\n    ctx.moveTo(...path[0]);\n    for (const point of path.slice(1)) ctx.lineTo(...point);\n    ctx.closePath();\n    ctx.fillStyle = color;\n    ctx.fill();\n    ctx.fillStyle = \"rgba(0,10,26,\"+(0.57-light*.55)+\")\";\n    ctx.fill();\n    ctx.strokeStyle = \"#b3e6ff38\";\n    ctx.stroke();\n  }\n}\n\nfunction tick(now) {\n  frame = null;\n  if (!playing) return;\n  if (previous !== null && drag === null) yaw += Math.min(50,now-previous)*settings.speed*.00058;\n  previous = now;\n  paint();\n  frame = requestAnimationFrame(tick);\n}\nfunction playback() {\n  get(\"play\").textContent = playing ? \"Pausa\" : \"Riproduci\";\n  if (frame !== null) cancelAnimationFrame(frame);\n  frame = null;\n  previous = null;\n  if (playing) frame = requestAnimationFrame(tick);\n}\nfunction refresh() {\n  mesh = geometry();\n  paint();\n}\nget(\"play\").onclick = ()=>{playing=!playing; playback();};\nget(\"left\").onclick = ()=>{yaw-=Math.PI/12; paint();};\nget(\"right\").onclick = ()=>{yaw+=Math.PI/12; paint();};\nget(\"reset\").onclick = ()=>{yaw=-.6; pitch=.52; paint();};\ncanvas.addEventListener(\"pointerdown\",event=>{\n  if (!event.isPrimary || event.button!==0) return;\n  drag = {id:event.pointerId,x:event.clientX,y:event.clientY};\n  canvas.setPointerCapture(event.pointerId);\n});\ncanvas.addEventListener(\"pointermove\",event=>{\n  if (drag?.id!==event.pointerId) return;\n  yaw += (event.clientX-drag.x)*.012;\n  pitch = Math.max(-1.35,Math.min(1.35,pitch+(event.clientY-drag.y)*.012));\n  drag.x=event.clientX;\n  drag.y=event.clientY;\n  paint();\n});\ncanvas.addEventListener(\"lostpointercapture\",()=>{drag=null;});\n\nrefresh();\nplayback();\n</script>\n</body>\n</html>\n",
+      "short_title": "",
+      "categories": [
+        "Chip e dispositivi"
+      ],
+      "qwatdoku": null,
+      "key": "76d2cf5ad7ea873e797982bef932edd5f838c3212a97c80200e5d8511acd5043",
+      "source_archived": true,
+      "position": 1
+    },
+    {
+      "format_code": "5.4",
+      "format_label": "3D",
+      "title": "Quale è la superposizione quantistica? Qubit 0 e 1 entrambi?",
+      "html": "<!doctype html>\n<html lang=\"it\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Quale è la superposizione quantistica? Qubit 0 e 1 entrambi?</title>\n<style>\n:root{color-scheme:dark;font:16px system-ui;color:#ebf4fd;background:#081423}\n*{box-sizing:border-box}body,p{margin:0}\n.preview{display:grid;grid-template-rows:auto minmax(0,2fr) minmax(0,3fr) auto auto;width:100%;max-width:480px;aspect-ratio:4/5;margin:auto;overflow:hidden}\n.preview:not(:has(.scene-title)){grid-template-rows:minmax(0,2fr) minmax(0,3fr) auto auto}\n.scene-title{font:700 26.67px/1.12 system-ui;margin:0;padding:16px 46px 8px 16px;overflow-wrap:anywhere}\n@media(max-width:380px){.scene-title{font-size:21px}}\n.description{min-height:0;overflow:auto;padding:10px 16px;line-height:1.43;font-size:clamp(13px,4vw,17px);white-space:pre-wrap;overflow-wrap:anywhere;overscroll-behavior:contain;scrollbar-gutter:stable}\n.preview footer{padding:4px 16px 9px;font-size:13px}.preview footer a{color:#adffe5}\n.canvas-wrap{display:grid;place-items:center;min-height:0;overflow:hidden;background:#081423}\ncanvas{display:block;width:100%;height:100%;min-height:0;object-fit:contain;touch-action:pan-y;cursor:grab}canvas:active{cursor:grabbing}\n.controls{display:flex;gap:7px;flex-wrap:wrap;padding:9px 16px 12px}\nbutton{font:inherit;color:inherit;background:#192630;border:1px solid #597083;border-radius:7px;padding:5px 9px;cursor:pointer}\nbutton:hover{background:#243d4d}\n</style></head>\n<body>\n<main>\n  \n  <section class=\"preview\" aria-label=\"Anteprima 3D\">\n    <h1 class=\"scene-title\">Quale è la superposizione quantistica? Qubit 0 e 1 entrambi?</h1>\n    <div class=\"description\" tabindex=\"0\" aria-label=\"Riassunto della notizia\"><p>Quale è la superposizione quantistica? Qubit 0 e 1 entrambi?\nIn questa lezione amichevole ai principianti, comprendi la Superposizione Quantum in un linguaggio semplice: come si differenzia da un bit sconosciuto, quali sono i risultati della misurazione e come il modello appare negli esperimenti ripetuti.\n\nIn questa lezione amichevole ai principianti, comprendi la Superposizione Quantum in un linguaggio semplice: come si differenzia da un bit sconosciuto, quali sono i risultati della misurazione e come il modello appare negli esperimenti ripetuti.\n\nQuesto è il Lecture 3 della serie di lezioni di Quantum Computing. La prossima lezione: comprendere l&#x27;entangolamento in un linguaggio semplice.\n\nSe il video è utile, iscriviti a like, share e channel.\n\n#QuantumComputing #Superposizione #Qubit</p></div>\n    <div class=\"canvas-wrap\"><canvas id=\"view\" width=\"1080\" height=\"760\" aria-label=\"Scena tridimensionale ruotabile\"></canvas></div>\n    <div class=\"controls\">\n      <button id=\"play\" type=\"button\"></button>\n      <button id=\"left\" type=\"button\" aria-label=\"Ruota a sinistra\">&#8592;</button>\n      <button id=\"right\" type=\"button\" aria-label=\"Ruota a destra\">&#8594;</button>\n      <button id=\"reset\" type=\"button\">Ripristina vista</button>\n    </div>\n    <footer><a href=\"https://www.youtube.com/watch?v=c5ohZSCigfU\" target=\"_blank\" rel=\"noopener\">Materiale originale</a></footer>\n  </section>\n</main>\n<script id=\"settings\" type=\"application/json\">{\"scene\": \"described\", \"description\": \"Quale è la superposizione quantistica? Qubit 0 e 1 entrambi?. In questa lezione amichevole ai principianti, comprendi la Superposizione Quantum in un linguaggio semplice: come si differenzia da un bit sconosciuto, quali sono i risultati della misurazione e come il modello appare negli esperimenti ripetuti.\", \"color\": \"#24b8ad\", \"speed\": 1}</script>\n<script>\n\"use strict\";\nconst get = id => document.getElementById(id);\nconst settings = JSON.parse(get(\"settings\").textContent);\nconst canvas = get(\"view\");\nconst ctx = canvas.getContext(\"2d\");\nconst reducedMotion = matchMedia(\"(prefers-reduced-motion: reduce)\");\nconst {width,height} = canvas;\nlet yaw = -0.6;\nlet pitch = 0.52;\nlet playing = !reducedMotion.matches;\nlet frame = null;\nlet previous = null;\nlet drag = null;\nlet mesh;\n\nfunction box(faces, x, y, z, w, h, d, color) {\n  const vertices = [[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]]\n    .map(([a,b,c])=>[x+a*w/2,y+b*h/2,z+c*d/2]);\n  const sides = [[0,3,2,1],[4,5,6,7],[0,1,5,4],[3,7,6,2],[0,4,7,3],[1,2,6,5]];\n  sides.forEach(side=>faces.push({points:side.map(index=>vertices[index]),color}));\n}\n\nfunction describedGeometry(description) {\n  const faces = [];\n  const add = (...args) => box(faces, ...args);\n  const text = description.toLowerCase();\n  let seed = 2166136261;\n  for (const letter of text) seed = Math.imul(seed ^ letter.codePointAt(0), 16777619) >>> 0;\n  const random = () => {\n    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;\n    return seed / 4294967296;\n  };\n  const palette = [\"#24b8ad\",\"#62a0ef\",\"#be8cfa\",\"#f6bb78\"];\n  const accent = palette[Math.floor(random()*palette.length)];\n  const optical = /foton|ottic|optical|fibra|fibre|waveguide|laser|niobat/.test(text);\n  const circuit = /chip|process[oa]|processore|circuit|wafer|semicondutt|cpu|gpu|npu/.test(text);\n  const orbit = /satellit|orbit|spazio|space|solari|solar/.test(text);\n  const lattice = /reticol|lattice|qubit|quantum|quantistic|griglia|grid/.test(text);\n  const rack = /rack|server|datacenter|data center|armadio/.test(text);\n  const lab = /banco|laborator|laboratory|bench/.test(text);\n  add(0,-.72,0,4.5,.16,3.2,\"#253849\");\n\n  if (lab) {\n    for (const x of [-1.8,1.8]) for (const z of [-1.2,1.2])\n      add(x,-.92,z,.14,.34,.14,\"#6e889a\");\n    for (let i=0;i<9;i++) add(-1.95+i*.48,-.62,1.27,.15,.035,.04,\"#7599ae\");\n  }\n  if (circuit || optical) {\n    add(0,-.51,0,2.7,.22,1.76,\"#315779\");\n    add(0,-.31,0,1.66,.2,1.15,\"#576999\");\n    for (const side of [-1,1]) for (let i=0;i<7;i++)\n      add(side*1.43,-.47,-.65+i*.215,.28,.09,.075,\"#d8ad64\");\n  }\n  if (optical) {\n    for (let lane=0;lane<5;lane++) {\n      const z=-.56+lane*.28;\n      const length=1.6+random()*.38;\n      add(0,-.18,z,length,.048,.065,lane%2 ? accent : \"#8de6fd\");\n      for (const side of [-1,1])\n        add(side*1.57,-.23,z,1.05,.065,.065,lane%2 ? \"#65c7e7\" : accent);\n    }\n    add(-2.11,-.27,0,.23,.31,1.43,\"#bdcde0\");\n    add(2.11,-.27,0,.23,.31,1.43,\"#bdcde0\");\n  }\n  if (orbit) {\n    add(0,.75,0,.77,.89,.61,\"#c9d9e9\");\n    add(0,1.32,0,.095,.4,.095,\"#ecc77a\");\n    for (const side of [-1,1]) for (let i=0;i<4;i++)\n      add(side*(.56+i*.39),.72,0,.36,.08,.6,\"#447ca6\");\n  }\n  if (lattice) {\n    for (let row=0;row<3;row++) for (let col=0;col<4;col++)\n      add(-.75+col*.5,.05+row*.36,-.9,.22,.22,.22,(row+col)%2 ? accent : \"#6686ba\");\n  }\n  if (rack) {\n    add(1.45,.12,-.85,.8,1.48,.66,\"#364961\");\n    for (let level=0;level<5;level++) {\n      add(1.45,-.4+level*.27,-.48,.66,.14,.08,\"#627d94\");\n      add(1.68,-.4+level*.27,-.43,.07,.07,.04,accent);\n    }\n  }\n  if (!(optical || circuit || orbit || lattice || rack)) {\n    for (let i=0;i<8;i++) {\n      const height = .24+random()*1.16;\n      add(-1.62+(i%4)*1.06,-.63+height/2,-.62+Math.floor(i/4)*1.24,\n          .42+random()*.32,height,.49,i%2 ? accent : \"#4e729b\");\n    }\n  }\n  return faces;\n}\n\nfunction geometry() {\n  if (settings.scene === \"described\") return describedGeometry(settings.description || \"\");\n  const faces = [];\n  if (settings.scene === \"chip\") {\n    box(faces,0,0,0,3.8,.24,3.8,\"#264f65\");\n    box(faces,0,.18,0,2.55,.16,2.55,settings.color);\n    box(faces,0,.32,0,1.65,.15,1.65,\"#344e87\");\n    for (let i=-3;i<=3;i++) {\n      for (const side of [-1,1]) {\n        box(faces,i*.42,.03,side*2.03,.19,.12,.49,\"#e5bc72\");\n        box(faces,side*2.03,.03,i*.42,.49,.12,.19,\"#e5bc72\");\n      }\n    }\n  } else if (settings.scene === \"lattice\") {\n    for (const x of [-1,0,1]) for (const y of [-1,0,1]) for (const z of [-1,0,1]) {\n      box(faces,x*1.34,y*1.34,z*1.34,.68,.68,.68,(x+y+z)%2 ? \"#4779ad\" : settings.color);\n    }\n  } else {\n    box(faces,0,0,0,1.15,1.45,1.12,\"#cfd7e5\");\n    box(faces,0,.79,0,.64,.16,.64,\"#e5bc72\");\n    box(faces,0,1.1,0,.09,.53,.09,\"#aebdcd\");\n    for (const side of [-1,1]) {\n      box(faces,side*.88,0,0,.63,.09,.12,\"#aebdcd\");\n      for (let i=0;i<3;i++) for (const row of [-1,1]) {\n        box(faces,side*(1.48+i*.45),0,row*.26,.41,.11,.48,settings.color);\n      }\n    }\n  }\n  return faces;\n}\n\nfunction rotate([x,y,z]) {\n  const a = x*Math.cos(yaw)+z*Math.sin(yaw);\n  const b = z*Math.cos(yaw)-x*Math.sin(yaw);\n  return [a,y*Math.cos(pitch)-b*Math.sin(pitch),b*Math.cos(pitch)+y*Math.sin(pitch)];\n}\n\nfunction project([x,y,z]) {\n  const scale = 1290/(8.5-z);\n  return [width/2+x*scale,height*.54-y*scale];\n}\n\nfunction paint() {\n  const background = ctx.createRadialGradient(width*.5,height*.50,30,width*.5,height*.50,720);\n  background.addColorStop(0,\"#1a3653\");\n  background.addColorStop(1,\"#080f1d\");\n  ctx.fillStyle = background;\n  ctx.fillRect(0,0,width,height);\n  ctx.strokeStyle = \"#719abd26\";\n  ctx.lineWidth = 2;\n  for (const radius of [150,260,380,495]) {\n    ctx.beginPath();\n    ctx.ellipse(width/2,height*.74,radius,radius*.19,0,0,Math.PI*2);\n    ctx.stroke();\n  }\n  const visible = [];\n  for (const {points,color} of mesh) {\n    const vertices = points.map(rotate);\n    const [a,b,c] = vertices;\n    const u = b.map((value,i)=>value-a[i]);\n    const v = c.map((value,i)=>value-a[i]);\n    const normal = [u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];\n    const center = vertices.reduce((sum,point)=>sum.map((value,i)=>value+point[i]/4),[0,0,0]);\n    if (-normal[0]*center[0]-normal[1]*center[1]+normal[2]*(8.5-center[2])<=0) continue;\n    const light = Math.max(0,(normal[0]*-.35+normal[1]*.80+normal[2]*.48)/Math.hypot(...normal));\n    visible.push({path:vertices.map(project),color,light,depth:center[2]});\n  }\n  visible.sort((a,b)=>a.depth-b.depth);\n  for (const {path,color,light} of visible) {\n    ctx.beginPath();\n    ctx.moveTo(...path[0]);\n    for (const point of path.slice(1)) ctx.lineTo(...point);\n    ctx.closePath();\n    ctx.fillStyle = color;\n    ctx.fill();\n    ctx.fillStyle = \"rgba(0,10,26,\"+(0.57-light*.55)+\")\";\n    ctx.fill();\n    ctx.strokeStyle = \"#b3e6ff38\";\n    ctx.stroke();\n  }\n}\n\nfunction tick(now) {\n  frame = null;\n  if (!playing) return;\n  if (previous !== null && drag === null) yaw += Math.min(50,now-previous)*settings.speed*.00058;\n  previous = now;\n  paint();\n  frame = requestAnimationFrame(tick);\n}\nfunction playback() {\n  get(\"play\").textContent = playing ? \"Pausa\" : \"Riproduci\";\n  if (frame !== null) cancelAnimationFrame(frame);\n  frame = null;\n  previous = null;\n  if (playing) frame = requestAnimationFrame(tick);\n}\nfunction refresh() {\n  mesh = geometry();\n  paint();\n}\nget(\"play\").onclick = ()=>{playing=!playing; playback();};\nget(\"left\").onclick = ()=>{yaw-=Math.PI/12; paint();};\nget(\"right\").onclick = ()=>{yaw+=Math.PI/12; paint();};\nget(\"reset\").onclick = ()=>{yaw=-.6; pitch=.52; paint();};\ncanvas.addEventListener(\"pointerdown\",event=>{\n  if (!event.isPrimary || event.button!==0) return;\n  drag = {id:event.pointerId,x:event.clientX,y:event.clientY};\n  canvas.setPointerCapture(event.pointerId);\n});\ncanvas.addEventListener(\"pointermove\",event=>{\n  if (drag?.id!==event.pointerId) return;\n  yaw += (event.clientX-drag.x)*.012;\n  pitch = Math.max(-1.35,Math.min(1.35,pitch+(event.clientY-drag.y)*.012));\n  drag.x=event.clientX;\n  drag.y=event.clientY;\n  paint();\n});\ncanvas.addEventListener(\"lostpointercapture\",()=>{drag=null;});\n\nrefresh();\nplayback();\n</script>\n</body>\n</html>\n",
+      "short_title": "",
+      "categories": [
+        "Chip e dispositivi"
+      ],
+      "qwatdoku": null,
+      "key": "f77363e73c245fb83430b4dc3bcece67976815f2c12028e5bdcdba452f5ef57c",
+      "source_archived": true,
+      "position": 2
+    },
+    {
+      "format_code": "6.3",
+      "format_label": "Beatles · Son of Flowers",
+      "title": "Peter Shor descrive una macchina basata su qubit",
+      "html": "<!doctype html><html lang=\"it\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Peter Shor descrive una macchina basata su qubit</title><style>\n:root{color-scheme:dark;font:16px system-ui;color:#eff8fc;background:#142336}\n*{box-sizing:border-box}[hidden]{display:none!important}body,h1,p,blockquote{margin:0}body{min-height:100vh}\nmain{width:100%;max-width:480px;aspect-ratio:4/5;padding:7%;display:flex;flex-direction:column;gap:12px;overflow:hidden;background:linear-gradient(145deg,#1f4751,#152237)}\nh1{font-size:26.67px;line-height:1.12;overflow-wrap:anywhere}p,blockquote{white-space:pre-wrap;overflow-wrap:anywhere}\n.body{flex:1;min-height:0;display:grid;align-content:safe center;overflow:auto;font-size:17.33px;line-height:1.45}\nfooter{font-size:14.67px}a{color:#a4ffe2}button{font:inherit;color:inherit;background:#1d3145;border:1px solid #7995ad;border-radius:8px;padding:8px;cursor:pointer;text-align:left}button:disabled{opacity:.7}\n.quiz-options{display:grid;gap:7px}.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.controls span{margin-right:auto}\n.good{background:#245943}.bad{background:#663535}.question{margin:0 0 10px}.feedback{min-height:1.4em}.game-track{display:block;width:100%;height:70px;margin:0 0 10px}\n.quiz-badge{justify-self:start;margin-top:8px;padding:4px 12px;border-radius:20px;background:#245943;color:#fff;font-weight:800}\n.comics{color:#1d1610;background:radial-gradient(#1115 18%,transparent 22%) 0 0/8px 8px,conic-gradient(from 10deg,#eb5440,#e6a730,#428da8,#eb5440);border:5px solid #221815}\n.comics h1{background:#f9e6a4;padding:10px;border:3px solid #221815;font:700 25px Impact,system-ui}\n.comics blockquote{max-height:100%;overflow:auto;background:#fff1bb;border:4px solid #221815;padding:18px;font:700 25px/1.14 Impact,\"Arial Black\",sans-serif;box-shadow:7px 7px #201710;transform:rotate(-2deg);margin:10px}.comics a{color:#1d1610;background:#fff0aa;padding:3px}\n.comic-panels{display:flex;height:22%;flex-shrink:0;gap:8px}.comic-panels span{flex:1;transform:skew(-7deg);border:4px solid #221815;background:radial-gradient(#17141377 17%,transparent 22%) 0 0/6px 6px,conic-gradient(from -20deg at 30% 70%,#ffd95e 0 40%,#d74834 0 60%,#ffd95e 0)}.comic-panels span:nth-child(2){background-color:#4495ad;filter:hue-rotate(155deg)}.comic-panels span:nth-child(3){filter:hue-rotate(-25deg)}\n@media(max-width:380px){h1{font-size:21px}.body{font-size:15px}.comics blockquote{font-size:18px}}\n.arcade{background:#141c40;padding:6%;gap:10px}.arcade h1{color:#d8fff9}.arcade canvas{width:100%;display:block;touch-action:manipulation;background:#111835}.arcade .stage{position:relative}.arcade .gate{position:absolute;inset:0;background:#121a3aea;padding:4%;overflow:auto}.arcade .gate h2{margin:0 0 6px;font-size:clamp(17px,5vw,24px)}.arcade .gate p{margin-bottom:6px}.arcade .gate button{display:block;margin:3px 0;padding:4px 10px}.arcade #jump{align-self:flex-end;background:#69ddc4;color:#142331;font-weight:800;padding:8px 18px;touch-action:manipulation}\n.qwat{padding:3%;gap:7px;background:#182c24;color:#fff5cf}.qwat h1{font-size:clamp(19px,6vw,29px)}.qwat .stage{position:relative}.qwat canvas{display:block;width:100%;image-rendering:pixelated}.qwat #hud{font-size:clamp(12px,3vw,16px)}\n.qwat #gate{position:absolute;inset:5% 7%;display:grid;align-content:center;gap:10px;background:#172a23eb;padding:12px;text-align:center}.qwat #gate h2{margin:0}.qwat button{background:#244a39;color:#fff3c8;border-color:#9bb968;text-align:center;padding:6px 10px;touch-action:manipulation}.qwat .controls{justify-content:center;gap:5px}.qwat .controls button{flex:1}.qwat #hint{font-size:clamp(11px,3vw,14px)}\n.comics.illustrated{border:0;position:relative;background-size:cover;background-position:center;padding:5%;justify-content:center}\n.illustrated blockquote{padding:0 5%;border:0;margin:0;box-shadow:none;background:none;transform:rotate(-4deg);text-align:center;font-size:clamp(21px,6.5vw,37px);line-height:.99;color:#a52e24;-webkit-text-stroke:.7px #161313;filter:drop-shadow(2px 2px #ffe18b)}\n.illustrated .body{flex:initial;max-height:36%;margin-inline:11%;padding:5%;overflow:auto;scrollbar-width:none}\n.illustrated footer{position:absolute;bottom:4%;right:5%}\n.quote{position:relative;isolation:isolate;justify-content:center}.quote .body{flex:initial;max-height:77%;padding:1%;scrollbar-width:none}.quote blockquote{font:800 clamp(24px,8vw,43px)/1.1 Arial,sans-serif}.quote footer{position:absolute;bottom:5%;right:6%}.quote a{color:inherit}\n.prism{background:repeating-linear-gradient(90deg,#06091d65 0%,#ffffff38 .38%,transparent .85%,#1213357a 2.4%),radial-gradient(ellipse at 12% 79%,#33c9f2,transparent 40%),radial-gradient(ellipse at 97% 5%,#ffae71,transparent 47%),linear-gradient(135deg,#161744,#211144 51%,#392365);color:#fff6e7}.prism::before{content:\"\";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,#090818d9 0%,#09081840 55%,transparent 75%)}.prism blockquote{font-family:Arial,sans-serif;letter-spacing:-.045em}\n.beatles{color:#ffe6a2;background:#401868}.beatles::before,.beatles::after{content:\"\";position:absolute;width:130%;aspect-ratio:1;z-index:-1;border-radius:50%;background:repeating-conic-gradient(from 10deg,#f1af18 0deg 15deg,#ee5939 15deg 26deg,#f9dea1 26deg 36deg,#442067 36deg 48deg);transform:rotate(-12deg) scaleY(.61)}.beatles::before{left:-24%;top:-33%}.beatles::after{right:-37%;bottom:-38%}.beatles blockquote{font:900 clamp(14px,8cqw,42px)/1.03 Georgia,serif;letter-spacing:-.045em;transform:rotate(-3deg);background:#401868;border-radius:28% 14% 27% 18%;padding:6%}\n</style></head><body><main class=\"quote beatles\"><div class=\"body\"><blockquote>Peter Shor descrive una macchina basata su qubit</blockquote></div><footer><a href=\"https://www.youtube.com/watch?v=feE69JsLFHI\" target=\"_blank\" rel=\"noopener\">Materiale originale</a></footer></main></body></html>",
+      "short_title": "",
+      "categories": [
+        "Chip e dispositivi"
+      ],
+      "qwatdoku": null,
+      "key": "df7a5a87f56c6f70ea6edcb8c17e7c9d2e5e83eb29f98cfa8b71d1ea9b5df1e1",
+      "source_archived": true,
+      "position": 3
+    },
+    {
       "format_code": "7",
       "format_label": "Qwatdoku",
       "title": "Quantum Computing, spiegato: un computer che scorre ogni passo all'interno",
@@ -25,8 +67,9 @@
       },
       "key": "a5182673cfbe380623209cfe246ed67f8a9e5e73e6e9d05bd6bdbb34315bdcc4",
       "source_archived": true,
-      "position": 1,
-      "published_on": "2026-12-14"
+      "position": 4,
+      "published_on": "2026-12-14",
+      "short_title": "Come funziona il calcolo quantico"
     },
     {
       "format_code": "5.4",
@@ -53,8 +96,9 @@
       },
       "key": "d7d0e82c6f4e1effbccbeb6705c4b68a4cf1dc0c2d26969b7a7e5f4dff46eef3",
       "source_archived": true,
-      "position": 2,
-      "published_on": "2026-12-14"
+      "position": 5,
+      "published_on": "2026-12-14",
+      "short_title": "IBM Quantum System Two a Chicago"
     },
     {
       "format_code": "5.4",
@@ -81,8 +125,9 @@
       },
       "key": "e8f29aeaf841498950da3d5c518ed2af832e0a31a972e83c5266cba09bee86ae",
       "source_archived": true,
-      "position": 3,
-      "published_on": "2026-12-14"
+      "position": 6,
+      "published_on": "2026-12-14",
+      "short_title": ""
     },
     {
       "format_code": "2",
@@ -109,8 +154,9 @@
       },
       "key": "09a2976a8fbe88d5106bc77bd454f82f95f5dc49d7f45fd222e66013f0d03eb6",
       "source_archived": true,
-      "position": 4,
-      "published_on": "2026-12-14"
+      "position": 7,
+      "published_on": "2026-12-14",
+      "short_title": ""
     },
     {
       "format_code": "6.1",
@@ -137,8 +183,9 @@
       },
       "key": "ae00e1d57e28db092d008942a4975a2233abe7218ad486c4e60864665a20ab4d",
       "source_archived": true,
-      "position": 5,
-      "published_on": "2026-12-14"
+      "position": 8,
+      "published_on": "2026-12-14",
+      "short_title": ""
     },
     {
       "format_code": "7",
@@ -165,8 +212,9 @@
       },
       "key": "c98e1f32af4ff8a06ad20611383d9dc305275cf0464316f4350a64f028e5a8ed",
       "source_archived": true,
-      "position": 6,
-      "published_on": "2026-12-14"
+      "position": 9,
+      "published_on": "2026-12-14",
+      "short_title": "Shor, Grover e la finanza"
     },
     {
       "format_code": "6.1",
@@ -193,8 +241,9 @@
       },
       "key": "ec3286f8ee3d54c35575e51cef38cac2d740d9ae783103cb0967cac0cbe6b56c",
       "source_archived": true,
-      "position": 7,
-      "published_on": "2026-12-14"
+      "position": 10,
+      "published_on": "2026-12-14",
+      "short_title": ""
     },
     {
       "format_code": "5.4",
@@ -221,8 +270,9 @@
       },
       "key": "e127f82843ab75f9eb733e4dac451601838a276062b55407891f16ca9f8984f3",
       "source_archived": true,
-      "position": 8,
-      "published_on": "2026-12-14"
+      "position": 11,
+      "published_on": "2026-12-14",
+      "short_title": ""
     },
     {
       "format_code": "1",
@@ -249,8 +299,9 @@
       },
       "key": "36e80458fdcb37a3e101acb46b94300ce127a7c489329b02893f9d9b62a2c43d",
       "source_archived": true,
-      "position": 9,
-      "published_on": "2026-12-14"
+      "position": 12,
+      "published_on": "2026-12-14",
+      "short_title": ""
     },
     {
       "format_code": "1",
@@ -275,8 +326,9 @@
       },
       "key": "f3ce39e74fbb59b2454ac14f4d9e7c36284ea1fe2c0a6716c7433a353dca3ac0",
       "source_archived": true,
-      "position": 10,
-      "published_on": "2026-12-14"
+      "position": 13,
+      "published_on": "2026-12-14",
+      "short_title": "Tre finalisti per PROQCIMA"
     },
     {
       "format_code": "5.4",
@@ -303,8 +355,9 @@
       },
       "key": "f80cf459aac987482e35a93fbc4f6f8b517a7bdb8811518cca8aa53d6860c287",
       "source_archived": true,
-      "position": 11,
-      "published_on": "2026-12-13"
+      "position": 14,
+      "published_on": "2026-12-13",
+      "short_title": "Algebra lineare quantistica"
     },
     {
       "format_code": "2",
@@ -331,8 +384,9 @@
       },
       "key": "e0b9b3439d91e1856f4854c09c8342ead9b314d74a1ea4399fa2b0b69ebe3445",
       "source_archived": true,
-      "position": 12,
-      "published_on": "2026-12-13"
+      "position": 15,
+      "published_on": "2026-12-13",
+      "short_title": ""
     },
     {
       "format_code": "2",
@@ -359,8 +413,9 @@
       },
       "key": "ba5e37935a1ba6e88391c4f08b75ce1444a1c5c62be6d51025412fafc9b8b6d8",
       "source_archived": true,
-      "position": 13,
-      "published_on": "2026-12-13"
+      "position": 16,
+      "published_on": "2026-12-13",
+      "short_title": ""
     },
     {
       "format_code": "2",
@@ -387,8 +442,9 @@
       },
       "key": "b9eafbf0870024fdb5e8c974bcd4d8b7a6eea4705405f5d9559fab9f7404f082",
       "source_archived": true,
-      "position": 14,
-      "published_on": "2026-12-13"
+      "position": 17,
+      "published_on": "2026-12-13",
+      "short_title": "Willow e gli universi paralleli"
     },
     {
       "format_code": "1",
@@ -415,8 +471,9 @@
       },
       "key": "7b81f72a743c00022c6e82631ef34535b52ea92f2459f48ca1428f11f8eaef29",
       "source_archived": true,
-      "position": 15,
-      "published_on": "2026-12-13"
+      "position": 18,
+      "published_on": "2026-12-13",
+      "short_title": "Qolossus 2.0 alla Sapienza"
     },
     {
       "format_code": "1",
@@ -443,8 +500,9 @@
       },
       "key": "cb03bed236ef1b6ece75983d13ba92cce131823e25c2898b7e13fd834d5074bf",
       "source_archived": true,
-      "position": 16,
-      "published_on": "2026-12-13"
+      "position": 19,
+      "published_on": "2026-12-13",
+      "short_title": "Gli atomi neutri del CNR"
     },
     {
       "format_code": "6.2",
@@ -471,8 +529,9 @@
       },
       "key": "d0a5f230c8155091ebc434af704c71e0af05764fc955b67b5a22f474dd400fdb",
       "source_archived": true,
-      "position": 17,
-      "published_on": "2026-12-13"
+      "position": 20,
+      "published_on": "2026-12-13",
+      "short_title": ""
     },
     {
       "format_code": "6.1",
@@ -499,8 +558,9 @@
       },
       "key": "244e7f924806b4001b6342f852009e0b8197018a8494dff251d3c8111b578942",
       "source_archived": true,
-      "position": 18,
-      "published_on": "2026-12-13"
+      "position": 21,
+      "published_on": "2026-12-13",
+      "short_title": ""
     },
     {
       "format_code": "5.4",
@@ -527,8 +587,9 @@
       },
       "key": "5d99a3cd4a30a4f49dda521e66901a87032bfbe275822b5246a312d3e12721ef",
       "source_archived": true,
-      "position": 19,
-      "published_on": "2026-12-13"
+      "position": 22,
+      "published_on": "2026-12-13",
+      "short_title": ""
     },
     {
       "format_code": "7",
@@ -555,8 +616,9 @@
       },
       "key": "83f5c5eb2777ec2edb056a0130b13e199a6c073e4861e731a26a88c82d04e372",
       "source_archived": true,
-      "position": 20,
-      "published_on": "2026-12-13"
+      "position": 23,
+      "published_on": "2026-12-13",
+      "short_title": ""
     },
     {
       "format_code": "6.1",
@@ -583,92 +645,9 @@
       },
       "key": "589aa1833f526585070b90d7cd0425d02317794e2683e02323466b69cd14aeb2",
       "source_archived": true,
-      "position": 21,
-      "published_on": "2026-12-13"
-    },
-    {
-      "format_code": "5.4",
-      "format_label": "3D",
-      "title": "Bitcoin vs Quantum Computers: cosa succede?",
-      "html": "<!doctype html>\n<html lang=\"it\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Bitcoin vs Quantum Computers: cosa succede?</title>\n<style>\n:root{color-scheme:dark;font:16px system-ui;color:#ebf4fd;background:#081423}\n*{box-sizing:border-box}body,p{margin:0}\n.preview{display:grid;grid-template-rows:auto minmax(0,2fr) minmax(0,3fr) auto auto;width:100%;max-width:480px;aspect-ratio:4/5;margin:auto;overflow:hidden}\n.preview:not(:has(.scene-title)){grid-template-rows:minmax(0,2fr) minmax(0,3fr) auto auto}\n.scene-title{font:700 26.67px/1.12 system-ui;margin:0;padding:16px 46px 8px 16px;overflow-wrap:anywhere}\n@media(max-width:380px){.scene-title{font-size:21px}}\n.description{min-height:0;overflow:auto;padding:10px 16px;line-height:1.43;font-size:clamp(13px,4vw,17px);white-space:pre-wrap;overflow-wrap:anywhere;overscroll-behavior:contain;scrollbar-gutter:stable}\n.preview footer{padding:4px 16px 9px;font-size:13px}.preview footer a{color:#adffe5}\n.canvas-wrap{display:grid;place-items:center;min-height:0;overflow:hidden;background:#081423}\ncanvas{display:block;width:100%;height:100%;min-height:0;object-fit:contain;touch-action:pan-y;cursor:grab}canvas:active{cursor:grabbing}\n.controls{display:flex;gap:7px;flex-wrap:wrap;padding:9px 16px 12px}\nbutton{font:inherit;color:inherit;background:#192630;border:1px solid #597083;border-radius:7px;padding:5px 9px;cursor:pointer}\nbutton:hover{background:#243d4d}\n</style></head>\n<body>\n<main>\n  \n  <section class=\"preview\" aria-label=\"Anteprima 3D\">\n    <h1 class=\"scene-title\">Bitcoin vs Quantum Computers: cosa succede?</h1>\n    <div class=\"description\" tabindex=\"0\" aria-label=\"Riassunto della notizia\"><p>Bitcoin vs Quantum Computers: cosa prenderebbe?\nQuesto video spiega cosa prenderà una vera e propria interruzione della crittografia di Bitcoin, e se la rete potrebbe sopravvivere.\n\nQuesto video spiega cosa prenderà una vera e propria interruzione della crittografia di Bitcoin, e se la rete potrebbe sopravvivere. copre come funzionano le firme ECDSA di Bitcoin, perché circa 7,12 milioni di bitcoin hanno già le chiavi pubbliche visibili in catena, come l&#x27;algoritmo di Shor avrebbe mirato a queste chiavi, e come le stime di qubit che cadono dal 2021 al 2026 hanno cambiato la conversazione.\n\nSi separa anche il fatto dall&#x27;hipe: i più grandi chip quantistici di oggi, tra cui il 105-qubit Willow di Google, sono lontani dal hardware che un attacco avrebbe bisogno, e nessun computer quantistico ha recuperato una vera chiave privata bitcoin. Il video si chiude con i standard post-quantum del NIST 2024 (FIPS 203, 204, 205) e ciò che un aggiornamento di rete a nuove firme avrebbe coinvolto.\n\nCapitoli\n0:00 Il terzo esposto\n0:39 Il blocco se stesso\n1:26 Il cortometraggio di Shor\n2:16 Il numero che cade\n3:08 Hardware, ancora lontano\n4:05 Due Miti\n4:58 L&#x27;alternativa di NIST\n5:56 Il progetto di Bitcoin è corretto\n6:47 Il problema di un portafoglio\n7:37 Tre cose lo decidono\n8:30 Il numero da guardare\n9:23 Cosa succede dopo\n\nLe fonti\n- https://newsroom.ibm.com/2024-08-13-ibm-developed-algorithms-announced-as-worlds-first-post-quantum-cryptography-standards\n- https://blog.cloudflare.com/nists-first-post-quantum-standards\n- https://arxiv.org/pdf/2108.12371\n- https://research.google/pubs/securing-elliptic-curve-cryptocurrencies-against-quantum-vulnerabilities-resource-estimates-and-mitigations/\n- https://www.kucoin.com/news/flash/bitcoin-quantum-resistance-progress-proposals-in-place-consensus-still-pending\n- https://www.nacionale.com/en/articles/is-bitcoin-quantum-proof-bip-360-bip-361-anthropic-lattice-ml-dsa-exposed-coins\n- https://en.bloomingbit.io/feed/news/126440\n- https://arxiv.org/pdf/2606.14484\n\nUna voce di intelligenza artificiale. istruzione, non consiglio finanziario.\n\n#Bitcoin #QuantumComputing #PostQuantumCryptografia</p></div>\n    <div class=\"canvas-wrap\"><canvas id=\"view\" width=\"1080\" height=\"760\" aria-label=\"Scena tridimensionale ruotabile\"></canvas></div>\n    <div class=\"controls\">\n      <button id=\"play\" type=\"button\"></button>\n      <button id=\"left\" type=\"button\" aria-label=\"Ruota a sinistra\">&#8592;</button>\n      <button id=\"right\" type=\"button\" aria-label=\"Ruota a destra\">&#8594;</button>\n      <button id=\"reset\" type=\"button\">Ripristina vista</button>\n    </div>\n    <footer><a href=\"https://www.youtube.com/watch?v=s7dYLpv-0BE\" target=\"_blank\" rel=\"noopener\">Materiale originale</a></footer>\n  </section>\n</main>\n<script id=\"settings\" type=\"application/json\">{\"scene\": \"described\", \"description\": \"Bitcoin vs Quantum Computers: cosa prenderebbe?. Questo video spiega cosa prenderà una vera e propria interruzione della crittografia di Bitcoin, e se la rete potrebbe sopravvivere.\", \"color\": \"#24b8ad\", \"speed\": 1}</script>\n<script>\n\"use strict\";\nconst get = id => document.getElementById(id);\nconst settings = JSON.parse(get(\"settings\").textContent);\nconst canvas = get(\"view\");\nconst ctx = canvas.getContext(\"2d\");\nconst reducedMotion = matchMedia(\"(prefers-reduced-motion: reduce)\");\nconst {width,height} = canvas;\nlet yaw = -0.6;\nlet pitch = 0.52;\nlet playing = !reducedMotion.matches;\nlet frame = null;\nlet previous = null;\nlet drag = null;\nlet mesh;\n\nfunction box(faces, x, y, z, w, h, d, color) {\n  const vertices = [[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]]\n    .map(([a,b,c])=>[x+a*w/2,y+b*h/2,z+c*d/2]);\n  const sides = [[0,3,2,1],[4,5,6,7],[0,1,5,4],[3,7,6,2],[0,4,7,3],[1,2,6,5]];\n  sides.forEach(side=>faces.push({points:side.map(index=>vertices[index]),color}));\n}\n\nfunction describedGeometry(description) {\n  const faces = [];\n  const add = (...args) => box(faces, ...args);\n  const text = description.toLowerCase();\n  let seed = 2166136261;\n  for (const letter of text) seed = Math.imul(seed ^ letter.codePointAt(0), 16777619) >>> 0;\n  const random = () => {\n    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;\n    return seed / 4294967296;\n  };\n  const palette = [\"#24b8ad\",\"#62a0ef\",\"#be8cfa\",\"#f6bb78\"];\n  const accent = palette[Math.floor(random()*palette.length)];\n  const optical = /foton|ottic|optical|fibra|fibre|waveguide|laser|niobat/.test(text);\n  const circuit = /chip|process[oa]|processore|circuit|wafer|semicondutt|cpu|gpu|npu/.test(text);\n  const orbit = /satellit|orbit|spazio|space|solari|solar/.test(text);\n  const lattice = /reticol|lattice|qubit|quantum|quantistic|griglia|grid/.test(text);\n  const rack = /rack|server|datacenter|data center|armadio/.test(text);\n  const lab = /banco|laborator|laboratory|bench/.test(text);\n  add(0,-.72,0,4.5,.16,3.2,\"#253849\");\n\n  if (lab) {\n    for (const x of [-1.8,1.8]) for (const z of [-1.2,1.2])\n      add(x,-.92,z,.14,.34,.14,\"#6e889a\");\n    for (let i=0;i<9;i++) add(-1.95+i*.48,-.62,1.27,.15,.035,.04,\"#7599ae\");\n  }\n  if (circuit || optical) {\n    add(0,-.51,0,2.7,.22,1.76,\"#315779\");\n    add(0,-.31,0,1.66,.2,1.15,\"#576999\");\n    for (const side of [-1,1]) for (let i=0;i<7;i++)\n      add(side*1.43,-.47,-.65+i*.215,.28,.09,.075,\"#d8ad64\");\n  }\n  if (optical) {\n    for (let lane=0;lane<5;lane++) {\n      const z=-.56+lane*.28;\n      const length=1.6+random()*.38;\n      add(0,-.18,z,length,.048,.065,lane%2 ? accent : \"#8de6fd\");\n      for (const side of [-1,1])\n        add(side*1.57,-.23,z,1.05,.065,.065,lane%2 ? \"#65c7e7\" : accent);\n    }\n    add(-2.11,-.27,0,.23,.31,1.43,\"#bdcde0\");\n    add(2.11,-.27,0,.23,.31,1.43,\"#bdcde0\");\n  }\n  if (orbit) {\n    add(0,.75,0,.77,.89,.61,\"#c9d9e9\");\n    add(0,1.32,0,.095,.4,.095,\"#ecc77a\");\n    for (const side of [-1,1]) for (let i=0;i<4;i++)\n      add(side*(.56+i*.39),.72,0,.36,.08,.6,\"#447ca6\");\n  }\n  if (lattice) {\n    for (let row=0;row<3;row++) for (let col=0;col<4;col++)\n      add(-.75+col*.5,.05+row*.36,-.9,.22,.22,.22,(row+col)%2 ? accent : \"#6686ba\");\n  }\n  if (rack) {\n    add(1.45,.12,-.85,.8,1.48,.66,\"#364961\");\n    for (let level=0;level<5;level++) {\n      add(1.45,-.4+level*.27,-.48,.66,.14,.08,\"#627d94\");\n      add(1.68,-.4+level*.27,-.43,.07,.07,.04,accent);\n    }\n  }\n  if (!(optical || circuit || orbit || lattice || rack)) {\n    for (let i=0;i<8;i++) {\n      const height = .24+random()*1.16;\n      add(-1.62+(i%4)*1.06,-.63+height/2,-.62+Math.floor(i/4)*1.24,\n          .42+random()*.32,height,.49,i%2 ? accent : \"#4e729b\");\n    }\n  }\n  return faces;\n}\n\nfunction geometry() {\n  if (settings.scene === \"described\") return describedGeometry(settings.description || \"\");\n  const faces = [];\n  if (settings.scene === \"chip\") {\n    box(faces,0,0,0,3.8,.24,3.8,\"#264f65\");\n    box(faces,0,.18,0,2.55,.16,2.55,settings.color);\n    box(faces,0,.32,0,1.65,.15,1.65,\"#344e87\");\n    for (let i=-3;i<=3;i++) {\n      for (const side of [-1,1]) {\n        box(faces,i*.42,.03,side*2.03,.19,.12,.49,\"#e5bc72\");\n        box(faces,side*2.03,.03,i*.42,.49,.12,.19,\"#e5bc72\");\n      }\n    }\n  } else if (settings.scene === \"lattice\") {\n    for (const x of [-1,0,1]) for (const y of [-1,0,1]) for (const z of [-1,0,1]) {\n      box(faces,x*1.34,y*1.34,z*1.34,.68,.68,.68,(x+y+z)%2 ? \"#4779ad\" : settings.color);\n    }\n  } else {\n    box(faces,0,0,0,1.15,1.45,1.12,\"#cfd7e5\");\n    box(faces,0,.79,0,.64,.16,.64,\"#e5bc72\");\n    box(faces,0,1.1,0,.09,.53,.09,\"#aebdcd\");\n    for (const side of [-1,1]) {\n      box(faces,side*.88,0,0,.63,.09,.12,\"#aebdcd\");\n      for (let i=0;i<3;i++) for (const row of [-1,1]) {\n        box(faces,side*(1.48+i*.45),0,row*.26,.41,.11,.48,settings.color);\n      }\n    }\n  }\n  return faces;\n}\n\nfunction rotate([x,y,z]) {\n  const a = x*Math.cos(yaw)+z*Math.sin(yaw);\n  const b = z*Math.cos(yaw)-x*Math.sin(yaw);\n  return [a,y*Math.cos(pitch)-b*Math.sin(pitch),b*Math.cos(pitch)+y*Math.sin(pitch)];\n}\n\nfunction project([x,y,z]) {\n  const scale = 1290/(8.5-z);\n  return [width/2+x*scale,height*.54-y*scale];\n}\n\nfunction paint() {\n  const background = ctx.createRadialGradient(width*.5,height*.50,30,width*.5,height*.50,720);\n  background.addColorStop(0,\"#1a3653\");\n  background.addColorStop(1,\"#080f1d\");\n  ctx.fillStyle = background;\n  ctx.fillRect(0,0,width,height);\n  ctx.strokeStyle = \"#719abd26\";\n  ctx.lineWidth = 2;\n  for (const radius of [150,260,380,495]) {\n    ctx.beginPath();\n    ctx.ellipse(width/2,height*.74,radius,radius*.19,0,0,Math.PI*2);\n    ctx.stroke();\n  }\n  const visible = [];\n  for (const {points,color} of mesh) {\n    const vertices = points.map(rotate);\n    const [a,b,c] = vertices;\n    const u = b.map((value,i)=>value-a[i]);\n    const v = c.map((value,i)=>value-a[i]);\n    const normal = [u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];\n    const center = vertices.reduce((sum,point)=>sum.map((value,i)=>value+point[i]/4),[0,0,0]);\n    if (-normal[0]*center[0]-normal[1]*center[1]+normal[2]*(8.5-center[2])<=0) continue;\n    const light = Math.max(0,(normal[0]*-.35+normal[1]*.80+normal[2]*.48)/Math.hypot(...normal));\n    visible.push({path:vertices.map(project),color,light,depth:center[2]});\n  }\n  visible.sort((a,b)=>a.depth-b.depth);\n  for (const {path,color,light} of visible) {\n    ctx.beginPath();\n    ctx.moveTo(...path[0]);\n    for (const point of path.slice(1)) ctx.lineTo(...point);\n    ctx.closePath();\n    ctx.fillStyle = color;\n    ctx.fill();\n    ctx.fillStyle = \"rgba(0,10,26,\"+(0.57-light*.55)+\")\";\n    ctx.fill();\n    ctx.strokeStyle = \"#b3e6ff38\";\n    ctx.stroke();\n  }\n}\n\nfunction tick(now) {\n  frame = null;\n  if (!playing) return;\n  if (previous !== null && drag === null) yaw += Math.min(50,now-previous)*settings.speed*.00058;\n  previous = now;\n  paint();\n  frame = requestAnimationFrame(tick);\n}\nfunction playback() {\n  get(\"play\").textContent = playing ? \"Pausa\" : \"Riproduci\";\n  if (frame !== null) cancelAnimationFrame(frame);\n  frame = null;\n  previous = null;\n  if (playing) frame = requestAnimationFrame(tick);\n}\nfunction refresh() {\n  mesh = geometry();\n  paint();\n}\nget(\"play\").onclick = ()=>{playing=!playing; playback();};\nget(\"left\").onclick = ()=>{yaw-=Math.PI/12; paint();};\nget(\"right\").onclick = ()=>{yaw+=Math.PI/12; paint();};\nget(\"reset\").onclick = ()=>{yaw=-.6; pitch=.52; paint();};\ncanvas.addEventListener(\"pointerdown\",event=>{\n  if (!event.isPrimary || event.button!==0) return;\n  drag = {id:event.pointerId,x:event.clientX,y:event.clientY};\n  canvas.setPointerCapture(event.pointerId);\n});\ncanvas.addEventListener(\"pointermove\",event=>{\n  if (drag?.id!==event.pointerId) return;\n  yaw += (event.clientX-drag.x)*.012;\n  pitch = Math.max(-1.35,Math.min(1.35,pitch+(event.clientY-drag.y)*.012));\n  drag.x=event.clientX;\n  drag.y=event.clientY;\n  paint();\n});\ncanvas.addEventListener(\"lostpointercapture\",()=>{drag=null;});\n\nrefresh();\nplayback();\n</script>\n</body>\n</html>\n",
-      "categories": [
-        "Chip e dispositivi"
-      ],
-      "qwatdoku": {
-        "title": "Bitcoin vs Quantum Computers: cosa succede?",
-        "points": [
-          "Firme ECDSA",
-          "Chiavi pubbliche",
-          "Algoritmo di Shor",
-          "Stime dei qubit",
-          "Willow a 105 qubit",
-          "Divario hardware",
-          "Standard NIST",
-          "Nuove firme"
-        ],
-        "decisive": 6,
-        "verdict": "Da verificare"
-      },
-      "key": "1ad5eb21a8b15b028982eb4e5a1dda6a2354c656529e2f9302ccee3c8d7b4e86",
-      "source_archived": true,
-      "position": 22,
-      "published_on": "2026-12-13"
-    },
-    {
-      "format_code": "6.3",
-      "format_label": "Beatles · Son of Flowers",
-      "title": "Circuito di Bell; X, H e CNOT in Qiskit",
-      "html": "<!doctype html><html lang=\"it\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Circuito di Bell; X, H e CNOT in Qiskit</title><style>\n:root{color-scheme:dark;font:16px system-ui;color:#eff8fc;background:#142336}\n*{box-sizing:border-box}[hidden]{display:none!important}body,h1,p,blockquote{margin:0}body{min-height:100vh}\nmain{width:100%;max-width:480px;aspect-ratio:4/5;padding:7%;display:flex;flex-direction:column;gap:12px;overflow:hidden;background:linear-gradient(145deg,#1f4751,#152237)}\nh1{font-size:26.67px;line-height:1.12;overflow-wrap:anywhere}p,blockquote{white-space:pre-wrap;overflow-wrap:anywhere}\n.body{flex:1;min-height:0;display:grid;align-content:safe center;overflow:auto;font-size:17.33px;line-height:1.45}\nfooter{font-size:14.67px}a{color:#a4ffe2}button{font:inherit;color:inherit;background:#1d3145;border:1px solid #7995ad;border-radius:8px;padding:8px;cursor:pointer;text-align:left}button:disabled{opacity:.7}\n.quiz-options{display:grid;gap:7px}.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.controls span{margin-right:auto}\n.good{background:#245943}.bad{background:#663535}.question{margin:0 0 10px}.feedback{min-height:1.4em}.game-track{display:block;width:100%;height:70px;margin:0 0 10px}\n.quiz-badge{justify-self:start;margin-top:8px;padding:4px 12px;border-radius:20px;background:#245943;color:#fff;font-weight:800}\n.comics{color:#1d1610;background:radial-gradient(#1115 18%,transparent 22%) 0 0/8px 8px,conic-gradient(from 10deg,#eb5440,#e6a730,#428da8,#eb5440);border:5px solid #221815}\n.comics h1{background:#f9e6a4;padding:10px;border:3px solid #221815;font:700 25px Impact,system-ui}\n.comics blockquote{max-height:100%;overflow:auto;background:#fff1bb;border:4px solid #221815;padding:18px;font:700 25px/1.14 Impact,\"Arial Black\",sans-serif;box-shadow:7px 7px #201710;transform:rotate(-2deg);margin:10px}.comics a{color:#1d1610;background:#fff0aa;padding:3px}\n.comic-panels{display:flex;height:22%;flex-shrink:0;gap:8px}.comic-panels span{flex:1;transform:skew(-7deg);border:4px solid #221815;background:radial-gradient(#17141377 17%,transparent 22%) 0 0/6px 6px,conic-gradient(from -20deg at 30% 70%,#ffd95e 0 40%,#d74834 0 60%,#ffd95e 0)}.comic-panels span:nth-child(2){background-color:#4495ad;filter:hue-rotate(155deg)}.comic-panels span:nth-child(3){filter:hue-rotate(-25deg)}\n@media(max-width:380px){h1{font-size:21px}.body{font-size:15px}.comics blockquote{font-size:18px}}\n.arcade{background:#141c40;padding:6%;gap:10px}.arcade h1{color:#d8fff9}.arcade canvas{width:100%;display:block;touch-action:manipulation;background:#111835}.arcade .stage{position:relative}.arcade .gate{position:absolute;inset:0;background:#121a3aea;padding:4%;overflow:auto}.arcade .gate h2{margin:0 0 6px;font-size:clamp(17px,5vw,24px)}.arcade .gate p{margin-bottom:6px}.arcade .gate button{display:block;margin:3px 0;padding:4px 10px}.arcade #jump{align-self:flex-end;background:#69ddc4;color:#142331;font-weight:800;padding:8px 18px;touch-action:manipulation}\n.qwat{padding:3%;gap:7px;background:#182c24;color:#fff5cf}.qwat h1{font-size:clamp(19px,6vw,29px)}.qwat .stage{position:relative}.qwat canvas{display:block;width:100%;image-rendering:pixelated}.qwat #hud{font-size:clamp(12px,3vw,16px)}\n.qwat #gate{position:absolute;inset:5% 7%;display:grid;align-content:center;gap:10px;background:#172a23eb;padding:12px;text-align:center}.qwat #gate h2{margin:0}.qwat button{background:#244a39;color:#fff3c8;border-color:#9bb968;text-align:center;padding:6px 10px;touch-action:manipulation}.qwat .controls{justify-content:center;gap:5px}.qwat .controls button{flex:1}.qwat #hint{font-size:clamp(11px,3vw,14px)}\n.comics.illustrated{border:0;position:relative;background-size:cover;background-position:center;padding:5%;justify-content:center}\n.illustrated blockquote{padding:0 5%;border:0;margin:0;box-shadow:none;background:none;transform:rotate(-4deg);text-align:center;font-size:clamp(21px,6.5vw,37px);line-height:.99;color:#a52e24;-webkit-text-stroke:.7px #161313;filter:drop-shadow(2px 2px #ffe18b)}\n.illustrated .body{flex:initial;max-height:36%;margin-inline:11%;padding:5%;overflow:auto;scrollbar-width:none}\n.illustrated footer{position:absolute;bottom:4%;right:5%}\n.quote{position:relative;isolation:isolate;justify-content:center}.quote .body{flex:initial;max-height:77%;padding:1%;scrollbar-width:none}.quote blockquote{font:800 clamp(24px,8vw,43px)/1.1 Arial,sans-serif}.quote footer{position:absolute;bottom:5%;right:6%}.quote a{color:inherit}\n.prism{background:repeating-linear-gradient(90deg,#06091d65 0%,#ffffff38 .38%,transparent .85%,#1213357a 2.4%),radial-gradient(ellipse at 12% 79%,#33c9f2,transparent 40%),radial-gradient(ellipse at 97% 5%,#ffae71,transparent 47%),linear-gradient(135deg,#161744,#211144 51%,#392365);color:#fff6e7}.prism::before{content:\"\";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,#090818d9 0%,#09081840 55%,transparent 75%)}.prism blockquote{font-family:Arial,sans-serif;letter-spacing:-.045em}\n.beatles{color:#ffe6a2;background:#401868}.beatles::before,.beatles::after{content:\"\";position:absolute;width:130%;aspect-ratio:1;z-index:-1;border-radius:50%;background:repeating-conic-gradient(from 10deg,#f1af18 0deg 15deg,#ee5939 15deg 26deg,#f9dea1 26deg 36deg,#442067 36deg 48deg);transform:rotate(-12deg) scaleY(.61)}.beatles::before{left:-24%;top:-33%}.beatles::after{right:-37%;bottom:-38%}.beatles blockquote{font:900 clamp(14px,8cqw,42px)/1.03 Georgia,serif;letter-spacing:-.045em;transform:rotate(-3deg);background:#401868;border-radius:28% 14% 27% 18%;padding:6%}\n</style></head><body><main class=\"quote beatles\"><div class=\"body\"><blockquote>Circuito di Bell; X, H e CNOT in Qiskit</blockquote></div><footer><a href=\"https://www.youtube.com/watch?v=c1dLR7-JzdI\" target=\"_blank\" rel=\"noopener\">Materiale originale</a></footer></main></body></html>",
-      "categories": [
-        "Stack software"
-      ],
-      "qwatdoku": {
-        "title": "Circuito di Bell; X, H e CNOT in Qiskit",
-        "points": [
-          "Qubit iniziali",
-          "Porte reversibili",
-          "Porta X",
-          "Porta Hadamard",
-          "Sovrapposizione",
-          "Porta CNOT",
-          "Stato di Bell",
-          "Circuito Qiskit"
-        ],
-        "decisive": 7,
-        "verdict": "Da verificare"
-      },
-      "key": "a84c1f76b59530760b5b458fda202423432f2ea362233c224c5cc25f6ecdb638",
-      "source_archived": true,
-      "position": 23,
-      "published_on": "2026-12-13"
-    },
-    {
-      "format_code": "2",
-      "format_label": "Quiz",
-      "title": "Rotazione Porte: usare RX, RY e RZ",
-      "html": "<!doctype html><html lang=\"it\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Rotazione Porte: usare RX, RY e RZ</title><style>\n:root{color-scheme:dark;font:16px system-ui;color:#eff8fc;background:#142336}\n*{box-sizing:border-box}[hidden]{display:none!important}body,h1,p,blockquote{margin:0}body{min-height:100vh}\nmain{width:100%;max-width:480px;aspect-ratio:4/5;padding:7%;display:flex;flex-direction:column;gap:12px;overflow:hidden;background:linear-gradient(145deg,#1f4751,#152237)}\nh1{font-size:26.67px;line-height:1.12;overflow-wrap:anywhere}p,blockquote{white-space:pre-wrap;overflow-wrap:anywhere}\n.body{flex:1;min-height:0;display:grid;align-content:safe center;overflow:auto;font-size:17.33px;line-height:1.45}\nfooter{font-size:14.67px}a{color:#a4ffe2}button{font:inherit;color:inherit;background:#1d3145;border:1px solid #7995ad;border-radius:8px;padding:8px;cursor:pointer;text-align:left}button:disabled{opacity:.7}\n.quiz-options{display:grid;gap:7px}.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.controls span{margin-right:auto}\n.good{background:#245943}.bad{background:#663535}.question{margin:0 0 10px}.feedback{min-height:1.4em}.game-track{display:block;width:100%;height:70px;margin:0 0 10px}\n.quiz-badge{justify-self:start;margin-top:8px;padding:4px 12px;border-radius:20px;background:#245943;color:#fff;font-weight:800}\n.comics{color:#1d1610;background:radial-gradient(#1115 18%,transparent 22%) 0 0/8px 8px,conic-gradient(from 10deg,#eb5440,#e6a730,#428da8,#eb5440);border:5px solid #221815}\n.comics h1{background:#f9e6a4;padding:10px;border:3px solid #221815;font:700 25px Impact,system-ui}\n.comics blockquote{max-height:100%;overflow:auto;background:#fff1bb;border:4px solid #221815;padding:18px;font:700 25px/1.14 Impact,\"Arial Black\",sans-serif;box-shadow:7px 7px #201710;transform:rotate(-2deg);margin:10px}.comics a{color:#1d1610;background:#fff0aa;padding:3px}\n.comic-panels{display:flex;height:22%;flex-shrink:0;gap:8px}.comic-panels span{flex:1;transform:skew(-7deg);border:4px solid #221815;background:radial-gradient(#17141377 17%,transparent 22%) 0 0/6px 6px,conic-gradient(from -20deg at 30% 70%,#ffd95e 0 40%,#d74834 0 60%,#ffd95e 0)}.comic-panels span:nth-child(2){background-color:#4495ad;filter:hue-rotate(155deg)}.comic-panels span:nth-child(3){filter:hue-rotate(-25deg)}\n@media(max-width:380px){h1{font-size:21px}.body{font-size:15px}.comics blockquote{font-size:18px}}\n.arcade{background:#141c40;padding:6%;gap:10px}.arcade h1{color:#d8fff9}.arcade canvas{width:100%;display:block;touch-action:manipulation;background:#111835}.arcade .stage{position:relative}.arcade .gate{position:absolute;inset:0;background:#121a3aea;padding:4%;overflow:auto}.arcade .gate h2{margin:0 0 6px;font-size:clamp(17px,5vw,24px)}.arcade .gate p{margin-bottom:6px}.arcade .gate button{display:block;margin:3px 0;padding:4px 10px}.arcade #jump{align-self:flex-end;background:#69ddc4;color:#142331;font-weight:800;padding:8px 18px;touch-action:manipulation}\n.qwat{padding:3%;gap:7px;background:#182c24;color:#fff5cf}.qwat h1{font-size:clamp(19px,6vw,29px)}.qwat .stage{position:relative}.qwat canvas{display:block;width:100%;image-rendering:pixelated}.qwat #hud{font-size:clamp(12px,3vw,16px)}\n.qwat #gate{position:absolute;inset:5% 7%;display:grid;align-content:center;gap:10px;background:#172a23eb;padding:12px;text-align:center}.qwat #gate h2{margin:0}.qwat button{background:#244a39;color:#fff3c8;border-color:#9bb968;text-align:center;padding:6px 10px;touch-action:manipulation}.qwat .controls{justify-content:center;gap:5px}.qwat .controls button{flex:1}.qwat #hint{font-size:clamp(11px,3vw,14px)}\n.comics.illustrated{border:0;position:relative;background-size:cover;background-position:center;padding:5%;justify-content:center}\n.illustrated blockquote{padding:0 5%;border:0;margin:0;box-shadow:none;background:none;transform:rotate(-4deg);text-align:center;font-size:clamp(21px,6.5vw,37px);line-height:.99;color:#a52e24;-webkit-text-stroke:.7px #161313;filter:drop-shadow(2px 2px #ffe18b)}\n.illustrated .body{flex:initial;max-height:36%;margin-inline:11%;padding:5%;overflow:auto;scrollbar-width:none}\n.illustrated footer{position:absolute;bottom:4%;right:5%}\n</style></head><body><main class=\"quiz\"><h1>Rotazione Porte: usare RX, RY e RZ</h1><div class=\"body\" id=\"play\"></div><div class=\"controls\" id=\"quiz-navigation\"></div><footer><a href=\"https://www.youtube.com/watch?v=GAFjsNpHCUs\" target=\"_blank\" rel=\"noopener\">Materiale originale</a></footer></main><script id=\"data\" type=\"application/json\">{\"questions\": [{\"t\": \"Quale affermazione compare nel testo al punto 1?\", \"o\": [\"Episodio 16 di Quantum Programming: From Zero to Hero, by Infinity Systems.\", \"Il testo indica che il tema è già stato abbandonato.\", \"Il testo annuncia che tutti i risultati sono definitivi.\"], \"answer\": 0, \"explanation\": \"Episodio 16 di Quantum Programming: From Zero to Hero, by Infinity Systems.\"}, {\"t\": \"Quale affermazione compare nel testo al punto 2?\", \"o\": [\"Il testo indica che il tema è già stato abbandonato.\", \"Per i principianti completi: risolvere gli esercizi di E15, poi imparare le porte di rotazione RX, RY e RZ, che girano un qubit da qualsiasi angolo che scegli.\", \"Il testo annuncia che tutti i risultati sono definitivi.\"], \"answer\": 1, \"explanation\": \"Per i principianti completi: risolvere gli esercizi di E15, poi imparare le porte di rotazione RX, RY e RZ, che girano un qubit da qualsiasi angolo che scegli.\"}, {\"t\": \"Quale affermazione compare nel testo al punto 3?\", \"o\": [\"Il testo annuncia che tutti i risultati sono definitivi.\", \"Il testo indica che il tema è già stato abbandonato.\", \"I capitoli :\"], \"answer\": 2, \"explanation\": \"I capitoli :\"}, {\"t\": \"Quale affermazione compare nel testo al punto 4?\", \"o\": [\"Nuovi episodi ogni domenica e mercoledì alle 18:00 ora del Cairo.\", \"Il testo indica che il tema è già stato abbandonato.\", \"Il testo annuncia che tutti i risultati sono definitivi.\"], \"answer\": 0, \"explanation\": \"Nuovi episodi ogni domenica e mercoledì alle 18:00 ora del Cairo.\"}, {\"t\": \"Quale affermazione compare nel testo al punto 5?\", \"o\": [\"Il testo indica che il tema è già stato abbandonato.\", \"I riferimenti:\", \"Il testo annuncia che tutti i risultati sono definitivi.\"], \"answer\": 1, \"explanation\": \"I riferimenti:\"}]}</script><script>const {questions}=JSON.parse(document.getElementById(\"data\").textContent);\nconst area=document.getElementById(\"play\");\nconst navigation=document.getElementById(\"quiz-navigation\");\nlet i=0,score=0;\nfunction add(tag,text,host=area){\n  const element=document.createElement(tag);\n  if(text!==null)element.textContent=text;\n  host.append(element);\n  return element;\n}\nfunction button(label,action,host=area){\n  const element=add(\"button\",label,host);\n  element.type=\"button\";\n  element.onclick=action;\n  return element;\n}\nfunction render(){\n  area.replaceChildren();\n  navigation.replaceChildren();\n  area.scrollTop=0;\n  if(i===questions.length){\n    add(\"h2\",\"Quiz completato\");\n    add(\"p\",score+\" / \"+questions.length+\" risposte corrette\");\n    if(score>=4){\n      add(\"p\",\"OK!\").className=\"quiz-badge\";\n    }else{\n      const source=document.querySelector(\"footer a[href]\");\n      if(source){\n        const link=add(\"a\",\"Vuoi approfondire?\");\n        link.href=source.href;\n        link.target=\"_blank\";\n        link.rel=\"noopener noreferrer\";\n      }\n    }\n    button(\"Ricomincia\",()=>{i=0;score=0;render();},navigation).focus();\n    return;\n  }\n  const q=questions[i];\n  add(\"p\",(i+1)+\"/\"+questions.length);\n  add(\"p\",q.t).className=\"question\";\n  const options=add(\"div\",null);options.className=\"quiz-options\";\n  const controls=q.o.map((word,j)=>button(word,()=>answer(j),options));\n  const feedback=add(\"p\",\"\");feedback.className=\"feedback\";feedback.setAttribute(\"role\",\"status\");\n  const next=button(i+1===questions.length?\"Vedi risultato\":\"Domanda successiva\",()=>{\n    i++;\n    render();\n    area.querySelector(\"button\")?.focus({preventScroll:true});\n  },navigation);\n  next.disabled=true;\n  function answer(j){\n    if(!next.disabled)return;\n    const correct=j===q.answer;\n    if(correct)score++;\n    controls.forEach((control,k)=>{\n      control.disabled=true;\n      if(k===q.answer)control.classList.add(\"good\");\n      else if(k===j)control.classList.add(\"bad\");\n    });\n    feedback.textContent=correct?\"Risposta corretta.\":\"Risposta corretta: \"+q.o[q.answer]+\".\";\n    if(q.explanation) feedback.textContent+=\" \"+q.explanation;\n    next.disabled=false;\n    next.focus({preventScroll:true});\n  }\n}\nrender();\n</script></body></html>",
-      "categories": [
-        "Chip e dispositivi"
-      ],
-      "qwatdoku": {
-        "title": "Rotazione Porte: usare RX, RY e RZ",
-        "points": [
-          "Porte RX RY RZ",
-          "Angolo a scelta",
-          "Rotazione RX",
-          "Rotazione RY",
-          "Fase con RZ",
-          "Probabilità di misura",
-          "Fase globale",
-          "Sfera di Bloch"
-        ],
-        "decisive": 7,
-        "verdict": "Da verificare"
-      },
-      "key": "823ed6ec4e4018d593452efbe621d2bec3b679ad521b9155aac7e177cd8ef1a5",
-      "source_archived": true,
       "position": 24,
-      "published_on": "2026-12-13"
+      "published_on": "2026-12-13",
+      "short_title": ""
     }
   ],
   "processed": {
@@ -880,7 +859,10 @@
     "09a2976a8fbe88d5106bc77bd454f82f95f5dc49d7f45fd222e66013f0d03eb6": true,
     "e8f29aeaf841498950da3d5c518ed2af832e0a31a972e83c5266cba09bee86ae": true,
     "d7d0e82c6f4e1effbccbeb6705c4b68a4cf1dc0c2d26969b7a7e5f4dff46eef3": true,
-    "a5182673cfbe380623209cfe246ed67f8a9e5e73e6e9d05bd6bdbb34315bdcc4": true
+    "a5182673cfbe380623209cfe246ed67f8a9e5e73e6e9d05bd6bdbb34315bdcc4": true,
+    "df7a5a87f56c6f70ea6edcb8c17e7c9d2e5e83eb29f98cfa8b71d1ea9b5df1e1": true,
+    "f77363e73c245fb83430b4dc3bcece67976815f2c12028e5bdcdba452f5ef57c": true,
+    "76d2cf5ad7ea873e797982bef932edd5f838c3212a97c80200e5d8511acd5043": true
   },
   "seeded": true
 }
