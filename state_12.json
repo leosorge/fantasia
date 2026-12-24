@@ -1,64 +1,6 @@
 {
   "slots": [
     {
-      "format_code": "1",
-      "format_label": "News",
-      "title": "India: primo processore quantistico da 10 qub",
-      "html": "<!doctype html><html lang=\"it\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>India: primo processore quantistico da 10 qub</title><style>\n:root{color-scheme:dark;font:16px system-ui;color:#eff8fc;background:#142336}\n*{box-sizing:border-box}[hidden]{display:none!important}body,h1,p,blockquote{margin:0}body{min-height:100vh}\nmain{width:100%;max-width:480px;aspect-ratio:4/5;padding:7%;display:flex;flex-direction:column;gap:12px;overflow:hidden;background:linear-gradient(145deg,#1f4751,#152237)}\nh1{font-size:26.67px;line-height:1.12;overflow-wrap:anywhere}p,blockquote{white-space:pre-wrap;overflow-wrap:anywhere}\n.body{flex:1;min-height:0;display:grid;align-content:safe center;overflow:auto;font-size:17.33px;line-height:1.45}\nfooter{font-size:14.67px}a{color:#a4ffe2}button{font:inherit;color:inherit;background:#1d3145;border:1px solid #7995ad;border-radius:8px;padding:8px;cursor:pointer;text-align:left}button:disabled{opacity:.7}\n.quiz-options{display:grid;gap:7px}.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.controls span{margin-right:auto}\n.good{background:#245943}.bad{background:#663535}.question{margin:0 0 10px}.feedback{min-height:1.4em}.game-track{display:block;width:100%;height:70px;margin:0 0 10px}\n.quiz-badge{justify-self:start;margin-top:8px;padding:4px 12px;border-radius:20px;background:#245943;color:#fff;font-weight:800}\n.comics{color:#1d1610;background:radial-gradient(#1115 18%,transparent 22%) 0 0/8px 8px,conic-gradient(from 10deg,#eb5440,#e6a730,#428da8,#eb5440);border:5px solid #221815}\n.comics h1{background:#f9e6a4;padding:10px;border:3px solid #221815;font:700 25px Impact,system-ui}\n.comics blockquote{max-height:100%;overflow:auto;background:#fff1bb;border:4px solid #221815;padding:18px;font:700 25px/1.14 Impact,\"Arial Black\",sans-serif;box-shadow:7px 7px #201710;transform:rotate(-2deg);margin:10px}.comics a{color:#1d1610;background:#fff0aa;padding:3px}\n.comic-panels{display:flex;height:22%;flex-shrink:0;gap:8px}.comic-panels span{flex:1;transform:skew(-7deg);border:4px solid #221815;background:radial-gradient(#17141377 17%,transparent 22%) 0 0/6px 6px,conic-gradient(from -20deg at 30% 70%,#ffd95e 0 40%,#d74834 0 60%,#ffd95e 0)}.comic-panels span:nth-child(2){background-color:#4495ad;filter:hue-rotate(155deg)}.comic-panels span:nth-child(3){filter:hue-rotate(-25deg)}\n@media(max-width:380px){h1{font-size:21px}.body{font-size:15px}.comics blockquote{font-size:18px}}\n.arcade{background:#141c40;padding:6%;gap:10px}.arcade h1{color:#d8fff9}.arcade canvas{width:100%;display:block;touch-action:manipulation;background:#111835}.arcade .stage{position:relative}.arcade .gate{position:absolute;inset:0;background:#121a3aea;padding:4%;overflow:auto}.arcade .gate h2{margin:0 0 6px;font-size:clamp(17px,5vw,24px)}.arcade .gate p{margin-bottom:6px}.arcade .gate button{display:block;margin:3px 0;padding:4px 10px}.arcade #jump{align-self:flex-end;background:#69ddc4;color:#142331;font-weight:800;padding:8px 18px;touch-action:manipulation}\n.qwat{padding:3%;gap:7px;background:#182c24;color:#fff5cf}.qwat h1{font-size:clamp(19px,6vw,29px)}.qwat .stage{position:relative}.qwat canvas{display:block;width:100%;image-rendering:pixelated}.qwat #hud{font-size:clamp(12px,3vw,16px)}\n.qwat #gate{position:absolute;inset:5% 7%;display:grid;align-content:center;gap:10px;background:#172a23eb;padding:12px;text-align:center}.qwat #gate h2{margin:0}.qwat button{background:#244a39;color:#fff3c8;border-color:#9bb968;text-align:center;padding:6px 10px;touch-action:manipulation}.qwat .controls{justify-content:center;gap:5px}.qwat .controls button{flex:1}.qwat #hint{font-size:clamp(11px,3vw,14px)}\n.comics.illustrated{border:0;position:relative;background-size:cover;background-position:center;padding:5%;justify-content:center}\n.illustrated blockquote{padding:0 5%;border:0;margin:0;box-shadow:none;background:none;transform:rotate(-4deg);text-align:center;font-size:clamp(21px,6.5vw,37px);line-height:.99;color:#a52e24;-webkit-text-stroke:.7px #161313;filter:drop-shadow(2px 2px #ffe18b)}\n.illustrated .body{flex:initial;max-height:36%;margin-inline:11%;padding:5%;overflow:auto;scrollbar-width:none}\n.illustrated footer{position:absolute;bottom:4%;right:5%}\n</style></head><body><main class=\"news\"><h1>India: primo processore quantistico da 10 qub</h1><div class=\"body\"><p>L&#x27;offerta di Natale - finisce la notte</p></div><footer><a href=\"https://www.youtube.com/watch?v=-9xmCOTy04k\" target=\"_blank\" rel=\"noopener\">Materiale originale</a></footer></main></body></html>",
-      "short_title": "Come funzionano i qubit",
-      "categories": [
-        "Chip e dispositivi"
-      ],
-      "qwatdoku": {
-        "title": "Il primo processore quantum da 10 cubiti dell'India! le esportazioni quantistiche emergono a causa della domanda degli Stati Uniti e dell'Europa",
-        "points": [
-          "L'offerta di Natale - finisce la notte",
-          "Che cosa c’è nel negozio?",
-          "✅ Imparare dai migliori educatori UPSC dell'India",
-          "Che cos'è il Quantum Computing e come funzionano i qubits?",
-          "- le esportazioni di hardware quantistico dell'India negli Stati Uniti e in Europa",
-          "- Produzione e fondazione dei chip quantici indigeni",
-          "[Unacademy UPSC Foundation Batches]",
-          "Parla con i nostri esperti oggi: **8585858"
-        ],
-        "decisive": null,
-        "verdict": "Da verificare"
-      },
-      "key": "a695eea22afe626b5f86435649b8b43347cf71f584e11a71098b7790b133d468",
-      "source_archived": true,
-      "position": 1,
-      "published_on": "2026-12-24"
-    },
-    {
-      "format_code": "3",
-      "format_label": "Carousel",
-      "title": "10°C a 10°C! 10°C!",
-      "html": "<!doctype html><html lang=\"it\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>10°C a 10°C! 10°C!</title><style>\n:root{color-scheme:dark;font:16px system-ui;color:#eff8fc;background:#142336}\n*{box-sizing:border-box}[hidden]{display:none!important}body,h1,p,blockquote{margin:0}body{min-height:100vh}\nmain{width:100%;max-width:480px;aspect-ratio:4/5;padding:7%;display:flex;flex-direction:column;gap:12px;overflow:hidden;background:linear-gradient(145deg,#1f4751,#152237)}\nh1{font-size:26.67px;line-height:1.12;overflow-wrap:anywhere}p,blockquote{white-space:pre-wrap;overflow-wrap:anywhere}\n.body{flex:1;min-height:0;display:grid;align-content:safe center;overflow:auto;font-size:17.33px;line-height:1.45}\nfooter{font-size:14.67px}a{color:#a4ffe2}button{font:inherit;color:inherit;background:#1d3145;border:1px solid #7995ad;border-radius:8px;padding:8px;cursor:pointer;text-align:left}button:disabled{opacity:.7}\n.quiz-options{display:grid;gap:7px}.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.controls span{margin-right:auto}\n.good{background:#245943}.bad{background:#663535}.question{margin:0 0 10px}.feedback{min-height:1.4em}.game-track{display:block;width:100%;height:70px;margin:0 0 10px}\n.quiz-badge{justify-self:start;margin-top:8px;padding:4px 12px;border-radius:20px;background:#245943;color:#fff;font-weight:800}\n.comics{color:#1d1610;background:radial-gradient(#1115 18%,transparent 22%) 0 0/8px 8px,conic-gradient(from 10deg,#eb5440,#e6a730,#428da8,#eb5440);border:5px solid #221815}\n.comics h1{background:#f9e6a4;padding:10px;border:3px solid #221815;font:700 25px Impact,system-ui}\n.comics blockquote{max-height:100%;overflow:auto;background:#fff1bb;border:4px solid #221815;padding:18px;font:700 25px/1.14 Impact,\"Arial Black\",sans-serif;box-shadow:7px 7px #201710;transform:rotate(-2deg);margin:10px}.comics a{color:#1d1610;background:#fff0aa;padding:3px}\n.comic-panels{display:flex;height:22%;flex-shrink:0;gap:8px}.comic-panels span{flex:1;transform:skew(-7deg);border:4px solid #221815;background:radial-gradient(#17141377 17%,transparent 22%) 0 0/6px 6px,conic-gradient(from -20deg at 30% 70%,#ffd95e 0 40%,#d74834 0 60%,#ffd95e 0)}.comic-panels span:nth-child(2){background-color:#4495ad;filter:hue-rotate(155deg)}.comic-panels span:nth-child(3){filter:hue-rotate(-25deg)}\n@media(max-width:380px){h1{font-size:21px}.body{font-size:15px}.comics blockquote{font-size:18px}}\n.arcade{background:#141c40;padding:6%;gap:10px}.arcade h1{color:#d8fff9}.arcade canvas{width:100%;display:block;touch-action:manipulation;background:#111835}.arcade .stage{position:relative}.arcade .gate{position:absolute;inset:0;background:#121a3aea;padding:4%;overflow:auto}.arcade .gate h2{margin:0 0 6px;font-size:clamp(17px,5vw,24px)}.arcade .gate p{margin-bottom:6px}.arcade .gate button{display:block;margin:3px 0;padding:4px 10px}.arcade #jump{align-self:flex-end;background:#69ddc4;color:#142331;font-weight:800;padding:8px 18px;touch-action:manipulation}\n.qwat{padding:3%;gap:7px;background:#182c24;color:#fff5cf}.qwat h1{font-size:clamp(19px,6vw,29px)}.qwat .stage{position:relative}.qwat canvas{display:block;width:100%;image-rendering:pixelated}.qwat #hud{font-size:clamp(12px,3vw,16px)}\n.qwat #gate{position:absolute;inset:5% 7%;display:grid;align-content:center;gap:10px;background:#172a23eb;padding:12px;text-align:center}.qwat #gate h2{margin:0}.qwat button{background:#244a39;color:#fff3c8;border-color:#9bb968;text-align:center;padding:6px 10px;touch-action:manipulation}.qwat .controls{justify-content:center;gap:5px}.qwat .controls button{flex:1}.qwat #hint{font-size:clamp(11px,3vw,14px)}\n.comics.illustrated{border:0;position:relative;background-size:cover;background-position:center;padding:5%;justify-content:center}\n.illustrated blockquote{padding:0 5%;border:0;margin:0;box-shadow:none;background:none;transform:rotate(-4deg);text-align:center;font-size:clamp(21px,6.5vw,37px);line-height:.99;color:#a52e24;-webkit-text-stroke:.7px #161313;filter:drop-shadow(2px 2px #ffe18b)}\n.illustrated .body{flex:initial;max-height:36%;margin-inline:11%;padding:5%;overflow:auto;scrollbar-width:none}\n.illustrated footer{position:absolute;bottom:4%;right:5%}\n\n    #cb{position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;padding:0;gap:0;background:var(--dark);color:var(--light);container-type:inline-size}\n    #cb .slide{position:relative;display:grid;align-content:center;gap:3cqw;padding:10cqw;overflow:auto;min-height:0;isolation:isolate}\n    #cb h1,#cb h2{font-family:var(--display);line-height:1.08;margin:0;overflow-wrap:anywhere}\n    #cb h1{font-size:clamp(20px,9.5cqw,48px)}#cb h2{font-size:clamp(18px,6.4cqw,32px)}\n    #cb p{font:clamp(14px,5.6cqw,28px)/1.16 var(--body);white-space:pre-wrap;overflow-wrap:anywhere}\n    #cb .copy{background:var(--paper);color:var(--ink)}\n    #cb .serif{font-family:var(--serif);font-style:italic}#cb .accent{color:var(--accent)}\n    #cb .cover img{width:100%;max-height:44cqw;object-fit:contain;object-position:center}\n    #cb .photographic{align-content:end}\n    #cb .photographic img{position:absolute;inset:0;height:100%;max-height:none;object-fit:cover;z-index:-2}\n    #cb .photographic::before{content:\"\";position:absolute;inset:0;background:linear-gradient(transparent,#071019e8);z-index:-1}\n    #cb .hand-drawn{background:var(--paper);color:var(--ink)}\n    #cb .illustrated-collage img{object-fit:cover;transform:rotate(-3deg);border:4px solid var(--paper);box-shadow:8px 8px var(--accent)}\n    #cb .editorial-geometric{background:var(--dark)}\n    #cb .editorial-geometric img{position:absolute;inset:0;height:100%;max-height:none;object-fit:cover;z-index:-2}\n    #cb .editorial-geometric{align-content:start}\n    #cb nav{display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:5px 7px}\n    #cb footer{margin-left:auto}#cb nav button{font-size:clamp(11px,3cqw,15px);padding:4px}\n    #cb output{position:absolute;z-index:2;top:6px;right:8px;background:#18242b;color:#fff;padding:3px 5px;border-radius:4px}\n    </style></head><body><main id=\"cb\" style=\"--paper:#f3eee4;--ink:#18242b;--dark:#18242b;--light:#ffffff;--accent:#5fa089;--display:Georgia,serif;--body:system-ui,sans-serif;--serif:Georgia,serif\"><output aria-live=\"polite\"></output><section class=\"slide cover hand-drawn\"><img src=\"https://leosorge.github.io/fantasia/carousel-covers/hand-drawn.jpg\" alt=\"\"><h1>10°C a 10°C! 10°C!</h1></section><section class=\"slide copy\" hidden><h2>La maggior parte delle persone che si trovano in un&#x27;altra…</h2><p>La maggior parte delle persone che si trovano in un&#x27;altra città, si trovano in un&#x27;altra città, in un&#x27;altra, in un&#x27;altra, in un&#x27;altra, in un&#x27;altra, in un&#x27;altra, in un&#x27;altra, in un&#x27;altra, in un&#x27;altra, in un&#x27;altra, in un&#x27;altra, in un&#x27;altra, in un&#x27;altra, in un&#x27;altra, in un&#x27;altra, in un&#x27;altra, in un&#x27;altra, in un&#x27;altra, in un&#x27;altra, in un&#x27;altra, in un&#x27;altra, in un&#x27;altra, in un&#x27;altra, in un&#x27;altra, in un&#x27;altra, in un&#x27;altra, in un&#x27;altra, in un&#x27;altra, in un&#x27;altra, in un&#x27;altra, in un&#x27;altra, in un&#x27;altra, in un&#x27;altra, in un&#x27;altra, in un&#x27;altra, in un&#x27;altra, in un&#x27;altra, in un&#x27;altra, in un&#x27;altra, in un&#x27;altra, in un&#x27;altra, in un&#x27;altra, in un&#x27;altra, in un&#x27;altra, in un&#x27;altra, in un&#x27;altra, in un&#x27;altra.</p></section><section class=\"slide copy\" hidden><h2>️ Timestamps (di seguito):</h2><p>️ Timestamps (di seguito):</p></section><section class=\"slide copy\" hidden><h2>C’è qualcosa da chiederci?</h2><p>C’è qualcosa da chiederci?</p></section><section class=\"slide copy\" hidden><h2>• Cioè il super comico 10 pezzi</h2><p>• Cioè il super comico 10 pezzi</p></section><section class=\"slide copy\" hidden><h2>• L&#x27;unico tra gli altri,</h2><p>• L&#x27;unico tra gli altri,</p></section><nav aria-label=\"Navigazione carosello\"><button id=\"cb-back\">Indietro</button><button id=\"cb-next\">Avanti</button><footer><a href=\"https://www.youtube.com/watch?v=nhJBARp0xfU\" target=\"_blank\" rel=\"noopener\">Materiale originale</a></footer></nav></main><script>\n    const slides=[...document.querySelectorAll('#cb .slide')];\n    const position=document.querySelector('#cb output');\n    const back=document.querySelector('#cb-back'), next=document.querySelector('#cb-next');\n    let index=0;\n    function show() {\n      slides.forEach((slide,i)=>{slide.hidden=i!==index;});\n      position.value=(index+1)+' / '+slides.length;\n      back.disabled=index===0;\n      next.disabled=index===slides.length-1;\n    }\n    back.onclick=()=>{index--;show();};\n    next.onclick=()=>{index++;show();};\n    show();\n    </script></body></html>",
-      "short_title": "",
-      "categories": [
-        "Chip e dispositivi"
-      ],
-      "qwatdoku": {
-        "title": "10°C a 10°C! 10°C!",
-        "points": [
-          "️ Timestamps (di seguito):",
-          "C’è qualcosa da chiederci?",
-          "• L'unico tra gli altri,",
-          "• L'intera parte è stata sottoposta",
-          "Disclaimer (Disclaimer) è il seguente",
-          "Questo video è rivolto solo per le notizie personali, le storie di comunicazione e le immagini/cattoli.",
-          "L'uso equo è un uso consentito da uno statuto dei diritti d'autore che potrebbe altrimenti essere violato.",
-          "Tutti i crediti per i media/immagini/clips utilizzati in questo video appartengono ai loro rispettivi proprietari."
-        ],
-        "decisive": null,
-        "verdict": "Da verificare"
-      },
-      "key": "f9b784696044db874eb573028c9d36421d927405466ed4d25000bbe4892e431b",
-      "source_archived": true,
-      "position": 2,
-      "published_on": "2026-12-24"
-    },
-    {
       "format_code": "3",
       "format_label": "Carousel",
       "title": "Il piano di 2 milioni di Qubit di IonQ: gli investitori di quantico non possono ignorare? #ionq #nyse",
@@ -84,7 +26,7 @@
       },
       "key": "602d68c378b910b557bc862a8a43fa1042db5695064e5153d8a75743f3c4019f",
       "source_archived": true,
-      "position": 3,
+      "position": 1,
       "published_on": "2026-12-24"
     },
     {
@@ -113,7 +55,7 @@
       },
       "key": "11dbe160fb624e891cf2ae2731b945733aae646e35cef678de7ce5d856e1edcb",
       "source_archived": true,
-      "position": 4,
+      "position": 2,
       "published_on": "2026-12-24"
     },
     {
@@ -142,7 +84,7 @@
       },
       "key": "78becf75234788eca6953aa223da2f3540811e63da1f3fea699edaea6eef1ba2",
       "source_archived": true,
-      "position": 5,
+      "position": 3,
       "published_on": "2026-12-24"
     },
     {
@@ -157,7 +99,7 @@
       "qwatdoku": null,
       "key": "9af82b6a4af0a57e8eab6fa435944d2f84eb7cee98f305ba69c9e335673e6b70",
       "source_archived": true,
-      "position": 6,
+      "position": 4,
       "published_on": "2026-12-24"
     },
     {
@@ -172,7 +114,7 @@
       "qwatdoku": null,
       "key": "816f606087a43f36c1abe1dc035b1e3b3733f06d62a36a521736a6e82e206e6c",
       "source_archived": true,
-      "position": 7,
+      "position": 5,
       "published_on": "2026-12-24"
     },
     {
@@ -187,7 +129,7 @@
       "qwatdoku": null,
       "key": "276620f849500b499a7733f4a9e1320a9151eef8c700df315b38e3006a9e982c",
       "source_archived": true,
-      "position": 8,
+      "position": 6,
       "published_on": "2026-12-24"
     },
     {
@@ -202,7 +144,7 @@
       "qwatdoku": null,
       "key": "6e4a5da5bab896ceab6afb366230c076e072c5089d195845e431b32610d4c07f",
       "source_archived": true,
-      "position": 9,
+      "position": 7,
       "published_on": "2026-12-24"
     },
     {
@@ -232,7 +174,7 @@
       },
       "key": "aac879a0df086bee4f0645074ea111e2ae9271afdc9191f955fb231854511d9f",
       "source_archived": true,
-      "position": 10,
+      "position": 8,
       "published_on": "2026-12-24"
     },
     {
@@ -247,7 +189,7 @@
       "qwatdoku": null,
       "key": "91327720420ee86aa0d2647ae775cdf3cedcd35c8432db8132cfa860228cbc74",
       "source_archived": true,
-      "position": 11,
+      "position": 9,
       "published_on": "2026-12-23"
     },
     {
@@ -276,7 +218,7 @@
       },
       "key": "1ad3f558350f2eed57f21f4a5be664d6de980367cf255eacfbf78946fc009ae3",
       "source_archived": true,
-      "position": 12,
+      "position": 10,
       "published_on": "2026-12-23"
     },
     {
@@ -291,7 +233,7 @@
       "qwatdoku": null,
       "key": "56c7350ac479e9e89f6880ea1ee59fba9a5c43acfa80f398905bd048b23f5c6b",
       "source_archived": true,
-      "position": 13,
+      "position": 11,
       "published_on": "2026-12-23"
     },
     {
@@ -321,7 +263,7 @@
       },
       "key": "db58fe5690bfc4fc69ee031ad4aebc655b75e054fefbf3d9c1c8384a89988ac0",
       "source_archived": true,
-      "position": 14,
+      "position": 12,
       "published_on": "2026-12-23"
     },
     {
@@ -350,7 +292,7 @@
       },
       "key": "bf2a06a98400b1bf809d6febaee7bd34528c3b04567188730b9e72f3aff1a969",
       "source_archived": true,
-      "position": 15,
+      "position": 13,
       "published_on": "2026-12-23"
     },
     {
@@ -379,7 +321,7 @@
       },
       "key": "c0f432f2a28573a9827314b9145c88c3a865b2f3da285a68204cf17746771f86",
       "source_archived": true,
-      "position": 16,
+      "position": 14,
       "published_on": "2026-12-23"
     },
     {
@@ -408,7 +350,7 @@
       },
       "key": "77e52ece489c02ed935da97871be11ebaa4f7d178eb0497fb3423e3e18e779e5",
       "source_archived": true,
-      "position": 17,
+      "position": 15,
       "published_on": "2026-12-23"
     },
     {
@@ -423,7 +365,7 @@
       "qwatdoku": null,
       "key": "8e14b0d4286c947a6374c02ffc0ed7aedea726e38b05b6ff83a17ee5f1ac94f4",
       "source_archived": true,
-      "position": 18,
+      "position": 16,
       "published_on": "2026-12-23"
     },
     {
@@ -438,7 +380,7 @@
       "qwatdoku": null,
       "key": "a913b7b0543d4bea1adf74ef69fe8a1ac6c110c1a124df977397afc8cee37bde",
       "source_archived": true,
-      "position": 19,
+      "position": 17,
       "published_on": "2026-12-23"
     },
     {
@@ -453,7 +395,7 @@
       "qwatdoku": null,
       "key": "3fa2cd33111a060c436dd41bdf62fd0d2cdb39fa7702ba391717eccb74eb0823",
       "source_archived": true,
-      "position": 20,
+      "position": 18,
       "published_on": "2026-12-23"
     },
     {
@@ -468,7 +410,7 @@
       "qwatdoku": null,
       "key": "fdb92515b649ab77c4750e571289f2cc2bbf734369000d305ef59ce6cbad7c12",
       "source_archived": true,
-      "position": 21,
+      "position": 19,
       "published_on": "2026-12-22"
     },
     {
@@ -483,7 +425,7 @@
       "qwatdoku": null,
       "key": "155ab176ae60dddfb8b077dc6acaf75a68761fe7337e3ccec4fdee2eefbcd553",
       "source_archived": true,
-      "position": 22,
+      "position": 20,
       "published_on": "2026-12-22"
     },
     {
@@ -498,7 +440,7 @@
       "qwatdoku": null,
       "key": "0a6935ccd0aea0beb256d60b7ffc05c1d7a5d72e151779409efc68863e93444d",
       "source_archived": true,
-      "position": 23,
+      "position": 21,
       "published_on": "2026-12-22"
     },
     {
@@ -511,7 +453,7 @@
       "qwatdoku": null,
       "key": "6a8438d48615fec1d0a78a888b9c86119939d29c304e3f36f5a9b369af08a487",
       "source_archived": true,
-      "position": 24,
+      "position": 22,
       "published_on": "2026-12-22"
     }
   ],
