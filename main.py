@@ -1,6 +1,7 @@
 """Preparazione del feed, conferma dopo deploy e anteprima locale."""
 import argparse
 import json
+import os
 import re
 import sys
 from collections import Counter
@@ -8,6 +9,7 @@ from html import unescape
 from pathlib import Path
 
 from drive_io import DriveManager, supported
+from editorial_quality import approved_pqc, rendered_flags, source_flags
 from expert_choice import VIDEO_METADATA, choose_and_adapt, parse_source, run_expert, update_legacy_3d
 from editorial_titles import (
     collect_archive_edits, propose_title, read_memory, remember, source_title, write_title_summary,
@@ -91,6 +93,14 @@ def prepare(drive, root):
                     remember(drive, origin="baseline", material=card["key"], format=card["format_code"],
                              after=original, version=archived["version"])
     title_report = Counter()
+    quality_report = Counter()
+    permitted = approved_pqc(root)
+
+    def hold(item, flags):
+        quality_report["schede_in_attesa"] += 1
+        quality_report.update(flags)
+        print(f'Controllo editoriale: {item["id"]} — {", ".join(sorted(flags))}; originale conservato in coda.', file=sys.stderr)
+
     entries = []
     seen = set(state["processed"])
     for item in drive.list_new():
@@ -101,13 +111,28 @@ def prepare(drive, root):
             key = receipt(item, body)
             if key in seen:
                 continue
+            permit_pqc = key in permitted
+            if flags := source_flags(body, permit_pqc=permit_pqc):
+                hold(item, flags)
+                continue
             payload = choose_and_adapt(body, item["name"])
+            entry = run_expert(payload) | {"key": key}
+            if flags := rendered_flags(entry, payload["source"], permit_pqc=permit_pqc):
+                hold(item, flags)
+                continue
         except (UnicodeError, ValueError) as exc:
             print(f'{item["name"]}: {exc} — resta in coda.', file=sys.stderr)
             continue
-        if suggestion := propose_title(payload, records, title_report):
-            payload["title"] = suggestion
-        entry = run_expert(payload) | {"key": key}
+        if (suggestion := propose_title(payload, records, title_report)) and suggestion != payload["title"]:
+            replacement = run_expert(payload | {"title": suggestion}) | {"key": key}
+            if flags := rendered_flags(replacement, payload["source"], permit_pqc=permit_pqc):
+                quality_report["titoli_scartati"] += 1
+                print(f'Controllo editoriale: titolo alternativo scartato ({", ".join(sorted(flags))}).', file=sys.stderr)
+                # Preserve the already validated original, not the rejected rewrite.
+                if title_report["generated"]:
+                    title_report["generated"] -= 1
+            else:
+                entry = replacement
         if hasattr(drive, "archive_text"):
             drive.archive_text(key, body)
             entry["source_archived"] = True
@@ -121,6 +146,14 @@ def prepare(drive, root):
     rotate_batch(state, entries, drive.archive)
     save(state, root)
     write_title_summary(title_report, records)
+    print("Controllo editoriale:", json.dumps(dict(quality_report), ensure_ascii=False))
+    if summary := os.environ.get("GITHUB_STEP_SUMMARY"):
+        with Path(summary).open("a", encoding="utf-8") as stream:
+            stream.write("\n## Controllo editoriale preventivo\n\n")
+            stream.write(f"- Schede trattenute, originali in coda: {quality_report['schede_in_attesa']}\n")
+            for reason, count in sorted(quality_report.items()):
+                if reason != "schede_in_attesa":
+                    stream.write(f"- {reason}: {count}\n")
     return len(entries)
 
 

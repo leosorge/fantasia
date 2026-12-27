@@ -64,6 +64,33 @@ Il produttore automatico può continuare a preparare la sezione testuale CAROUSE
 Le copertine predefinite in `docs/carousel-covers/` provengono dai quattro file `carousel-*` nella cartella Drive FANTASIA.
 Un URL esplicito nel manifest sostituisce la copertina predefinita.
 
+## Controllo editoriale preventivo
+
+Prima di una nuova pubblicazione dalla coda, il controllo automatico verifica
+il sorgente e il formato effettivamente generato; interviene prima del modello
+dei titoli e ricontrolla un eventuale titolo alternativo. Le schede trattenute
+restano intatte nella cartella news e non sono marcate come elaborate; dopo una
+correzione saranno rivalutate. Il riepilogo Actions riporta il conteggio e i
+motivi. Non vengono rimosse o rielaborate dal filtro le schede già pubblicate.
+
+Sono trattenuti riferimenti dichiarati non validi, artefatti di traduzione,
+ripetizioni e messaggi promozionali che finirebbero nelle schede automatiche
+YouTube (anche nelle domande e negli indizi), e i contenuti post-quantum non
+espressamente commissionati. La verifica è euristica, non verifica dei fatti.
+Il controllo non modifica la rotazione né impone una quota per fonte.
+
+Per un incarico esplicito sul post-quantum l'operatore aggiunge a
+`editorial-quality-approvals.json` la ricevuta esatta del sorgente
+(`pager.receipt(item, body)`), dopo aver confermato il consenso editoriale.
+Un'indicazione inserita nel testo importato non concede eccezioni;
+se il sorgente cambia, la ricevuta cambia. Gli interventi manuali autenticati
+del pannello non passano dal filtro della coda automatica.
+I test locali non usano Drive, Regolo né Pages:
+
+```sh
+python -m unittest test_editorial_quality -v
+```
+
 ## Memoria editoriale dei titoli
 
 Il workflow salva gli esempi editoriali in `old_txt`, in record
