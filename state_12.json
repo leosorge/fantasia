@@ -12,7 +12,8 @@
       "qwatdoku": null,
       "key": "f9e485e505108f1d0ebedcb561bf145d0d78124c850158833aeddd2c6122ae87",
       "source_archived": true,
-      "position": 1
+      "position": 1,
+      "published_on": "2026-12-29"
     },
     {
       "format_code": "6.2",
@@ -41,7 +42,8 @@
       },
       "key": "0c93445c894ad69b9a8b29bdadfc050bc9bfed24df12b045efff50f11622849e",
       "source_archived": true,
-      "position": 2
+      "position": 2,
+      "published_on": "2026-12-29"
     },
     {
       "format_code": "3",
