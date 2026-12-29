@@ -72,6 +72,9 @@ jobs:
         if: vars.FANTASIA_PRODUCER == 'intersearQ'
         with:
           node-version: '22'
+      - name: Verifica la pertinenza delle segnalazioni intersearQ
+        if: ${{ !inputs.admin_request && vars.FANTASIA_PRODUCER == 'intersearQ' }}
+        run: node --test test_intersearq.mjs
       - uses: actions/cache@v4
         if: vars.FANTASIA_PRODUCER == 'intersearQ'
         with:

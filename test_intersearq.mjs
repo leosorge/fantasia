@@ -36,3 +36,34 @@ test("titolo prima dell’introduzione, senza tag automatici e coda", async () =
   assert.deepEqual(result[1].tags,[{category:"Chip e computer",term:"willow",evidence:"titolo"}]);
   assert.deepEqual(result[3].tags,[{category:"Chip e computer",term:"quantum compiler",evidence:"introduzione"}]);
 });
+
+test("Civivi Qubit: esclude il prodotto omonimo, conserva i qubit pertinenti", async () => {
+  const fixtures = [
+    video("bad","Recensione e unboxing del coltello Civivi Qubit"),
+    video("bad2","CIVIVI Qubit knife review"),
+    video("ok1","Che cosa è un qubit?"),
+    video("ok2","Un qubit superconduttore per il calcolo quantistico"),
+    video("ok3","Unboxing di un processore quantistico: qubit superconduttori"),
+    video("ok4","Civivi Qubit e il calcolo quantistico: un confronto terminologico"),
+  ];
+  const request = async (route,params) => {
+    if (route==="search") return {items:fixtures.map(({id})=>({id:{videoId:id}}))};
+    if (route==="videos") return {items:fixtures};
+    throw new Error(route);
+  };
+  const result = await scan(topics,{request,now});
+  assert.deepEqual(result.map(item=>item.id).sort(),["ok1","ok2","ok3","ok4"]);
+});
+
+test("l’omonimo commerciale non rientra tramite un canale seguito", async () => {
+  const fixtures = [video("bad","Civivi Qubit knife review"),video("ok","Che cosa è un qubit?")];
+  const request = async (route,params) => {
+    if (route==="channels") return {items:[{contentDetails:{relatedPlaylists:{uploads:"playlist"}}}]};
+    if (route==="playlistItems") return {items:fixtures.map(({id})=>({contentDetails:{videoId:id}}))};
+    if (route==="search") return {items:[]};
+    if (route==="videos") return {items:fixtures};
+    throw new Error(route);
+  };
+  const result = await scan(topics,{request,now,watchedChannels:[{forHandle:"@canale"}]});
+  assert.deepEqual(result.map(item=>item.id),["ok"]);
+});

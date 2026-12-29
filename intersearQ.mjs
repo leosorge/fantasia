@@ -56,6 +56,14 @@ function descriptionLead(description) {
     .map(normalize).filter(Boolean);
 }
 
+function irrelevantQubitProduct(title) {
+  const product = termPattern("civivi qubit").test(title);
+  const review = ["coltello", "knife", "unboxing", "recensione", "review"].some(word=>termPattern(word).test(title));
+  // Do not block a title that explicitly discusses quantum computing as well.
+  const independentQuantum = context.anchors.filter(term=>!["qubit","qubits"].includes(normalize(term)))
+      .some(term=>termPattern(term).test(title));
+  return product && review && !independentQuantum;
+}
 function termsInVideo(plan,item) {
   const snippet=item.snippet;
   const title=normalize(prose(snippet.title ?? ""));
@@ -157,6 +165,7 @@ export async function scan(topics,{request,days=1,channels=new Set(),watchedChan
       if (seconds<240 || seconds>1200) continue;
       const tags=candidates.get(id).flatMap(plan=>termsInVideo(plan,item).map(hit=>({category:plan.group,...hit})));
       if (watchedChannel) tags.unshift({category:"Canali seguiti",term:watchedChannel});
+      if (irrelevantQubitProduct(normalize(prose(snippet.title ?? "")))) continue;
       if (!tags.length) continue;
       results.push({id,title:snippet.title,description:snippet.description ?? "",channel:snippet.channelTitle,channelId:snippet.channelId,published:snippet.publishedAt,seconds,tags,url:"https://www.youtube.com/watch?v="+id,watched:Boolean(watchedChannel)});
     }

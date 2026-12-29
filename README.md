@@ -66,6 +66,11 @@ Un URL esplicito nel manifest sostituisce la copertina predefinita.
 
 ## Controllo editoriale preventivo
 
+Il filtro di pertinenza di `intersearQ` esclude le recensioni del prodotto
+Civivi Qubit prive di un riferimento quantistico indipendente nel titolo,
+anche nei canali seguiti. Non richiede un secondo termine per i normali
+video sul qubit e non modifica il feed già pubblicato.
+
 Prima di una nuova pubblicazione dalla coda, il controllo automatico verifica
 il sorgente e il formato effettivamente generato; interviene prima del modello
 dei titoli e ricontrolla un eventuale titolo alternativo. Le schede trattenute
