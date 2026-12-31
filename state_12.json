@@ -26,7 +26,8 @@
       },
       "key": "f81abcede993f0d1c64a1b66f57238332f628c570a94a3242207d6a73655f08b",
       "source_archived": true,
-      "position": 1
+      "position": 1,
+      "published_on": "2026-12-31"
     },
     {
       "format_code": "1",
@@ -54,7 +55,8 @@
       },
       "key": "6ba8c82516af8fbff0b6b13f58bb1f179ed6671305a0bdcd37a2bd40753d2e81",
       "source_archived": true,
-      "position": 2
+      "position": 2,
+      "published_on": "2026-12-31"
     },
     {
       "format_code": "5.4",
