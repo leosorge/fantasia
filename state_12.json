@@ -1,6 +1,20 @@
 {
   "slots": [
     {
+      "format_code": "5.4",
+      "format_label": "3D",
+      "title": "Il chip quantico di 10 Qubit",
+      "html": "<!doctype html>\n<html lang=\"it\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Il chip quantico di 10 Qubit</title>\n<style>\n:root{color-scheme:dark;font:16px system-ui;color:#ebf4fd;background:#081423}\n*{box-sizing:border-box}body,p{margin:0}\n.preview{display:grid;grid-template-rows:auto minmax(0,2fr) minmax(0,3fr) auto auto;width:100%;max-width:480px;aspect-ratio:4/5;margin:auto;overflow:hidden}\n.preview:not(:has(.scene-title)){grid-template-rows:minmax(0,2fr) minmax(0,3fr) auto auto}\n.scene-title{font:700 26.67px/1.12 system-ui;margin:0;padding:16px 46px 8px 16px;overflow-wrap:anywhere}\n@media(max-width:380px){.scene-title{font-size:21px}}\n.description{min-height:0;overflow:auto;padding:10px 16px;line-height:1.43;font-size:clamp(13px,4vw,17px);white-space:pre-wrap;overflow-wrap:anywhere;overscroll-behavior:contain;scrollbar-gutter:stable}\n.preview footer{padding:4px 16px 9px;font-size:13px}.preview footer a{color:#adffe5}\n.canvas-wrap{display:grid;place-items:center;min-height:0;overflow:hidden;background:#081423}\ncanvas{display:block;width:100%;height:100%;min-height:0;object-fit:contain;touch-action:pan-y;cursor:grab}canvas:active{cursor:grabbing}\n.controls{display:flex;gap:7px;flex-wrap:wrap;padding:9px 16px 12px}\nbutton{font:inherit;color:inherit;background:#192630;border:1px solid #597083;border-radius:7px;padding:5px 9px;cursor:pointer}\nbutton:hover{background:#243d4d}\n</style></head>\n<body>\n<main>\n  \n  <section class=\"preview\" aria-label=\"Anteprima 3D\">\n    <h1 class=\"scene-title\">Il chip quantico di 10 Qubit</h1>\n    <div class=\"description\" tabindex=\"0\" aria-label=\"Riassunto della notizia\"><p>Il chip quantico di 10 Qubit\nSpecialità del chip quantico da 10 cubiti costruito in India da interessante e casuale\n\nSpecialità del chip quantico da 10 cubiti costruito in India da interessante e casuale\ndi OUTLINE:\n00:00:00\nUn nuovo passo nella tecnologia indiana\n\n00:04:05\nLa magia della superposizione\n\n00:08:49\nUn nuovo momento di calcolo\n\n00:16:36\nLa ricerca di auto-relazione tecnologica\n\n00:17:31\nUn nuovo strumento per la scienza e la ricerca\n\n00:18:24\nLa più grande pittura</p></div>\n    <div class=\"canvas-wrap\"><canvas id=\"view\" width=\"1080\" height=\"760\" aria-label=\"Scena tridimensionale ruotabile\"></canvas></div>\n    <div class=\"controls\">\n      <button id=\"play\" type=\"button\"></button>\n      <button id=\"left\" type=\"button\" aria-label=\"Ruota a sinistra\">&#8592;</button>\n      <button id=\"right\" type=\"button\" aria-label=\"Ruota a destra\">&#8594;</button>\n      <button id=\"reset\" type=\"button\">Ripristina vista</button>\n    </div>\n    <footer><a href=\"https://www.youtube.com/watch?v=EZ48khqjypk\" target=\"_blank\" rel=\"noopener\">Materiale originale</a></footer>\n  </section>\n</main>\n<script id=\"settings\" type=\"application/json\">{\"scene\": \"described\", \"description\": \"Il chip quantico di 10 Qubit. Specialità del chip quantico da 10 cubiti costruito in India da interessante e casuale\", \"color\": \"#24b8ad\", \"speed\": 1}</script>\n<script>\n\"use strict\";\nconst get = id => document.getElementById(id);\nconst settings = JSON.parse(get(\"settings\").textContent);\nconst canvas = get(\"view\");\nconst ctx = canvas.getContext(\"2d\");\nconst reducedMotion = matchMedia(\"(prefers-reduced-motion: reduce)\");\nconst {width,height} = canvas;\nlet yaw = -0.6;\nlet pitch = 0.52;\nlet playing = !reducedMotion.matches;\nlet frame = null;\nlet previous = null;\nlet drag = null;\nlet mesh;\n\nfunction box(faces, x, y, z, w, h, d, color) {\n  const vertices = [[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]]\n    .map(([a,b,c])=>[x+a*w/2,y+b*h/2,z+c*d/2]);\n  const sides = [[0,3,2,1],[4,5,6,7],[0,1,5,4],[3,7,6,2],[0,4,7,3],[1,2,6,5]];\n  sides.forEach(side=>faces.push({points:side.map(index=>vertices[index]),color}));\n}\n\nfunction describedGeometry(description) {\n  const faces = [];\n  const add = (...args) => box(faces, ...args);\n  const text = description.toLowerCase();\n  let seed = 2166136261;\n  for (const letter of text) seed = Math.imul(seed ^ letter.codePointAt(0), 16777619) >>> 0;\n  const random = () => {\n    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;\n    return seed / 4294967296;\n  };\n  const palette = [\"#24b8ad\",\"#62a0ef\",\"#be8cfa\",\"#f6bb78\"];\n  const accent = palette[Math.floor(random()*palette.length)];\n  const optical = /foton|ottic|optical|fibra|fibre|waveguide|laser|niobat/.test(text);\n  const circuit = /chip|process[oa]|processore|circuit|wafer|semicondutt|cpu|gpu|npu/.test(text);\n  const orbit = /satellit|orbit|spazio|space|solari|solar/.test(text);\n  const lattice = /reticol|lattice|qubit|quantum|quantistic|griglia|grid/.test(text);\n  const rack = /rack|server|datacenter|data center|armadio/.test(text);\n  const lab = /banco|laborator|laboratory|bench/.test(text);\n  add(0,-.72,0,4.5,.16,3.2,\"#253849\");\n\n  if (lab) {\n    for (const x of [-1.8,1.8]) for (const z of [-1.2,1.2])\n      add(x,-.92,z,.14,.34,.14,\"#6e889a\");\n    for (let i=0;i<9;i++) add(-1.95+i*.48,-.62,1.27,.15,.035,.04,\"#7599ae\");\n  }\n  if (circuit || optical) {\n    add(0,-.51,0,2.7,.22,1.76,\"#315779\");\n    add(0,-.31,0,1.66,.2,1.15,\"#576999\");\n    for (const side of [-1,1]) for (let i=0;i<7;i++)\n      add(side*1.43,-.47,-.65+i*.215,.28,.09,.075,\"#d8ad64\");\n  }\n  if (optical) {\n    for (let lane=0;lane<5;lane++) {\n      const z=-.56+lane*.28;\n      const length=1.6+random()*.38;\n      add(0,-.18,z,length,.048,.065,lane%2 ? accent : \"#8de6fd\");\n      for (const side of [-1,1])\n        add(side*1.57,-.23,z,1.05,.065,.065,lane%2 ? \"#65c7e7\" : accent);\n    }\n    add(-2.11,-.27,0,.23,.31,1.43,\"#bdcde0\");\n    add(2.11,-.27,0,.23,.31,1.43,\"#bdcde0\");\n  }\n  if (orbit) {\n    add(0,.75,0,.77,.89,.61,\"#c9d9e9\");\n    add(0,1.32,0,.095,.4,.095,\"#ecc77a\");\n    for (const side of [-1,1]) for (let i=0;i<4;i++)\n      add(side*(.56+i*.39),.72,0,.36,.08,.6,\"#447ca6\");\n  }\n  if (lattice) {\n    for (let row=0;row<3;row++) for (let col=0;col<4;col++)\n      add(-.75+col*.5,.05+row*.36,-.9,.22,.22,.22,(row+col)%2 ? accent : \"#6686ba\");\n  }\n  if (rack) {\n    add(1.45,.12,-.85,.8,1.48,.66,\"#364961\");\n    for (let level=0;level<5;level++) {\n      add(1.45,-.4+level*.27,-.48,.66,.14,.08,\"#627d94\");\n      add(1.68,-.4+level*.27,-.43,.07,.07,.04,accent);\n    }\n  }\n  if (!(optical || circuit || orbit || lattice || rack)) {\n    for (let i=0;i<8;i++) {\n      const height = .24+random()*1.16;\n      add(-1.62+(i%4)*1.06,-.63+height/2,-.62+Math.floor(i/4)*1.24,\n          .42+random()*.32,height,.49,i%2 ? accent : \"#4e729b\");\n    }\n  }\n  return faces;\n}\n\nfunction geometry() {\n  if (settings.scene === \"described\") return describedGeometry(settings.description || \"\");\n  const faces = [];\n  if (settings.scene === \"chip\") {\n    box(faces,0,0,0,3.8,.24,3.8,\"#264f65\");\n    box(faces,0,.18,0,2.55,.16,2.55,settings.color);\n    box(faces,0,.32,0,1.65,.15,1.65,\"#344e87\");\n    for (let i=-3;i<=3;i++) {\n      for (const side of [-1,1]) {\n        box(faces,i*.42,.03,side*2.03,.19,.12,.49,\"#e5bc72\");\n        box(faces,side*2.03,.03,i*.42,.49,.12,.19,\"#e5bc72\");\n      }\n    }\n  } else if (settings.scene === \"lattice\") {\n    for (const x of [-1,0,1]) for (const y of [-1,0,1]) for (const z of [-1,0,1]) {\n      box(faces,x*1.34,y*1.34,z*1.34,.68,.68,.68,(x+y+z)%2 ? \"#4779ad\" : settings.color);\n    }\n  } else {\n    box(faces,0,0,0,1.15,1.45,1.12,\"#cfd7e5\");\n    box(faces,0,.79,0,.64,.16,.64,\"#e5bc72\");\n    box(faces,0,1.1,0,.09,.53,.09,\"#aebdcd\");\n    for (const side of [-1,1]) {\n      box(faces,side*.88,0,0,.63,.09,.12,\"#aebdcd\");\n      for (let i=0;i<3;i++) for (const row of [-1,1]) {\n        box(faces,side*(1.48+i*.45),0,row*.26,.41,.11,.48,settings.color);\n      }\n    }\n  }\n  return faces;\n}\n\nfunction rotate([x,y,z]) {\n  const a = x*Math.cos(yaw)+z*Math.sin(yaw);\n  const b = z*Math.cos(yaw)-x*Math.sin(yaw);\n  return [a,y*Math.cos(pitch)-b*Math.sin(pitch),b*Math.cos(pitch)+y*Math.sin(pitch)];\n}\n\nfunction project([x,y,z]) {\n  const scale = 1290/(8.5-z);\n  return [width/2+x*scale,height*.54-y*scale];\n}\n\nfunction paint() {\n  const background = ctx.createRadialGradient(width*.5,height*.50,30,width*.5,height*.50,720);\n  background.addColorStop(0,\"#1a3653\");\n  background.addColorStop(1,\"#080f1d\");\n  ctx.fillStyle = background;\n  ctx.fillRect(0,0,width,height);\n  ctx.strokeStyle = \"#719abd26\";\n  ctx.lineWidth = 2;\n  for (const radius of [150,260,380,495]) {\n    ctx.beginPath();\n    ctx.ellipse(width/2,height*.74,radius,radius*.19,0,0,Math.PI*2);\n    ctx.stroke();\n  }\n  const visible = [];\n  for (const {points,color} of mesh) {\n    const vertices = points.map(rotate);\n    const [a,b,c] = vertices;\n    const u = b.map((value,i)=>value-a[i]);\n    const v = c.map((value,i)=>value-a[i]);\n    const normal = [u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];\n    const center = vertices.reduce((sum,point)=>sum.map((value,i)=>value+point[i]/4),[0,0,0]);\n    if (-normal[0]*center[0]-normal[1]*center[1]+normal[2]*(8.5-center[2])<=0) continue;\n    const light = Math.max(0,(normal[0]*-.35+normal[1]*.80+normal[2]*.48)/Math.hypot(...normal));\n    visible.push({path:vertices.map(project),color,light,depth:center[2]});\n  }\n  visible.sort((a,b)=>a.depth-b.depth);\n  for (const {path,color,light} of visible) {\n    ctx.beginPath();\n    ctx.moveTo(...path[0]);\n    for (const point of path.slice(1)) ctx.lineTo(...point);\n    ctx.closePath();\n    ctx.fillStyle = color;\n    ctx.fill();\n    ctx.fillStyle = \"rgba(0,10,26,\"+(0.57-light*.55)+\")\";\n    ctx.fill();\n    ctx.strokeStyle = \"#b3e6ff38\";\n    ctx.stroke();\n  }\n}\n\nfunction tick(now) {\n  frame = null;\n  if (!playing) return;\n  if (previous !== null && drag === null) yaw += Math.min(50,now-previous)*settings.speed*.00058;\n  previous = now;\n  paint();\n  frame = requestAnimationFrame(tick);\n}\nfunction playback() {\n  get(\"play\").textContent = playing ? \"Pausa\" : \"Riproduci\";\n  if (frame !== null) cancelAnimationFrame(frame);\n  frame = null;\n  previous = null;\n  if (playing) frame = requestAnimationFrame(tick);\n}\nfunction refresh() {\n  mesh = geometry();\n  paint();\n}\nget(\"play\").onclick = ()=>{playing=!playing; playback();};\nget(\"left\").onclick = ()=>{yaw-=Math.PI/12; paint();};\nget(\"right\").onclick = ()=>{yaw+=Math.PI/12; paint();};\nget(\"reset\").onclick = ()=>{yaw=-.6; pitch=.52; paint();};\ncanvas.addEventListener(\"pointerdown\",event=>{\n  if (!event.isPrimary || event.button!==0) return;\n  drag = {id:event.pointerId,x:event.clientX,y:event.clientY};\n  canvas.setPointerCapture(event.pointerId);\n});\ncanvas.addEventListener(\"pointermove\",event=>{\n  if (drag?.id!==event.pointerId) return;\n  yaw += (event.clientX-drag.x)*.012;\n  pitch = Math.max(-1.35,Math.min(1.35,pitch+(event.clientY-drag.y)*.012));\n  drag.x=event.clientX;\n  drag.y=event.clientY;\n  paint();\n});\ncanvas.addEventListener(\"lostpointercapture\",()=>{drag=null;});\n\nrefresh();\nplayback();\n</script>\n</body>\n</html>\n",
+      "short_title": "",
+      "categories": [
+        "Chip e dispositivi"
+      ],
+      "qwatdoku": null,
+      "key": "6768be950c044af39ed9fffa4c03272329ac1e44c558c985578f4226a21a8e17",
+      "source_archived": true,
+      "position": 1
+    },
+    {
       "format_code": "2",
       "format_label": "Quiz",
       "title": "Quiz sul chip quantistico indiano KAVERI",
@@ -26,7 +40,7 @@
       },
       "key": "f81abcede993f0d1c64a1b66f57238332f628c570a94a3242207d6a73655f08b",
       "source_archived": true,
-      "position": 1,
+      "position": 2,
       "published_on": "2026-12-31"
     },
     {
@@ -55,7 +69,7 @@
       },
       "key": "6ba8c82516af8fbff0b6b13f58bb1f179ed6671305a0bdcd37a2bd40753d2e81",
       "source_archived": true,
-      "position": 2,
+      "position": 3,
       "published_on": "2026-12-31"
     },
     {
@@ -70,7 +84,7 @@
       "qwatdoku": null,
       "key": "709f44e9f622f969a6af867fec93a6f36236e7edf3b3077c698bafc3703d0520",
       "source_archived": true,
-      "position": 3,
+      "position": 4,
       "published_on": "2026-12-31"
     },
     {
@@ -86,7 +100,7 @@
       "qwatdoku": null,
       "key": "09d73b4e9ebe58e54abef6496fe03c15e94affe6bf9b4d050f38349c24c3b9ef",
       "source_archived": true,
-      "position": 4,
+      "position": 5,
       "published_on": "2026-12-31"
     },
     {
@@ -115,7 +129,7 @@
       },
       "key": "38bf683728293aa4e4e693341d2e6209977522d8708ddacb8bc47bebad8e1a5f",
       "source_archived": true,
-      "position": 5,
+      "position": 6,
       "published_on": "2026-12-31"
     },
     {
@@ -144,7 +158,7 @@
       },
       "key": "b260eeed9b83df2b972b8b450c3b66f233fa112cd00bf42486771868ee9ee572",
       "source_archived": true,
-      "position": 6,
+      "position": 7,
       "published_on": "2026-12-30"
     },
     {
@@ -159,7 +173,7 @@
       "qwatdoku": null,
       "key": "9e6b3640467b5aa01e626880f0fd35672594f5749dcd47bc757694954bfc1aed",
       "source_archived": true,
-      "position": 7,
+      "position": 8,
       "published_on": "2026-12-30"
     },
     {
@@ -189,7 +203,7 @@
       },
       "key": "37f8431334d3cb98d5868bf74faa965ad53b162029e5977be3bcbdd849ca11bb",
       "source_archived": true,
-      "position": 8,
+      "position": 9,
       "published_on": "2026-12-30"
     },
     {
@@ -218,7 +232,7 @@
       },
       "key": "5be918143c3d91a36ce4704099826676c4db1f60b91c73edba86c312ac638797",
       "source_archived": true,
-      "position": 9,
+      "position": 10,
       "published_on": "2026-12-30"
     },
     {
@@ -233,7 +247,7 @@
       "qwatdoku": null,
       "key": "49a9426a6b6bfd0218d73fe1d0906656fb9654f4cf4d01d5d4cecacc58f42282",
       "source_archived": true,
-      "position": 10,
+      "position": 11,
       "published_on": "2026-12-30"
     },
     {
@@ -262,7 +276,7 @@
       },
       "key": "9aa4f7c44d3c6ca519fc80b8dc78d988a9f3dc06d6dd6a0fc36cc9443d10d024",
       "source_archived": true,
-      "position": 11,
+      "position": 12,
       "published_on": "2026-12-29"
     },
     {
@@ -277,7 +291,7 @@
       "qwatdoku": null,
       "key": "87de62816137ced7acf9b02833d44869e60189c4167d36824dec47f8860d490a",
       "source_archived": true,
-      "position": 12,
+      "position": 13,
       "published_on": "2026-12-29"
     },
     {
@@ -292,7 +306,7 @@
       "qwatdoku": null,
       "key": "5734a7e7bfafd285feac72528819ce0d2329129f65e639d85cd0e42efc8a98be",
       "source_archived": true,
-      "position": 13,
+      "position": 14,
       "published_on": "2026-12-29"
     },
     {
@@ -307,7 +321,7 @@
       "qwatdoku": null,
       "key": "f9e485e505108f1d0ebedcb561bf145d0d78124c850158833aeddd2c6122ae87",
       "source_archived": true,
-      "position": 14,
+      "position": 15,
       "published_on": "2026-12-29"
     },
     {
@@ -337,7 +351,7 @@
       },
       "key": "0c93445c894ad69b9a8b29bdadfc050bc9bfed24df12b045efff50f11622849e",
       "source_archived": true,
-      "position": 15,
+      "position": 16,
       "published_on": "2026-12-29"
     },
     {
@@ -352,7 +366,7 @@
       "qwatdoku": null,
       "key": "e12916b404f865bb219614037ffb2e2d93c20d83cb54b1c536935001add649be",
       "source_archived": true,
-      "position": 16,
+      "position": 17,
       "published_on": "2026-12-28"
     },
     {
@@ -367,7 +381,7 @@
       "qwatdoku": null,
       "key": "69cae542eb3c597b169fe43258c718f80377a8628884722b9e5e984343e2be00",
       "source_archived": true,
-      "position": 17,
+      "position": 18,
       "published_on": "2026-12-28"
     },
     {
@@ -382,7 +396,7 @@
       "qwatdoku": null,
       "key": "f9f2f92ee95d1844c16c7b6dc4726974f1d0b7aa83a78fb94a0e292c73ed233b",
       "source_archived": true,
-      "position": 18,
+      "position": 19,
       "published_on": "2026-12-28"
     },
     {
@@ -397,7 +411,7 @@
       "qwatdoku": null,
       "key": "7c25d9202569186ce274c093ad8e1c8079a12d13540355bef3845535e972b916",
       "source_archived": true,
-      "position": 19,
+      "position": 20,
       "published_on": "2026-12-28"
     },
     {
@@ -426,7 +440,7 @@
       },
       "key": "3b641a147b90d8ec2bec204734539b8a4abb4816fe3cdd5cd6b444284b4cc0b0",
       "source_archived": true,
-      "position": 20,
+      "position": 21,
       "published_on": "2026-12-27"
     },
     {
@@ -441,7 +455,7 @@
       "qwatdoku": null,
       "key": "30fa39cf2547d3ee8460c0ef5bec1c87d06a12dbdd646c5e763b5d4a7d090f13",
       "source_archived": true,
-      "position": 21,
+      "position": 22,
       "published_on": "2026-12-27"
     },
     {
@@ -456,7 +470,7 @@
       "qwatdoku": null,
       "key": "3ae21a878de5f5e153337ebb6f3731946289b035b873a6d2412e23ac6c63cc31",
       "source_archived": true,
-      "position": 22,
+      "position": 23,
       "published_on": "2026-12-27"
     },
     {
@@ -484,35 +498,6 @@
         "verdict": "Da verificare"
       },
       "key": "25298f1dc5df4fbf2b896a1b2a2eb5fa1585a18152170b5c271a70bc51fcd126",
-      "source_archived": true,
-      "position": 23,
-      "published_on": "2026-12-27"
-    },
-    {
-      "format_code": "5.4",
-      "format_label": "3D",
-      "title": "Post-Quantum Journey (Parte 1/3): scoprire, valutare e governare la tua posizione quantistica",
-      "html": "<!doctype html>\n<html lang=\"it\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Post-Quantum Journey (Parte 1/3): scoprire, valutare e governare la tua posizione quantistica</title>\n<style>\n:root{color-scheme:dark;font:16px system-ui;color:#ebf4fd;background:#081423}\n*{box-sizing:border-box}body,p{margin:0}\n.preview{display:grid;grid-template-rows:auto minmax(0,2fr) minmax(0,3fr) auto auto;width:100%;max-width:480px;aspect-ratio:4/5;margin:auto;overflow:hidden}\n.preview:not(:has(.scene-title)){grid-template-rows:minmax(0,2fr) minmax(0,3fr) auto auto}\n.scene-title{font:700 26.67px/1.12 system-ui;margin:0;padding:16px 46px 8px 16px;overflow-wrap:anywhere}\n@media(max-width:380px){.scene-title{font-size:21px}}\n.description{min-height:0;overflow:auto;padding:10px 16px;line-height:1.43;font-size:clamp(13px,4vw,17px);white-space:pre-wrap;overflow-wrap:anywhere;overscroll-behavior:contain;scrollbar-gutter:stable}\n.preview footer{padding:4px 16px 9px;font-size:13px}.preview footer a{color:#adffe5}\n.canvas-wrap{display:grid;place-items:center;min-height:0;overflow:hidden;background:#081423}\ncanvas{display:block;width:100%;height:100%;min-height:0;object-fit:contain;touch-action:pan-y;cursor:grab}canvas:active{cursor:grabbing}\n.controls{display:flex;gap:7px;flex-wrap:wrap;padding:9px 16px 12px}\nbutton{font:inherit;color:inherit;background:#192630;border:1px solid #597083;border-radius:7px;padding:5px 9px;cursor:pointer}\nbutton:hover{background:#243d4d}\n</style></head>\n<body>\n<main>\n  \n  <section class=\"preview\" aria-label=\"Anteprima 3D\">\n    <h1 class=\"scene-title\">Post-Quantum Journey (Parte 1/3): scoprire, valutare e governare la tua posizione quantistica</h1>\n    <div class=\"description\" tabindex=\"0\" aria-label=\"Riassunto della notizia\"><p>Post-Quantum Journey (Parte 1/3): scoprire, valutare e governare la tua posizione quantistica\nParte 1 di 3 Il viaggio post-quantum di Northbridge Bank\n\nParte 1 di 3 Il viaggio post-quantum di Northbridge Bank\n\nDove è la nostra criptografia, e quanto rischiosa è ogni implementazione?La maggior parte delle organizzazioni non può rispondere a nessuna domanda.In questa demo, Northbridge Bank va da &quot;non sappiamo&quot; a una posizione quantistica misurata, obiettivi PQC chiari e una lista fissa prioritaria.\n\nSeguiremo una applicazione critica, NetBanking, attraverso tre strati: codice di applicazione, rete e database.\n\nQuello che vedrai\nIBM Quantum Safe Explorer: scoperta di API, analisi di criptografia e scoperta di interfaccia, ognuno che produce un CBOM (Cryptographic Bill of Materials)\n• Pushing CBOM e risultati in IBM Quantum Safe Cryptography Manager (QSCM), inclusa l&#x27;integrazione del tubo DevOps\n• Portfolio di software QSCM: vulnerabilità e quantum readiness dell’applicazione\n• Ricerca di rete: versioni TLS, suiti di cipher e certificati su punti finali dal vivo\n• HashiCorp Vault PKI scoperta: classici RSA e certificati post-quantum in un unico inventario\n• Strato di database: i clienti TDE e le chiavi AES-256 puntezzati nel QSCM\n• Valutazione delle politiche: violazioni del PQC, FIPS e valutazione dei rischi su codice, rete e database\n• Obiettivi PQC: baseline classica, TLS 1.3, stabilimento chiave PQC ibrido\nIBM Bob propone un rimedio per una scoperta quantum-vulnerabile in codice\n• Registrazione della disponibilità per le dipendenze di terze parti (ad esempio SWIFT)\n\nIl Key Takeaway\nUn inventario criptografico è la base per la protezione di beni di alto valore e per l&#x27;agilità della criptografia.\n\nLa prossima parte (Protect Now):  https://youtu.be/xJUof-ZDbmQ\n\n#PostQuantumCryptography #PQC #IBMQuantumSafe #Cryptography #CyberSecurity #CryptoAgility #HashiCorpVault #BankingSecurity</p></div>\n    <div class=\"canvas-wrap\"><canvas id=\"view\" width=\"1080\" height=\"760\" aria-label=\"Scena tridimensionale ruotabile\"></canvas></div>\n    <div class=\"controls\">\n      <button id=\"play\" type=\"button\"></button>\n      <button id=\"left\" type=\"button\" aria-label=\"Ruota a sinistra\">&#8592;</button>\n      <button id=\"right\" type=\"button\" aria-label=\"Ruota a destra\">&#8594;</button>\n      <button id=\"reset\" type=\"button\">Ripristina vista</button>\n    </div>\n    <footer><a href=\"https://www.youtube.com/watch?v=Ndt8wFYo6cM\" target=\"_blank\" rel=\"noopener\">Materiale originale</a></footer>\n  </section>\n</main>\n<script id=\"settings\" type=\"application/json\">{\"scene\": \"described\", \"description\": \"Post-Quantum Journey (Parte 1/3): scoprire, valutare e governare la tua posizione quantistica. Parte 1 di 3 Il viaggio post-quantum di Northbridge Bank\", \"color\": \"#24b8ad\", \"speed\": 1}</script>\n<script>\n\"use strict\";\nconst get = id => document.getElementById(id);\nconst settings = JSON.parse(get(\"settings\").textContent);\nconst canvas = get(\"view\");\nconst ctx = canvas.getContext(\"2d\");\nconst reducedMotion = matchMedia(\"(prefers-reduced-motion: reduce)\");\nconst {width,height} = canvas;\nlet yaw = -0.6;\nlet pitch = 0.52;\nlet playing = !reducedMotion.matches;\nlet frame = null;\nlet previous = null;\nlet drag = null;\nlet mesh;\n\nfunction box(faces, x, y, z, w, h, d, color) {\n  const vertices = [[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]]\n    .map(([a,b,c])=>[x+a*w/2,y+b*h/2,z+c*d/2]);\n  const sides = [[0,3,2,1],[4,5,6,7],[0,1,5,4],[3,7,6,2],[0,4,7,3],[1,2,6,5]];\n  sides.forEach(side=>faces.push({points:side.map(index=>vertices[index]),color}));\n}\n\nfunction describedGeometry(description) {\n  const faces = [];\n  const add = (...args) => box(faces, ...args);\n  const text = description.toLowerCase();\n  let seed = 2166136261;\n  for (const letter of text) seed = Math.imul(seed ^ letter.codePointAt(0), 16777619) >>> 0;\n  const random = () => {\n    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;\n    return seed / 4294967296;\n  };\n  const palette = [\"#24b8ad\",\"#62a0ef\",\"#be8cfa\",\"#f6bb78\"];\n  const accent = palette[Math.floor(random()*palette.length)];\n  const optical = /foton|ottic|optical|fibra|fibre|waveguide|laser|niobat/.test(text);\n  const circuit = /chip|process[oa]|processore|circuit|wafer|semicondutt|cpu|gpu|npu/.test(text);\n  const orbit = /satellit|orbit|spazio|space|solari|solar/.test(text);\n  const lattice = /reticol|lattice|qubit|quantum|quantistic|griglia|grid/.test(text);\n  const rack = /rack|server|datacenter|data center|armadio/.test(text);\n  const lab = /banco|laborator|laboratory|bench/.test(text);\n  add(0,-.72,0,4.5,.16,3.2,\"#253849\");\n\n  if (lab) {\n    for (const x of [-1.8,1.8]) for (const z of [-1.2,1.2])\n      add(x,-.92,z,.14,.34,.14,\"#6e889a\");\n    for (let i=0;i<9;i++) add(-1.95+i*.48,-.62,1.27,.15,.035,.04,\"#7599ae\");\n  }\n  if (circuit || optical) {\n    add(0,-.51,0,2.7,.22,1.76,\"#315779\");\n    add(0,-.31,0,1.66,.2,1.15,\"#576999\");\n    for (const side of [-1,1]) for (let i=0;i<7;i++)\n      add(side*1.43,-.47,-.65+i*.215,.28,.09,.075,\"#d8ad64\");\n  }\n  if (optical) {\n    for (let lane=0;lane<5;lane++) {\n      const z=-.56+lane*.28;\n      const length=1.6+random()*.38;\n      add(0,-.18,z,length,.048,.065,lane%2 ? accent : \"#8de6fd\");\n      for (const side of [-1,1])\n        add(side*1.57,-.23,z,1.05,.065,.065,lane%2 ? \"#65c7e7\" : accent);\n    }\n    add(-2.11,-.27,0,.23,.31,1.43,\"#bdcde0\");\n    add(2.11,-.27,0,.23,.31,1.43,\"#bdcde0\");\n  }\n  if (orbit) {\n    add(0,.75,0,.77,.89,.61,\"#c9d9e9\");\n    add(0,1.32,0,.095,.4,.095,\"#ecc77a\");\n    for (const side of [-1,1]) for (let i=0;i<4;i++)\n      add(side*(.56+i*.39),.72,0,.36,.08,.6,\"#447ca6\");\n  }\n  if (lattice) {\n    for (let row=0;row<3;row++) for (let col=0;col<4;col++)\n      add(-.75+col*.5,.05+row*.36,-.9,.22,.22,.22,(row+col)%2 ? accent : \"#6686ba\");\n  }\n  if (rack) {\n    add(1.45,.12,-.85,.8,1.48,.66,\"#364961\");\n    for (let level=0;level<5;level++) {\n      add(1.45,-.4+level*.27,-.48,.66,.14,.08,\"#627d94\");\n      add(1.68,-.4+level*.27,-.43,.07,.07,.04,accent);\n    }\n  }\n  if (!(optical || circuit || orbit || lattice || rack)) {\n    for (let i=0;i<8;i++) {\n      const height = .24+random()*1.16;\n      add(-1.62+(i%4)*1.06,-.63+height/2,-.62+Math.floor(i/4)*1.24,\n          .42+random()*.32,height,.49,i%2 ? accent : \"#4e729b\");\n    }\n  }\n  return faces;\n}\n\nfunction geometry() {\n  if (settings.scene === \"described\") return describedGeometry(settings.description || \"\");\n  const faces = [];\n  if (settings.scene === \"chip\") {\n    box(faces,0,0,0,3.8,.24,3.8,\"#264f65\");\n    box(faces,0,.18,0,2.55,.16,2.55,settings.color);\n    box(faces,0,.32,0,1.65,.15,1.65,\"#344e87\");\n    for (let i=-3;i<=3;i++) {\n      for (const side of [-1,1]) {\n        box(faces,i*.42,.03,side*2.03,.19,.12,.49,\"#e5bc72\");\n        box(faces,side*2.03,.03,i*.42,.49,.12,.19,\"#e5bc72\");\n      }\n    }\n  } else if (settings.scene === \"lattice\") {\n    for (const x of [-1,0,1]) for (const y of [-1,0,1]) for (const z of [-1,0,1]) {\n      box(faces,x*1.34,y*1.34,z*1.34,.68,.68,.68,(x+y+z)%2 ? \"#4779ad\" : settings.color);\n    }\n  } else {\n    box(faces,0,0,0,1.15,1.45,1.12,\"#cfd7e5\");\n    box(faces,0,.79,0,.64,.16,.64,\"#e5bc72\");\n    box(faces,0,1.1,0,.09,.53,.09,\"#aebdcd\");\n    for (const side of [-1,1]) {\n      box(faces,side*.88,0,0,.63,.09,.12,\"#aebdcd\");\n      for (let i=0;i<3;i++) for (const row of [-1,1]) {\n        box(faces,side*(1.48+i*.45),0,row*.26,.41,.11,.48,settings.color);\n      }\n    }\n  }\n  return faces;\n}\n\nfunction rotate([x,y,z]) {\n  const a = x*Math.cos(yaw)+z*Math.sin(yaw);\n  const b = z*Math.cos(yaw)-x*Math.sin(yaw);\n  return [a,y*Math.cos(pitch)-b*Math.sin(pitch),b*Math.cos(pitch)+y*Math.sin(pitch)];\n}\n\nfunction project([x,y,z]) {\n  const scale = 1290/(8.5-z);\n  return [width/2+x*scale,height*.54-y*scale];\n}\n\nfunction paint() {\n  const background = ctx.createRadialGradient(width*.5,height*.50,30,width*.5,height*.50,720);\n  background.addColorStop(0,\"#1a3653\");\n  background.addColorStop(1,\"#080f1d\");\n  ctx.fillStyle = background;\n  ctx.fillRect(0,0,width,height);\n  ctx.strokeStyle = \"#719abd26\";\n  ctx.lineWidth = 2;\n  for (const radius of [150,260,380,495]) {\n    ctx.beginPath();\n    ctx.ellipse(width/2,height*.74,radius,radius*.19,0,0,Math.PI*2);\n    ctx.stroke();\n  }\n  const visible = [];\n  for (const {points,color} of mesh) {\n    const vertices = points.map(rotate);\n    const [a,b,c] = vertices;\n    const u = b.map((value,i)=>value-a[i]);\n    const v = c.map((value,i)=>value-a[i]);\n    const normal = [u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];\n    const center = vertices.reduce((sum,point)=>sum.map((value,i)=>value+point[i]/4),[0,0,0]);\n    if (-normal[0]*center[0]-normal[1]*center[1]+normal[2]*(8.5-center[2])<=0) continue;\n    const light = Math.max(0,(normal[0]*-.35+normal[1]*.80+normal[2]*.48)/Math.hypot(...normal));\n    visible.push({path:vertices.map(project),color,light,depth:center[2]});\n  }\n  visible.sort((a,b)=>a.depth-b.depth);\n  for (const {path,color,light} of visible) {\n    ctx.beginPath();\n    ctx.moveTo(...path[0]);\n    for (const point of path.slice(1)) ctx.lineTo(...point);\n    ctx.closePath();\n    ctx.fillStyle = color;\n    ctx.fill();\n    ctx.fillStyle = \"rgba(0,10,26,\"+(0.57-light*.55)+\")\";\n    ctx.fill();\n    ctx.strokeStyle = \"#b3e6ff38\";\n    ctx.stroke();\n  }\n}\n\nfunction tick(now) {\n  frame = null;\n  if (!playing) return;\n  if (previous !== null && drag === null) yaw += Math.min(50,now-previous)*settings.speed*.00058;\n  previous = now;\n  paint();\n  frame = requestAnimationFrame(tick);\n}\nfunction playback() {\n  get(\"play\").textContent = playing ? \"Pausa\" : \"Riproduci\";\n  if (frame !== null) cancelAnimationFrame(frame);\n  frame = null;\n  previous = null;\n  if (playing) frame = requestAnimationFrame(tick);\n}\nfunction refresh() {\n  mesh = geometry();\n  paint();\n}\nget(\"play\").onclick = ()=>{playing=!playing; playback();};\nget(\"left\").onclick = ()=>{yaw-=Math.PI/12; paint();};\nget(\"right\").onclick = ()=>{yaw+=Math.PI/12; paint();};\nget(\"reset\").onclick = ()=>{yaw=-.6; pitch=.52; paint();};\ncanvas.addEventListener(\"pointerdown\",event=>{\n  if (!event.isPrimary || event.button!==0) return;\n  drag = {id:event.pointerId,x:event.clientX,y:event.clientY};\n  canvas.setPointerCapture(event.pointerId);\n});\ncanvas.addEventListener(\"pointermove\",event=>{\n  if (drag?.id!==event.pointerId) return;\n  yaw += (event.clientX-drag.x)*.012;\n  pitch = Math.max(-1.35,Math.min(1.35,pitch+(event.clientY-drag.y)*.012));\n  drag.x=event.clientX;\n  drag.y=event.clientY;\n  paint();\n});\ncanvas.addEventListener(\"lostpointercapture\",()=>{drag=null;});\n\nrefresh();\nplayback();\n</script>\n</body>\n</html>\n",
-      "short_title": "Crittografia post-quantum",
-      "categories": [
-        "Quantum computer lanciati o annunciati"
-      ],
-      "qwatdoku": {
-        "title": "Post-Quantum Journey (Parte 1/3): scoprire, valutare e governare la tua posizione quantistica",
-        "points": [
-          "Parte 1 di 3 Il viaggio post-quantum di Northbridge Bank",
-          "Seguiremo una applicazione critica, NetBanking, attraverso tre strati: codice di applicazione, rete e database.",
-          "• Pushing CBOM e risultati in IBM Quantum Safe Cryptography Manager (QSCM), inclusa l'integrazione del tubo DevOps",
-          "• Ricerca di rete: versioni TLS, suiti di cipher e certificati su punti finali dal vivo",
-          "• Strato di database: i clienti TDE e le chiavi AES-256 puntezzati nel QSCM",
-          "• Obiettivi PQC: baseline classica, TLS 1.3, stabilimento chiave PQC ibrido",
-          "• Registrazione della disponibilità per le dipendenze di terze parti (ad esempio SWIFT)",
-          "#PostQuantumCryptography #PQC #IBMQuantumSafe #Cryptography #CyberSecurity #CryptoAgility #HashiCorpVault #BankingSecurity"
-        ],
-        "decisive": null,
-        "verdict": "Da verificare"
-      },
-      "key": "8ee403e19495d00d73a7df462ee8ecf599394e9210906271ffff9c82561d8b48",
       "source_archived": true,
       "position": 24,
       "published_on": "2026-12-27"
@@ -866,7 +851,8 @@
     "09d73b4e9ebe58e54abef6496fe03c15e94affe6bf9b4d050f38349c24c3b9ef": true,
     "709f44e9f622f969a6af867fec93a6f36236e7edf3b3077c698bafc3703d0520": true,
     "6ba8c82516af8fbff0b6b13f58bb1f179ed6671305a0bdcd37a2bd40753d2e81": true,
-    "f81abcede993f0d1c64a1b66f57238332f628c570a94a3242207d6a73655f08b": true
+    "f81abcede993f0d1c64a1b66f57238332f628c570a94a3242207d6a73655f08b": true,
+    "6768be950c044af39ed9fffa4c03272329ac1e44c558c985578f4226a21a8e17": true
   },
   "seeded": true
 }
