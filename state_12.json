@@ -26,7 +26,8 @@
       },
       "key": "4d47803fc624a348af4a4db6861e04548e5967ae1e888ad404933f06d6974812",
       "source_archived": true,
-      "position": 1
+      "position": 1,
+      "published_on": "2027-01-02"
     },
     {
       "format_code": "1",
@@ -41,7 +42,8 @@
       "qwatdoku": null,
       "key": "92fead3546b1c95154a720135b7af8c789d7f502deaae61fbdc4310d8a7873d6",
       "source_archived": true,
-      "position": 2
+      "position": 2,
+      "published_on": "2027-01-02"
     },
     {
       "format_code": "5.4",
