@@ -67,3 +67,21 @@ test("l’omonimo commerciale non rientra tramite un canale seguito", async () =
   const result = await scan(topics,{request,now,watchedChannels:[{forHandle:"@canale"}]});
   assert.deepEqual(result.map(item=>item.id),["ok"]);
 });
+
+test("Qu-Bit Nebulae: omonimo audio escluso, contenuti quantistici conservati", async () => {
+  const fixtures = [
+    video("bad","QuBit Nebulae (Unbound Firmware - SC_billow Envelope Reverb)"),
+    video("bad2","Qu-Bit Nebulae","Eurorack synthesizer."),
+    video("bad3","Addio a Giuseppe Giuseppe Giuseppe Giuseppe Giuseppe.","QuBit Nebulae (Unbound Firmware - SC_billow Envelope Reverb)"),
+    video("ok","Che cosa è un qubit?"),
+    video("ok2","Quantum computing e qubit: Qu-Bit Nebulae come analogia audio"),
+    video("ok3","Qubit e firmware di controllo"),
+  ];
+  const request = async (route,params) => {
+    if(route==="search") return {items:fixtures.map(({id})=>({id:{videoId:id}}))};
+    if(route==="videos") return {items:fixtures};
+    throw new Error(route);
+  };
+  const result = await scan(topics,{request,now});
+  assert.deepEqual(result.map(item=>item.id).sort(),["ok","ok2","ok3"]);
+});

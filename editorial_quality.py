@@ -47,6 +47,11 @@ def youtube_source(value):
         return False
 
 
+def repeated_headline(text):
+    words = re.findall(r"[^\W_]+", text.casefold())
+    return any(len(set(words[i:i+4])) == 1 for i in range(len(words)-3))
+
+
 def repeated(text):
     tags = Counter(x.casefold() for x in re.findall(r"#[\w]+", text))
     if max(tags.values(), default=0) >= 4:
@@ -81,7 +86,7 @@ def source_flags(raw, *, permit_pqc=False):
     if youtube_source(url):
         if MODEL.search(title+" "+summary+" "+body):
             flags.add("token_modello")
-        if repeated(title) or repeated(summary) or repeated(body):
+        if repeated_headline(title) or repeated(title) or repeated(summary) or repeated(body):
             flags.add("ripetizione")
         if PROMO.search(title+" "+summary) or BOILER.search(title+" "+summary):
             flags.add("sommario_promozionale")
@@ -139,6 +144,8 @@ def rendered_flags(entry, source, *, permit_pqc=False):
     if youtube_source(source):
         if malformed:
             flags.add("payload_non_valido")
+        if repeated_headline(entry.get("title", "")):
+            flags.add("ripetizione")
         for t in texts:
             if MODEL.search(t):
                 flags.add("token_modello")

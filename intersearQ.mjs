@@ -64,6 +64,14 @@ function irrelevantQubitProduct(title) {
       .some(term=>termPattern(term).test(title));
   return product && review && !independentQuantum;
 }
+function irrelevantAudioNamesake(snippet) {
+  const title=normalize(prose(snippet.title ?? ""));
+  const scope=[title, ...descriptionLead(snippet.description ?? "")].join(" ");
+  const brandNebulae = /(?<![\p{L}\p{N}\p{M}])qu[- ]?bit(?: electronix)? nebulae(?![\p{L}\p{N}\p{M}])/u.test(scope);
+  const audio = ["firmware","reverb","eurorack","sintetizzatore","synthesizer","audio module","modulo audio"].some(word=>termPattern(word).test(scope));
+  const science = ["quantum computing","quantum computer","quantum processor","quantum circuit","logical qubit","physical qubit","calcolo quantistico","computer quantistico","processore quantistico","circuito quantistico","qubit logico","qubit fisico"].some(word=>termPattern(word).test(scope));
+  return brandNebulae && audio && !science;
+}
 function termsInVideo(plan,item) {
   const snippet=item.snippet;
   const title=normalize(prose(snippet.title ?? ""));
@@ -165,7 +173,7 @@ export async function scan(topics,{request,days=1,channels=new Set(),watchedChan
       if (seconds<240 || seconds>1200) continue;
       const tags=candidates.get(id).flatMap(plan=>termsInVideo(plan,item).map(hit=>({category:plan.group,...hit})));
       if (watchedChannel) tags.unshift({category:"Canali seguiti",term:watchedChannel});
-      if (irrelevantQubitProduct(normalize(prose(snippet.title ?? "")))) continue;
+      if (irrelevantQubitProduct(normalize(prose(snippet.title ?? ""))) || irrelevantAudioNamesake(snippet)) continue;
       if (!tags.length) continue;
       results.push({id,title:snippet.title,description:snippet.description ?? "",channel:snippet.channelTitle,channelId:snippet.channelId,published:snippet.publishedAt,seconds,tags,url:"https://www.youtube.com/watch?v="+id,watched:Boolean(watchedChannel)});
     }

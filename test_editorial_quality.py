@@ -96,5 +96,17 @@ class QualityTests(unittest.TestCase):
                 self.assertEqual(prepare(q,root),1)
             self.assertEqual(load(root/"state_12.json")["slots"][0]["title"],"Le porte quantistiche")
 
+    def test_short_repeated_title_and_candidate(self):
+        title="Addio a Giuseppe Giuseppe Giuseppe Giuseppe Giuseppe."
+        self.assertIn("ripetizione", source_flags(source(title,body="QuBit Nebulae (Unbound Firmware - SC_billow Envelope Reverb)")))
+        self.assertIn("ripetizione", rendered_flags({"title":title,"html":"<h1>"+title+"</h1>","format_code":"1"},VIDEO))
+        self.assertFalse(source_flags(source("Qubit, qubit e ancora qubit: cosa significa?")))
+        q=Queue([source("Le porte quantistiche")])
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            with patch("main.propose_title",return_value=title):
+                self.assertEqual(prepare(q,root),1)
+            self.assertEqual(load(root/"state_12.json")["slots"][0]["title"],"Le porte quantistiche")
+
 if __name__=="__main__":
     unittest.main()
